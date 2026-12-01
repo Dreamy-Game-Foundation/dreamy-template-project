@@ -107,3 +107,7 @@ InitTestScene*.unity*
 
 # Dreamy Game View captures
 /Screenshots/
+
+# Unity MCP restores these generated dependencies on first import
+/Assets/Plugins/NuGet/
+/Assets/Plugins/NuGet.meta

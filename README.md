@@ -136,6 +136,10 @@ Template giữ cấu hình `Assets/_Project/Data/TemplateDebuggerConfiguration.a
 | LeanPool | Pool GameObject, dùng qua adapter của project. |
 | Odin Inspector, QuickNav, Rainbow Folders, Unity MCP | Công cụ hỗ trợ Inspector, điều hướng, tổ chức và thao tác Editor. |
 
+Unity MCP dùng [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) (`com.ivanmurzak.unity.mcp` 1.17.0), cài từ OpenUPM. Mở **Window → AI Game Dev**, chọn **Custom**, host `http://127.0.0.1:24340`, transport `streamableHttp`, bật **Keep Server Running**. Cấu hình cá nhân nằm trong `UserSettings/AI-Game-Developer-Config.json`; không bật tự sinh skill. `.codex/config.toml` trỏ MCP tới `http://127.0.0.1:24340/mcp` và tắt server Coplay cũ. Mở lại phiên Codex sau khi đổi cấu hình. Nếu mở nhiều project, mỗi project cần cổng riêng.
+
+Dependency NuGet do plugin tự khôi phục vào `Assets/Plugins/NuGet` khi cài lần đầu; thư mục này không đưa vào Git. Plugin cảnh báo khi đường dẫn project chứa dấu cách; kết nối HTTP đã kiểm tra thành công tại project này ngày 2026-12-01.
+
 Unity quản lý dependency bằng `Packages/manifest.json` và `Packages/packages-lock.json`. Ngày 2026-11-17 đã kiểm tra cả 13 package Dreamy trên remote: Assets 1.0.1, Audio 1.0.5, Core 1.2.0, DataConfig/Datasave 1.0.1, Debugger 0.1.7, Editor Tools 1.2.0, Feature 0.2.0, Economy 0.8.1, Settings/Shop 0.3.0, Feedback 0.4.1 và UI 1.1.0. Core pin commit `a491b74282456ddf7a707f5bf4e31f08c589627d` để nhận chỉnh lý changelog; không có thay đổi runtime so với tag 1.2.0.
 
 ## Bootstrap và service
