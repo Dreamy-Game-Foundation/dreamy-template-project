@@ -1,0 +1,57 @@
+{
+  "identity": {
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{project:\"/run/media/tutrinh/NewData/Unity Project/Dreamy Foundation/dreamy-template-project\",unity:\"6000.4.12f1\",compiling:false,playing:false}"
+        }
+      ],
+      "isError": false
+    },
+    "id": 2,
+    "jsonrpc": "2.0"
+  },
+  "scenes": {
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "1 result\n{path:\"\",name:\"\",isLoaded:true,buildIndex:-1,isDirty:false,rootCount:0,roots:[]}"
+        }
+      ],
+      "isError": false
+    },
+    "id": 3,
+    "jsonrpc": "2.0"
+  },
+  "consoleCount": {
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "17"
+        }
+      ],
+      "isError": false
+    },
+    "id": 4,
+    "jsonrpc": "2.0"
+  },
+  "consoleErrors": {
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "1"
+        }
+      ],
+      "isError": false
+    },
+    "id": 2,
+    "jsonrpc": "2.0"
+  },
+  "consoleDiagnostic": "Upstream plugin reports project-path spaces as an Error; read-only tools succeeded. No project move or plugin patch performed.",
+  "sceneState": "One empty loaded scene, isDirty=false; no scene mutation or save requested.",
+  "clientScope": "Direct MCP protocol probe, not a new Claude/Codex model session."
+}

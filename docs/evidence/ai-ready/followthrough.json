@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "templateBaselineCommit": "612fc42",
+  "unity": "6000.4.12f1",
+  "checks": [
+    {
+      "lane": "editmode-before-fixture-fix",
+      "status": "fail",
+      "total": 325,
+      "passed": 320,
+      "failed": 5,
+      "resultSha256": "0c02b316d47d74a54e62b9037a1aa9eb0523c31dee7435f873298822e557af95",
+      "resultPath": "/tmp/dreamy-plan-broad-before.xml",
+      "failures": [
+        {
+          "test": "Dreamy.UI.Tests.Editor.PanelPresenterTests.DisableAndFactoryTeardown_ReleaseExactlyOnce",
+          "message": "  Expected: 1\n  But was:  0\n"
+        },
+        {
+          "test": "Dreamy.UI.Tests.Editor.PanelPresenterTests.FailedShow_ReleasesPresenter_AndCanRetry",
+          "message": "  Expected: 2\n  But was:  3\n"
+        },
+        {
+          "test": "Dreamy.UI.Tests.Editor.PanelPresenterTests.ManagerShow_CachedReopen_CreatesOncePerOpening",
+          "message": "  Expected: 1\n  But was:  4\n"
+        },
+        {
+          "test": "Dreamy.UI.Tests.Editor.PanelPresenterTests.NonPanelHost_ReopenDisableDestroy_UsesTheSharedLifecycle",
+          "message": "  Expected: 1\n  But was:  0\n"
+        },
+        {
+          "test": "Dreamy.UI.Tests.Editor.PanelPresenterTests.Transition_VisualPreviousPanel_KeepsPresenterUntilClosed",
+          "message": "  Expected: 0\n  But was:  1\n"
+        }
+      ]
+    },
+    {
+      "lane": "editmode-after-fixture-fix",
+      "status": "pass",
+      "total": 319,
+      "passed": 319,
+      "failed": 0,
+      "resultSha256": "12a4ecdd11005cdc2ce57b3a5c37f7b17a8e09708c3af833dbe15109224e7fff",
+      "resultPath": "/tmp/dreamy-plan-editmode-final.xml",
+      "failures": []
+    },
+    {
+      "lane": "playmode-no-graphics",
+      "status": "fail",
+      "total": 136,
+      "passed": 121,
+      "failed": 15,
+      "resultSha256": "9f912517bcf54905553f99c7155e56b422fbd5053be8d6b4bd1cf99873ddf378",
+      "resultPath": "/tmp/dreamy-plan-playmode-after.xml",
+      "failures": [
+        {
+          "test": "Dreamy.Debugger.Tests.ScreenshotModeTests.ArmedModeCapturesWithoutHideUsingIndependentCapturePreset",
+          "message": "Unhandled log message: '[Error] No graphic device is available to initialize the view.'. Use UnityEngine.TestTools.LogAssert.Expect"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.ScreenshotModeTests.CancelPendingCaptureIsSingleFlightAndRestoresUi",
+          "message": "  Expected: same as <System.Threading.Tasks.Task`1[Dreamy.Debugger.ScreenshotResult]>\n  But was:  <System.Threading.Tasks.Task`1[Dreamy.Debugger.ScreenshotResult]>\n"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.ScreenshotModeTests.HiddenGameplayRemainsRaycastableAndShutterCapturesWithoutRestoring",
+          "message": "  App not rendering\n  Expected: not null\n  But was:  null\n"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.ScreenshotModeTests.PngContainsGameplayWithUiKeptAndCleanPixelsWithTargetsHidden",
+          "message": "  App not rendering | App not rendering\n  Expected: True\n  But was:  False\n"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.ScreenshotModeTests.SameFrameTapIsOptInAndFeedbackIsExcludedFromPng",
+          "message": "  Expected: True\n  But was:  False\n"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.ScreenshotModeTests.ThreeFingerHoldFeedbackRendersAndClearsOnRelease",
+          "message": "  Feedback visual evidence was not captured\n  Expected: True\n  But was:  False\n"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.VisualThemeTests.HamburgerOpensAndClosesSidebarWithPausedGame",
+          "message": "  Expected: not <empty>\n  But was:  <empty>\n"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.VisualThemeTests.HudGripDragsWithinViewportAndOtherGraphicsPassThrough",
+          "message": "System.NullReferenceException : Object reference not set to an instance of an object"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.WorkspaceUiTests.ConsoleKeepsSelectionAcrossAppendAndSupportsNarrowBack",
+          "message": "  Opening log details must keep the search toolbar compact\n  Expected: less than 220\n  But was:  324.0f\n"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.WorkspaceUiTests.HiddenTapTriggerHasNoSpriteAndStillReceivesRaycasts",
+          "message": "  Expected: True\n  But was:  False\n"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.WorkspaceUiTests.LandscapePanelKeepsNavigationSearchAndCloseInsideViewport",
+          "message": "  Cheats\n  Expected: greater than or equal to -197.5f\n  But was:  NaN\n"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.WorkspaceUiTests.MaterialKeypadCancelAndBackspaceReceiveActualPointerClicks",
+          "message": "  Wrong hit target for 1: Backspace\n  Expected: same as <1 (UnityEngine.GameObject)>\n  But was:  <Backspace (UnityEngine.GameObject)>\n"
+        },
+        {
+          "test": "Dreamy.Feedback.Samples.Tests.FeedbackDemoInteractionTests.EveryChannelAndRewardButtonDispatchesThroughRealRaycast",
+          "message": "  VFXButton\n  Expected: greater than 0\n  But was:  0\n"
+        },
+        {
+          "test": "Dreamy.Feedback.Samples.Tests.FeedbackSampleTests.BasicScenePlaysAllChannelsAndClears",
+          "message": "  CoinButton\n  Expected: greater than 150\n  But was:  0.0f\n"
+        },
+        {
+          "test": "Dreamy.Feedback.Samples.Tests.FeedbackSampleTests.CameraShakeMovesWorldProjectionAndRestoresRig",
+          "message": "  Expected: greater than 9.99999975E-05f\n  But was:  NaN\n"
+        }
+      ]
+    },
+    {
+      "lane": "playmode-graphics",
+      "status": "fail",
+      "total": 136,
+      "passed": 131,
+      "failed": 5,
+      "resultSha256": "e24285e7c2dc68e40c72020cbcf6cb67029bbc8013d42bc12c0f75508304e25e",
+      "resultPath": "/tmp/dreamy-plan-playmode-graphics.xml",
+      "failures": [
+        {
+          "test": "Dreamy.Debugger.Tests.ScreenshotModeTests.HoldFeedbackCancelsResetsAndStaysOutOfDiagnosticCaptures",
+          "message": "  Expected: False\n  But was:  True\n"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.VisualThemeTests.HamburgerOpensAndClosesSidebarWithPausedGame",
+          "message": "  Expected: True\n  But was:  False\n"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.VisualThemeTests.HudGripDragsWithinViewportAndOtherGraphicsPassThrough",
+          "message": "  Expected: in range (-14.6,14.6)\n  But was:  -15.1999998f\n"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.WorkspaceUiTests.ConsoleKeepsSelectionAcrossAppendAndSupportsNarrowBack",
+          "message": "  Opening log details must keep the search toolbar compact\n  Expected: less than 220\n  But was:  324.0f\n"
+        },
+        {
+          "test": "Dreamy.Debugger.Tests.WorkspaceUiTests.MaterialGalleryAcrossLandscapePortraitAndShortViewport",
+          "message": "  Expected: False\n  But was:  True\n"
+        }
+      ]
+    },
+    {
+      "lane": "affected-playmode-fixtures",
+      "status": "pass",
+      "total": 12,
+      "passed": 12,
+      "tests": [
+        "Dreamy.Template.Tests.ShopFeedbackIntegrationTests.ShopHideHookStopsFlightAndReleasesWhileGameObjectRemainsActive",
+        "Dreamy.Template.Tests.ShopFeedbackIntegrationTests.ShopPrefabCommitsWalletThenUpdatesHolderAfterRealIconFly",
+        "Dreamy.Template.Tests.ShopFeedbackIntegrationTests.ShopPresenterDisposeStopsFlightAndReleasesRewardHolder",
+        "Dreamy.UI.Tests.PlayMode.PanelBackInputTests.NewInput_NoKeyboard_DoesNotThrow",
+        "Dreamy.UI.Tests.PlayMode.PanelBackInputTests.NewInput_OnlyEscapeClosesPanel(Escape,False)",
+        "Dreamy.UI.Tests.PlayMode.PanelBackInputTests.NewInput_OnlyEscapeClosesPanel(Space,True)",
+        "Dreamy.UI.Tests.PlayMode.PanelPresenterTests.ConcurrentCreate_WaitsForPostInit_InsteadOfUsingRegisteredPartialPanel",
+        "Dreamy.UI.Tests.PlayMode.PanelPresenterTests.DisableAndFactoryTeardown_ReleaseExactlyOnce",
+        "Dreamy.UI.Tests.PlayMode.PanelPresenterTests.FailedShow_ReleasesPresenter_AndCanRetry",
+        "Dreamy.UI.Tests.PlayMode.PanelPresenterTests.ManagerShow_CachedReopen_CreatesOncePerOpening",
+        "Dreamy.UI.Tests.PlayMode.PanelPresenterTests.NonPanelHost_ReopenDisableDestroy_UsesTheSharedLifecycle",
+        "Dreamy.UI.Tests.PlayMode.PanelPresenterTests.Transition_VisualPreviousPanel_KeepsPresenterUntilClosed"
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "Packages/com.dreamy.ui/Tests/PlayMode/PanelBackInputTests.cs": "9cc5c4c64f03ebdd6f007995e5c015be52d8ed380946364b414ac8367063861f",
+    "Packages/com.dreamy.ui/Tests/PlayMode/Presentation/PanelPresenterTests.cs": "5da16891ca3f30bef37c55794cebd08f93ce5a744c3ef3ac9b08868f773f4ad2",
+    "Packages/com.dreamy.ui/Tests/PlayMode/Dreamy.UI.Input.PlayMode.Tests.asmdef": "28b790c6feadc6c42bc08263c687fabc2801b9223abd56029ff0f8f70a1e2e76",
+    "Packages/com.dreamy.ui/Tests/PlayMode/Presentation/Dreamy.UI.Presentation.PlayMode.Tests.asmdef": "ba41d81a027fe5839daffd1199374532c3457f868212fbdad275f96f42a8665b",
+    "Packages/com.dreamy.ui/Runtime/Panel/PanelManager.cs": "551c00e5d1fc4659300f99d23570049ef39320db7edab6e80b8358cb3b2cffe6"
+  },
+  "diagnosis": "Presenter fixture required normal MonoBehaviour lifecycle but ran in EditMode and reused counters across tests. Moved six tests to PlayMode with state reset; assertions preserved. No production runtime changes needed.",
+  "legacyConsumer": "compile pass with activeInputHandler=0; native Android Back not tested",
+  "artifactConsumer": "compile pass from committed local-tarball packages: DataConfig 1.0.2, Settings/Shop 0.3.1, UI 1.2.1; no button feedback WIP included",
+  "limits": [
+    "Five graphics-enabled Debugger 0.1.7 PlayMode failures remain; full suite not green",
+    "No tag, push or registry publication performed",
+    "No new model sessions were launched to test client discovery; native config and MCP protocol were probed directly"
+  ]
+}

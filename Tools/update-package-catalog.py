@@ -15,6 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--sandbox', type=Path, required=True)
 args = parser.parse_args()
+release_file = ROOT / 'docs/packages/release-preparation.json'
+release_candidates = {
+    item['package']: item
+    for item in (json.loads(release_file.read_text()).get('packages', [])
+                 if release_file.exists() else [])
+}
 
 def git(root, *arguments):
     result = subprocess.run(['git', *arguments], cwd=root, capture_output=True, text=True)
@@ -115,6 +121,13 @@ for package_file in sorted((args.sandbox / 'LocalPackages').glob('com.dreamy.*/p
         'samplePaths': [x['path'] for x in package.get('samples', [])],
         'quickstart': package['name'] + '.md', 'operations': candidates,
     }
+    if package['name'] in release_candidates:
+        candidate = release_candidates[package['name']]
+        record['localReleaseCandidate'] = {
+            'version': candidate['version'], 'commit': candidate['commit'],
+            'publicationStatus': candidate['publicationStatus'],
+            'evidence': 'release-preparation.json',
+        }
     records.append(record)
     intro = ('## Dùng nhanh\n\n'
              'Bản đồ API đọc từ source; xem signature tại file được dẫn trước khi gọi. '

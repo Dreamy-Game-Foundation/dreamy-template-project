@@ -63,7 +63,13 @@
           "symbol": "AssetLoader.Unload",
           "source": "Runtime/AssetLoader.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "1.0.1",
+        "commit": "be507f60dfca950f44caa4d64c7a0f60f48a1aed",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.audio",
@@ -171,7 +177,13 @@
           "symbol": "AudioService.PlayMusic",
           "source": "Runtime/Services/AudioService.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "1.0.5",
+        "commit": "4b9fd85ba4872382130e8a85417fcf97d09e6251",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.connectivity",
@@ -219,7 +231,13 @@
           "symbol": "ConnectivityService.Invalidate",
           "source": "Runtime/Domain/ConnectivityService.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "0.1.1",
+        "commit": "146296fad1c27d9313802fe05ab65adebd3058cc",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.core",
@@ -271,7 +289,13 @@
           "symbol": "ServiceLocator.Unregister",
           "source": "Runtime/ServiceLocator/ServiceLocator.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "1.2.0",
+        "commit": "867011006f57dd06acc6614f9b1d2a9a3efa155d",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.dataconfig",
@@ -328,7 +352,13 @@
           "symbol": "DataConfigService.TryGetTable",
           "source": "Runtime/DataConfigService.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "1.0.2",
+        "commit": "b8b9de2827ccfe103d231ba97d1030af087e5415",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.datasave",
@@ -384,7 +414,13 @@
           "symbol": "DatasaveService.Delete",
           "source": "Runtime/DatasaveService.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "1.0.1",
+        "commit": "e9f49e8cbee999fabe8e56c3686f97301c012226",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.debugger",
@@ -465,7 +501,13 @@
           "symbol": "DreamyDebug.GetDefaultCopyConsoleItemCallback",
           "source": "Runtime/Imported/Presentation/Scripts/DreamyDebug.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "0.1.8",
+        "commit": "3328987b73f9ea92dcb8125ca3ff7a2e9970f8b4",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.editor-tools",
@@ -518,7 +560,13 @@
           "symbol": "DreamyBuildToolsWindow.BuildCurrentTarget",
           "source": "Editor/Build/DreamyBuildToolsWindow.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "1.2.0",
+        "commit": "8972bed2e82ddccb68d6f4c0e7533a7b17ec9fa7",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.feature",
@@ -554,7 +602,13 @@
           "symbol": "FeaturePresenter.Refresh",
           "source": "Runtime/FeaturePresenter.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "0.2.0",
+        "commit": "a51140ac29c990c7b8c2a42c150c913ac9dce83a",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.feature.battle-pass",
@@ -680,7 +734,13 @@
           "symbol": "DailyRewardModel.Claim",
           "source": "Runtime/Domain/DailyRewardModel.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "0.3.0",
+        "commit": "d482e383bac4ec438e9d9697331fe46731428ced",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.feature.economy",
@@ -762,7 +822,13 @@
           "symbol": "DatasaveResourceWallet.Deliver",
           "source": "Runtime/DatasaveResourceWallet.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "0.8.1",
+        "commit": "fffd7d1a8f40817a3643e4523c981296a942e5ea",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.feature.lucky-wheel",
@@ -822,7 +888,13 @@
           "symbol": "LuckyWheelModel.RetryPendingGrant",
           "source": "Runtime/Domain/LuckyWheelModel.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "0.1.1",
+        "commit": "8c8f0352c0d07d98a533562b82987f971aeb0184",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.feature.missions",
@@ -887,7 +959,13 @@
           "symbol": "MissionModel.Reroll",
           "source": "Runtime/Domain/MissionModel.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "0.4.0",
+        "commit": "e41332825c28acfd49d46b6a95b9f353e305040f",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.feature.progression",
@@ -947,7 +1025,13 @@
           "symbol": "ProgressionModel.GrantExperience",
           "source": "Runtime/Domain/ProgressionModel.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "0.2.1",
+        "commit": "228ee889064d9a514a8ee5c08dc00556a79b7bcd",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.feature.settings",
@@ -1004,7 +1088,13 @@
           "symbol": "SettingsModel.SetMusicVolume",
           "source": "Runtime/Domain/SettingsModel.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "0.3.1",
+        "commit": "c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.feature.shop",
@@ -1068,7 +1158,13 @@
           "symbol": "ShopModel.PurchaseAsync",
           "source": "Runtime/Domain/ShopModel.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "0.3.1",
+        "commit": "0469288e6fa7dbe0184766137d320c832a8fdce6",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.feature.tutorial",
@@ -1137,7 +1233,13 @@
           "symbol": "TutorialModel.GetState",
           "source": "Runtime/Domain/TutorialModel.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "0.3.0",
+        "commit": "c6e4bccc745e2d5ee785e1c5c716b3581d7d03d3",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.feedback",
@@ -1210,7 +1312,13 @@
           "symbol": "VfxService.SetDatabase",
           "source": "Runtime/Vfx/VfxService.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "0.4.1",
+        "commit": "319c6153b23e2306da43e049cec5de70a3ce58bc",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.localization",
@@ -1276,7 +1384,13 @@
           "symbol": "LocalizationService.GetAssetAsync",
           "source": "Runtime/Services/LocalizationService.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "0.2.0",
+        "commit": "0e4ddbe0091d96f1bf22d6d7c8f46f1220579b16",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     },
     {
       "id": "com.dreamy.ui",
@@ -1346,7 +1460,13 @@
           "symbol": "PanelManager.TryGet",
           "source": "Runtime/Panel/PanelManager.cs"
         }
-      ]
+      ],
+      "localReleaseCandidate": {
+        "version": "1.2.1",
+        "commit": "70ac152a3da6e494b8f260044b4d07414ef6e22d",
+        "publicationStatus": "local-only",
+        "evidence": "release-preparation.json"
+      }
     }
   ]
 }

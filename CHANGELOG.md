@@ -2,6 +2,12 @@
 
 Lịch sử thay đổi tích hợp của Dreamy Template. Changelog của từng package nằm trong source package tương ứng.
 
+## 2026-12-03 — Tiếp tục kiểm tra và chuẩn bị package release
+
+- Sửa fixture presenter UI tại sandbox: chuyển sang PlayMode và reset counters, giữ assertion/GUID; không đổi runtime. 319/319 EditMode pass; PlayMode graphics-enabled 131/136, năm lỗi còn lại thuộc Debugger 0.1.7 và được ghi rõ.
+- Commit local 20 repo package, đóng tarball từ tracked files; consumer compile pass cho bốn tarball vá dependency/input. UI source patch version 1.2.1; giữ button feedback WIP ngoài commit. Chưa tag/push/publish.
+- Legacy-only consumer compile pass. MCP live probe xác nhận đúng project, RQL/C# tool hoạt động; giữ diagnostic upstream về path có dấu cách. Chưa benchmark phiên native client mới.
+
 ## 2026-12-03 — Rút gọn hướng dẫn AI
 
 - Giữ 12 skill với entrypoint ngắn và 4 agent cho mỗi client; chuyển 31 skill chuyên biệt thành tài liệu ngoài discovery.

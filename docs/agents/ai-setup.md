@@ -29,3 +29,7 @@ Mở **Window → AI Game Dev**, cấu hình Custom/local HTTP theo plugin và e
 Unity compile/UPM resolve pass không chứng minh kết nối hai client hoặc license/tool visibility. Phần chưa chạy được phải ghi `not-run` trong báo cáo.
 
 Rollback MCP: revert delta manifest/lock của lần nâng về bản 1.17.0 cùng client config tương ứng; để UPM resolve lại. Không dùng cache hoặc lock tự chỉnh làm bằng chứng version đã cài.
+
+## Bằng chứng local 2026-12-03
+
+Đã launch Editor tạm qua CLI và probe MCP trực tiếp: đúng project, compile idle, 13 tool; RQL đọc scene/Console và C# đọc identity thành công. Plugin ghi một Error về path có dấu cách nhưng các phép đọc vẫn thành công. Đã đóng Editor do tác vụ tạo. Đây là protocol smoke, chưa phải phiên mới của hai client; xem [evidence](../evidence/ai-ready/mcp-live.json).

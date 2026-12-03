@@ -119,3 +119,6 @@ InitTestScene*.unity*
 *.bak-*
 *.bak.meta
 *.bak-*.meta
+
+# Local Unity MCP CLI state
+/.ai-game-dev/

@@ -2,6 +2,7 @@
 
 ## Unreleased — AI-ready integration
 
+- Run presenter lifecycle fixtures in PlayMode, reset fixture counters per test, and preserve their GUIDs; EditMode cannot exercise normal enable/disable callbacks.
 - Esc prefers Input System when enabled, handles missing keyboards, and only uses legacy input behind its define. Declare Input System dependency/assembly.
 
 ## [1.1.0] - 2026-10-22

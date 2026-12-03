@@ -32,19 +32,28 @@ Phạm vi local đã triển khai theo plan, điều chỉnh theo yêu cầu: **
 
 Chi tiết và fingerprint source: [verification.json](evidence/ai-ready/verification.json). Đây là bản ghi kiểm tra trực tiếp, không phải receipt của harness. XML/log gốc được giữ tạm tại `/tmp`; báo cáo không thu transcript hoặc token/credential.
 
-Lượt EditMode rộng ban đầu có 320/327 pass: một lỗi thuộc fixture input mới ở trạng thái ban đầu, còn các lỗi ở `PanelPresenterTests`/Debugger startup. Fixture input đã được thay bằng InputTestFixture trong PlayMode và nghiệm thu riêng như trên. Chưa chứng minh nguyên nhân hoặc sửa các lỗi của suite rộng; không công bố toàn bộ suite xanh. Các lần thử fixture không hợp lệ/compile lỗi trước đó không được dùng làm bằng chứng thành công.
+## Tiếp tục sau commit 612fc42
+
+- Tái hiện EditMode: **320/325**, năm lỗi còn lại ở presenter fixture; lỗi Debugger startup trước đó không tái hiện. Fixture đang kiểm OnEnable/OnDisable ở EditMode và dùng lại counters. Đã chuyển sáu test sang PlayMode, giữ assertion/GUID và reset state trong SetUp; không đổi runtime UI.
+- Sau sửa: **319/319 EditMode pass**. Lượt PlayMode có graphics bật (OpenGL, RTX 3050): **131/136 pass**; sáu presenter test, ba input test và template integration đều pass.
+- Năm lỗi PlayMode còn lại thuộc Debugger 0.1.7: hold-feedback capture, hamburger khi pause, HUD grip bounds, console toolbar height, gallery viewport. Chưa chẩn đoán/sửa các lỗi đó trong scope UI/input patch; không công bố toàn suite xanh. Lượt no-graphics có nhiều lỗi render hơn và không được dùng thay bằng chứng graphics-enabled.
+- **Legacy-only consumer compile pass**. Consumer riêng dùng UPM tarballs của DataConfig 1.0.2, Settings/Shop 0.3.1 và UI 1.2.1 đã commit cũng compile pass. Artifact UI được tạo bằng git archive, không chứa button feedback WIP.
+- Đã commit các phần thuộc đợt này ở **20 repo package** và con trỏ package trong sandbox; giữ thay đổi prefab/font/ProjectSettings/button feedback của công việc khác. UI source patch tăng version lên 1.2.1, template vẫn dùng 1.1.0 + patch có chủ đích. Chưa tag hoặc push.
+- Đã thử **MCP live** ở đúng project/Unity 6000.4.12f1: 13 tool được expose, `rql-query` đọc scene và Console, `csharp-exec` đọc identity/compile state thành công. Scene sạch, Editor không compile và không Play. Plugin có một Error log về đường dẫn chứa dấu cách; các tool vẫn chạy được, không sửa plugin hoặc di chuyển project để che diagnostic này. Đóng Editor do CLI tạo sau khi kiểm tra.
+
+Kết quả/fingerprint: [followthrough.json](evidence/ai-ready/followthrough.json), [MCP live](evidence/ai-ready/mcp-live.json). Local commit/artifact ledger: [release-preparation.json](packages/release-preparation.json); tarballs ở `/tmp/dreamy-ai-package-artifacts`. Native client config và MCP protocol đã kiểm; chưa gọi model hay mở phiên Claude/Codex mới để benchmark discovery.
 
 ## Phần còn chờ bên ngoài / chưa nghiệm thu
 
 - **Registry:** cần endpoint, owner, auth/publish và storage của tổ chức. Hiện chỉ chuẩn bị manifest và quy trình; chưa publish artifact hay migration sang endpoint giả.
-- **Release package:** các bản vá sandbox chưa commit/tag/publish lên repo organization. Số version patch là local; cần release review ở nguồn trước khi consumer lấy qua registry/Git tag.
+- **Release package:** các bản vá đã commit local và đóng tarball kiểm tra; chưa tag/push/publish lên organization. Cần release review trước khi consumer dùng qua registry/Git tag.
 - **DOTween:** lead chốt nguồn và quyền phân phối nếu đổi vendor/mirror; pin hash hiện tại không tự giải quyết quyền publish lại.
-- **Live client/MCP:** server local tại 24340 chưa chạy khi probe, nên chưa kiểm tra tool discovery/RQL/C# execution hoặc phiên mới Claude/Codex thật. File cấu hình tồn tại không chứng minh kết nối live.
-- **Platform/UI:** chưa chạy Legacy-only, Android Back trên thiết bị hoặc landscape visual matrix; chưa tạo landscape prefab. Hướng dẫn đã ghi các bước và ma trận cần chạy khi làm layout.
+- **Live client/MCP:** MCP protocol/tool discovery/RQL/C# đã chạy trực tiếp với server local 24340. Chưa kiểm tra phiên mới Claude/Codex thật; không dùng protocol pass để khẳng định native client đã nạp mọi skill.
+- **Platform/UI:** Legacy-only compile đã pass; chưa chạy Android Back trên thiết bị hoặc landscape visual matrix; chưa tạo landscape prefab. Hướng dẫn đã ghi các bước và ma trận cần chạy khi làm layout.
 
 ## Tiếp tục
 
 1. Review/publish patch từ sandbox, thay vendored/local patch bằng revision release đã xác minh khi có.
 2. Khi registry được cấp, làm clean-consumer verification rồi mới chuyển manifest template.
-3. Bật server MCP cho đúng project và mở phiên mới của hai client để kiểm tra integration live.
-4. Nếu muốn nghiệm thu toàn suite, chẩn đoán riêng lỗi lifecycle/Debugger đã quan sát; không coi chúng là đã sửa bởi bản vá input.
+3. Mở phiên mới của hai client để kiểm tra skill discovery và integration; MCP protocol đã được probe trực tiếp.
+4. Nếu muốn nghiệm thu toàn suite, chẩn đoán năm lỗi UI/screenshot của Debugger 0.1.7 còn quan sát được với graphics bật. Presenter lifecycle fixture đã pass sau khi chuyển đúng test layer.

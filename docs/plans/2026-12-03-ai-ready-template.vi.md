@@ -2,6 +2,20 @@
 
 Ngày lập: 2026-12-03. Baseline template: `90c959b`. Trạng thái: **đang triển khai**. Điều chỉnh theo yêu cầu: chỉ tích hợp agent/skill/rule Unity-C#, không đưa runtime CLI, harness hoặc hooks vào template. Tiến độ tại [báo cáo triển khai](../ai-ready-implementation.md).
 
+## Trạng thái sau đợt commit và kiểm tra tiếp
+
+| Phần việc | Trạng thái |
+| --- | --- |
+| Baseline, tài liệu, convention và package-first | Đã commit; bộ 12 skill/4 agent đã kiểm cấu trúc/config |
+| Quickstart/catalog và dependency/input patch | Đã commit local tại 20 repo package; consumer tarball compile pass |
+| Presenter lifecycle regression | Chuyển đúng test layer; 319/319 EditMode pass, sáu presenter PlayMode pass |
+| PlayMode rộng với graphics | 131/136; năm lỗi Debugger 0.1.7 còn mở, chưa toàn-suite acceptance |
+| MCP 2.0.1 | Protocol live/RQL/C# pass; chưa mở phiên model native của hai client |
+| Scoped registry / remote package release | Chờ endpoint/auth/review; chưa tag/push/publish |
+| Landscape | Hướng dẫn đã có; prefab variant và device visual matrix chưa yêu cầu triển khai |
+
+Commit/artifact ledger và các giới hạn tại [báo cáo](../ai-ready-implementation.md), [release preparation](../packages/release-preparation.json).
+
 ## 1. Mục tiêu và giới hạn
 
 Giúp Claude/Codex tìm đúng luật, package, API và điểm tích hợp với ít tài liệu phải đọc; game mới mượn package không phụ thuộc ngầm vào template.

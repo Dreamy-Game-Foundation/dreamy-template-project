@@ -37,3 +37,7 @@ UI hiện yêu cầu package Input System được cài; lựa chọn Legacy/New
 ## Scoped registry
 
 [Hướng dẫn chuẩn bị registry](registry.md). Khi endpoint tổ chức được cấp, chuyển sang version registry bằng PR có clean-consumer verification. Không thay URL bằng endpoint giả hoặc tự publish artifact lên dịch vụ ngoài.
+
+## Local release candidates
+
+Các bản vá đã được commit tại sandbox và đóng tarball chỉ từ Git-tracked files. Xem [commit/version/artifact ledger](release-preparation.json). Consumer tối thiểu compile được từ bốn tarball DataConfig/Settings/Shop/UI; UI candidate là 1.2.1 và không chứa button feedback đang dở. Chưa tag/push/publish; Git presets vẫn trỏ revision upstream trước đợt vá, không trỏ commit chỉ có local.
