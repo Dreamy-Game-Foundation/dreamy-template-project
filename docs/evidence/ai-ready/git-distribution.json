@@ -110,7 +110,8 @@
       "embedded shadow rejected",
       "old Dreamy registry scope rejected",
       "open Editor rejected",
-      "local/unpinned/unknown input rejected"
+      "local/unpinned/unknown input rejected",
+      "embedded package with a nonstandard folder name is detected by package.json name"
     ]
   },
   "remotePackages": {
@@ -194,8 +195,8 @@
     "globalConfigChanged": false
   },
   "sourceSha256": {
-    "Tools/apply-package-preset.py": "d02ebb976643f5c07eaf00aa8680735ac01c043c3efad54849761066e400d215",
-    "Tools/tests/test_package_preset.py": "ee2c55c8f15147a6a8f809037bfd8b00dddaf2a622351afd9bc955267062b1ca",
+    "Tools/apply-package-preset.py": "69c0b1224017b9d6e06e87a8afdec3f42f10c13f8ac1082141be6aa4ab5e16a1",
+    "Tools/tests/test_package_preset.py": "50b816927afccc5b6af822570154437347a718d4337039c1446757d8986ae3cb",
     "Tools/check-ai-docs.py": "6be424d3fe29c829ee3294b5c801799751e5e0a2f1ca77c789ff70fdbf3d0ef5",
     "docs/packages/preset-sources.json": "c603b86ea4c5159dccf4dc6728a7ff5117a3c52a306e40a22274932540839bab",
     "docs/packages/manifest-presets/foundation.json": "ccbf80c6f4cd39e44a3cc914e3c530b75bb0fcb48ec2b0515cd6fa6c9dd8b204",
@@ -208,7 +209,48 @@
     "Draft PRs are review candidates, not merged/tagged releases",
     "Claude project MCP still needs native user approval; no independent model benchmark",
     "Debugger broad screenshot flake remains unexplained; narrow green runs do not replace the failed broad receipt",
-    "Hosted CI pending template review branch; player/device/landscape excluded",
-    "Open main Editor and all unrelated sandbox work were preserved"
-  ]
+    "Open main Editor and all unrelated sandbox work were preserved",
+    "Hosted CI passed at 01ee122; follow-up embedded identity change checked locally; new hosted result is separate",
+    "Player/device/landscape excluded"
+  ],
+  "portableClone": {
+    "commit": "01ee12251c1cf242c170094f4c3c4ece2a4018de",
+    "project": "/tmp/dreamy-git-ready-clone-pfcvldu6/Template",
+    "checks": "docs/skill/merge tests pass from foreign cwd without sandbox/Library/global toolkit",
+    "unchangedCheckout": true,
+    "negativeChecks": [
+      {
+        "case": "missing-git-dependency",
+        "status": "expected-failure",
+        "writes": false
+      },
+      {
+        "case": "moving-branch",
+        "status": "expected-failure",
+        "writes": false
+      },
+      {
+        "case": "mismatched-pin",
+        "status": "expected-failure",
+        "writes": false
+      }
+    ]
+  },
+  "templateReview": {
+    "repository": "Dreamy-Game-Foundation/dreamy-template-project",
+    "branch": "ai-ready-template-2026-12-03",
+    "commit": "01ee12251c1cf242c170094f4c3c4ece2a4018de",
+    "pullRequest": "https://github.com/Dreamy-Game-Foundation/dreamy-template-project/pull/1"
+  },
+  "hostedCI": {
+    "headSha": "01ee12251c1cf242c170094f4c3c4ece2a4018de",
+    "conclusion": "success",
+    "url": "https://github.com/Dreamy-Game-Foundation/dreamy-template-project/actions/runs/47091398714",
+    "steps": [
+      "docs/config/pinned closure",
+      "Claude skill copies",
+      "seven manifest merge regressions"
+    ],
+    "limit": "Run precedes follow-up embedded identity fix; follow-up tests pass locally, new hosted run required for that revision"
+  }
 }

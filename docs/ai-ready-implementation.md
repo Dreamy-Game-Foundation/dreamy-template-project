@@ -6,11 +6,14 @@ Phạm vi triển khai: **chỉ agent, skill, rule và convention Unity/C#; khô
 
 - Ba preset Foundation/UI/Economy resolve và compile trên consumer riêng, không có dependency `file:` hoặc dùng Assets/sandbox của template. Economy import Settings/Shop sample compile pass; cập nhật bốn commit vá remote và chạy New Input System only: **9/9 input/presenter tests pass**.
 - Thêm helper [apply-package-preset.py](../Tools/apply-package-preset.py): mặc định preview, merge giữ dữ liệu khác, conflict cần replace theo package, chặn embedded shadow/Editor đang mở/registry Dreamy cũ; không sửa lock hoặc gọi network. **7 regression pass** và được thêm vào CI. [Snapshot pin](packages/preset-sources.json) dùng cho closure checks, tách khỏi catalog discovery revision khác.
+- Rà helper bổ sung trường hợp embedded có tên thư mục tùy ý: lấy identity từ `package.json` thay vì suy từ tên folder, regression vẫn 7/7. Clone Git sạch tại `01ee122` chạy từ cwd khác pass ba lệnh docs/skill/merge và checkout giữ sạch; ba kiểm tra âm (thiếu dependency Git, pin branch động, hash lệch snapshot) đều bị chặn và không ghi file ngoài mutation thử nghiệm đã rollback.
 - **20 package draft PR đã mở**, head hash khớp commit đã review; không merge main, không đổi tag/visibility. Preset đã pin bốn remote fix candidates DataConfig 1.0.2, UI 1.2.1, Settings/Shop 0.3.1. [Ledger PR/commit/artifact](packages/release-preparation.json). Các candidate còn chờ review/merge/tag, không gọi là stable release.
 - Codex native HTTP config parse và C#/RQL đọc đúng project/scene/Console pass. Claude CLI đọc đúng project config nhưng báo **Pending approval**; cần người dùng duyệt MCP trong Claude Code. Không chạy thêm model, không bypass trust hoặc sửa global config.
 - Năm lỗi Debugger lịch sử đều pass trong lượt clone mới; broad suite **96/97**, một pixel assertion khác fail. Test đó riêng **1/1**, cả fixture screenshot **24/24** pass. Chưa xác định nguyên nhân flake, không sửa runtime theo suy đoán hoặc công bố full suite xanh.
 
 Bằng chứng mới: [git-distribution.json](evidence/ai-ready/git-distribution.json). Receipt cũ bên dưới giữ scope/revision lịch sử; không dùng để khẳng định các phần chưa kiểm.
+
+[Template draft PR #1](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/pull/1) đã có hosted [CI pass tại `01ee122`](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/actions/runs/47091398714): docs/config, skill copy và bảy merge regressions. Follow-up embedded identity được kiểm local riêng; kết quả CI revision trước không thay bằng chứng revision mới. Không merge main hoặc đánh dấu full runtime/native-client acceptance từ CI docs.
 
 ## Đã làm
 

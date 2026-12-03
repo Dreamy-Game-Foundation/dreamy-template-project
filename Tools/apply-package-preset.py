@@ -25,6 +25,13 @@ def merge(manifest, dependencies, replacements, transport, packages_dir):
             if scope == 'com.dreamy' or scope.startswith('com.dreamy.'):
                 raise ValueError('Review/remove the old Dreamy registry scope before using Git presets')
 
+    embedded = {}
+    for path in packages_dir.glob('*/package.json'):
+        package = json.loads(path.read_text())
+        if not isinstance(package, dict) or not isinstance(package.get('name'), str):
+            raise ValueError('Invalid embedded package identity: ' + str(path))
+        embedded[package['name']] = path.parent.name
+
     updated = dict(current)
     changes, conflicts = [], []
     for name, original in dependencies.items():
@@ -38,8 +45,9 @@ def merge(manifest, dependencies, replacements, transport, packages_dir):
             if not value.startswith(prefix):
                 raise ValueError('Unexpected Dreamy repository URL: ' + name)
             value = 'ssh://git@github.com/Dreamy-Game-Foundation/' + value[len(prefix):]
-        if (packages_dir / name / 'package.json').exists():
-            raise ValueError('Embedded package would shadow the preset: ' + name)
+        if name in embedded:
+            raise ValueError('Embedded package would shadow the preset: ' + name +
+                             ' (folder: ' + embedded[name] + ')')
         if name in current and current[name] != value and name not in replacements:
             conflicts.append(name)
         elif current.get(name) != value:

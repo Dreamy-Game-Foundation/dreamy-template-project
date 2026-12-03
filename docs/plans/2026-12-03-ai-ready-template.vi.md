@@ -1,6 +1,6 @@
 # Plan: Dreamy template thuận tiện cho AI và tái sử dụng package
 
-Ngày lập: 2026-12-03. Baseline template: `90c959b`. Trạng thái: **đang triển khai**. Điều chỉnh theo yêu cầu: chỉ tích hợp agent/skill/rule Unity-C#, không đưa runtime CLI, harness hoặc hooks vào template. Tiến độ tại [báo cáo triển khai](../ai-ready-implementation.md).
+Ngày lập: 2026-12-03. Baseline template: `90c959b`. Trạng thái: **đã có bản triển khai để review; nghiệm thu tổng còn các giới hạn bên dưới**. Điều chỉnh theo yêu cầu: chỉ tích hợp agent/skill/rule Unity-C#, không đưa runtime CLI, harness hoặc hooks vào template. Tiến độ tại [báo cáo triển khai](../ai-ready-implementation.md).
 
 ## Trạng thái sau đợt commit và kiểm tra tiếp
 
@@ -18,12 +18,14 @@ Ngày lập: 2026-12-03. Baseline template: `90c959b`. Trạng thái: **đang tr
 | Phân phối package | Giữ visibility hiện tại; hỗ trợ private qua SSH/HTTPS, helper merge/rollback, ba clean consumer compile pass; Economy New-only input/presenter 9/9 pass. Registry production bỏ khỏi kế hoạch |
 | Remote package release | 20 candidate có draft PR/remote commit receipt; bốn pin vá đã cập nhật preset và UPM lock consumer xác nhận đúng hash. Chưa merge main hoặc tag release |
 | Landscape / player build / device | Loại khỏi đợt triển khai này theo yêu cầu; hướng dẫn landscape cũ giữ để tham khảo |
-| Kiểm tra docs/config trong CI | Docs/skill checks + closure/pin snapshot và 7 regression merge helper pass local; workflow cập nhật. Hosted CI chưa chạy |
+| Kiểm tra docs/config trong CI | Docs/skill checks + closure/pin snapshot và 7 regression merge helper pass local/clone sạch; hosted CI pass tại `01ee122` ([run](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/actions/runs/47091398714)). Follow-up nhận diện embedded theo package ID được kiểm riêng, không dùng receipt trước thay đổi để khẳng định revision mới |
 | Ví dụ luồng sử dụng | Đã có panel, config/save, Daily Reward và capability chưa biết; source walkthrough, chưa phải benchmark model |
 | Clone/máy mới | Clone Git sạch tại 9bf0c32 chạy docs/config checks pass, native Codex config parse độc lập; hướng dẫn onboarding đã sửa drift. Không phải Unity/client-model acceptance |
 | Unity first-open | Đã sửa baseline ProjectSettings và thêm check marker MCP ready khi chưa có NuGet DLL. Clone candidate 34/34 EditMode + 12/12 PlayMode liên quan pass; bằng chứng ở clean-unity-consumer.json |
 
 Commit/artifact ledger và các giới hạn tại [báo cáo](../ai-ready-implementation.md), [release preparation](../packages/release-preparation.json).
+
+Bản review template: [draft PR #1](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/pull/1). Còn bốn việc trước khi gọi nghiệm thu toàn bộ: duyệt/kết nối project MCP trong Claude Code; kiểm hành vi model trên các tác vụ mẫu nếu cần nghiệm thu độc lập; xác định flake screenshot Debugger ở broad suite; review/merge/tag package candidates. Cấu hình/metadata pass không thay thế các mục này. Không cần dựng registry hoặc chạy landscape/build/device để hoàn thành phạm vi hiện hành.
 
 ## 1. Mục tiêu và giới hạn
 
@@ -184,7 +186,7 @@ Xuất manifest mẫu cho ba bộ: foundation, UI, economy/features. Git URL pin
 - Giữ repo/license hiện có; hỗ trợ repo private bằng SSH hoặc Git credential manager. Không ghi token, SSH private key hoặc URL chứa credential vào project. CI dùng credential riêng được cấp quyền đọc tất cả dependency private.
 - Ghi nhận visibility thực tế trước khi đổi. Đổi PUBLIC → PRIVATE là thao tác riêng cần xác nhận phạm vi, không suy ra từ việc thêm tài liệu auth.
 - Ba preset foundation/UI/economy khai đủ dependency Git và third-party, pin tag/commit có trên remote. Có công cụ merge dry-run, không thay manifest/lock toàn bộ hoặc xóa embedded package tự động.
-- Trước khi cập nhật pin: kiểm dependency closure, asmdef, changelog, test package và consumer tối thiểu. Chỉ cập nhật sau khi commit/tag có trên remote; version/tag đã phát hành không bị ghi đè. Bản vá chưa phát hành tiếp tục ghi local-only.
+- Trước khi cập nhật pin: kiểm dependency closure, asmdef, changelog, test package và consumer tối thiểu. Chỉ cập nhật sau khi commit/tag có trên remote; version/tag đã phát hành không bị ghi đè. Phân biệt `local-only`, `remote-review-branch` và release đã merge/tag; candidate có trên remote chưa tự trở thành stable release.
 - Giữ scoped registry OpenUPM hiện có cho MCP/third-party; không thêm scope `com.dreamy` và không đăng package Dreamy lên OpenUPM.
 - Package embedded trong template có chủ đích giữ provenance. Khi chuyển một package sang Git, bỏ embedded copy bằng thay đổi riêng sau verification; tránh bản embedded che source được chọn.
 - Kiểm clean consumer Git preset không dựa vào Assets/Library/sandbox của template. Phân biệt remote access hiện tại với auth private thực tế; thử nhánh thiếu auth mà không in credential.
@@ -236,7 +238,7 @@ Phần package và Debugger được tiếp tục. Registry Dreamy không còn l
 - Đo số tài liệu/byte phải đọc trước và sau trên cùng tác vụ; không công bố giảm token khi chưa đo.
 - CI chạy static docs/catalog/package checks; Unity compile/EditMode/PlayMode chỉ ở phạm vi thay đổi cần chứng minh. Không chạy batchmode trên project đang mở trong Editor.
 - Mỗi PR báo `pass`, `fail`, `degraded` hoặc `not-run` với bằng chứng mới đúng revision/phạm vi. Không dùng receipt cũ để xác nhận runtime mới.
-- Package-source fixes đã có remote release hoặc được ghi rõ local-only; consumer Git preset resolve/compile đủ dependency từ project sạch, không dựa vào sandbox.
+- Package-source fixes có release hoặc ghi rõ candidate `local-only`/`remote-review-branch`; consumer Git preset resolve/compile đủ dependency từ project sạch, không dựa vào sandbox.
 - Không đổi nguồn/license/phân phối lại DOTween khi chưa có quyết định riêng của lead. Giữ visibility hiện tại theo lựa chọn người dùng; không tự chuyển repo hoặc phát hành trên OpenUPM.
 
 ## Nguồn kỹ thuật tham chiếu

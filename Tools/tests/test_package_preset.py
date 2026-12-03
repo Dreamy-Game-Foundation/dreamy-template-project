@@ -67,14 +67,20 @@ class PackagePresetTests(unittest.TestCase):
             self.assertEqual(result['dependencies'][name], expected)
 
     def test_embedded_package_cannot_be_silently_shadowed(self):
-        embedded = self.packages / 'com.dreamy.ui'
-        embedded.mkdir()
-        (embedded / 'package.json').write_text('{"name":"com.dreamy.ui"}')
-        before = self.path.read_bytes()
-        result = self.cli('--apply')
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn('Embedded package', result.stderr)
-        self.assertEqual(self.path.read_bytes(), before)
+        for folder in ('com.dreamy.ui', 'CustomUI'):
+            with self.subTest(folder=folder):
+                embedded = self.packages / folder
+                embedded.mkdir()
+                (embedded / 'package.json').write_text('{"name":"com.dreamy.ui"}')
+                try:
+                    before = self.path.read_bytes()
+                    result = self.cli('--apply')
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn('Embedded package', result.stderr)
+                    self.assertEqual(self.path.read_bytes(), before)
+                finally:
+                    (embedded / 'package.json').unlink()
+                    embedded.rmdir()
 
     def test_old_dreamy_registry_scope_is_rejected(self):
         self.manifest['scopedRegistries'][0]['scopes'].append('com.dreamy')
