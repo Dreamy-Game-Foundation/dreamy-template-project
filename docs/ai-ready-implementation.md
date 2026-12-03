@@ -13,7 +13,7 @@ Phạm vi triển khai: **chỉ agent, skill, rule và convention Unity/C#; khô
 
 Bằng chứng mới: [git-distribution.json](evidence/ai-ready/git-distribution.json). Receipt cũ bên dưới giữ scope/revision lịch sử; không dùng để khẳng định các phần chưa kiểm.
 
-[Template draft PR #1](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/pull/1) đã có hosted [CI pass tại `01ee122`](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/actions/runs/47091398714): docs/config, skill copy và bảy merge regressions. Follow-up embedded identity được kiểm local riêng; kết quả CI revision trước không thay bằng chứng revision mới. Không merge main hoặc đánh dấu full runtime/native-client acceptance từ CI docs.
+[Template draft PR #1](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/pull/1) đã có hosted [CI pass tại `e91e703`](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/actions/runs/47091844116): docs/config, skill copy và bảy merge regressions, bao gồm follow-up nhận diện embedded theo package ID. Không merge main hoặc đánh dấu full runtime/native-client acceptance từ CI docs.
 
 ## Đã làm
 

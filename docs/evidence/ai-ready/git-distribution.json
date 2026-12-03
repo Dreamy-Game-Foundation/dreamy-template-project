@@ -210,7 +210,6 @@
     "Claude project MCP still needs native user approval; no independent model benchmark",
     "Debugger broad screenshot flake remains unexplained; narrow green runs do not replace the failed broad receipt",
     "Open main Editor and all unrelated sandbox work were preserved",
-    "Hosted CI passed at 01ee122; follow-up embedded identity change checked locally; new hosted result is separate",
     "Player/device/landscape excluded"
   ],
   "portableClone": {
@@ -243,14 +242,14 @@
     "pullRequest": "https://github.com/Dreamy-Game-Foundation/dreamy-template-project/pull/1"
   },
   "hostedCI": {
-    "headSha": "01ee12251c1cf242c170094f4c3c4ece2a4018de",
+    "headSha": "e91e7035622ae48450089d7b20783d6733ec6cc4",
     "conclusion": "success",
-    "url": "https://github.com/Dreamy-Game-Foundation/dreamy-template-project/actions/runs/47091398714",
+    "url": "https://github.com/Dreamy-Game-Foundation/dreamy-template-project/actions/runs/47091844116",
     "steps": [
       "docs/config/pinned closure",
       "Claude skill copies",
       "seven manifest merge regressions"
     ],
-    "limit": "Run precedes follow-up embedded identity fix; follow-up tests pass locally, new hosted run required for that revision"
+    "limit": "Checks cover the embedded identity follow-up; this receipt update changes documentation only"
   }
 }
