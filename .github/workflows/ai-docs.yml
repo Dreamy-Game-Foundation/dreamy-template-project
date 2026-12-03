@@ -14,6 +14,8 @@ on:
       - 'docs/**'
       - 'Tools/check-ai-docs.py'
       - 'Tools/sync-ai-skills.py'
+      - 'Tools/apply-package-preset.py'
+      - 'Tools/tests/**'
       - '.github/workflows/ai-docs.yml'
   push:
     branches: [main]
@@ -29,6 +31,8 @@ on:
       - 'docs/**'
       - 'Tools/check-ai-docs.py'
       - 'Tools/sync-ai-skills.py'
+      - 'Tools/apply-package-preset.py'
+      - 'Tools/tests/**'
       - '.github/workflows/ai-docs.yml'
   workflow_dispatch:
 
@@ -47,3 +51,5 @@ jobs:
         run: python3 Tools/check-ai-docs.py
       - name: Check generated Claude skill copies
         run: python3 Tools/sync-ai-skills.py --check
+      - name: Check safe package preset merge
+        run: python3 -B -m unittest discover -s Tools/tests -p 'test_*.py'

@@ -38,4 +38,4 @@ Trước mọi mutation, đọc identity/project path, Unity version, scene dirt
 
 ## Phạm vi chưa được chứng minh bởi clone check
 
-Clone/check pass xác nhận các file portable và liên kết/config nội bộ. UPM tải Git dependencies vẫn cần Git, mạng/quyền repo và đúng Unity; không coi kiểm docs là compile pass trên máy mới. Build signing/device, hành vi landscape, host gateways và phiên native model cần nghiệm thu riêng. Các sửa đổi package/Debugger và publish registry hiện được hoãn theo yêu cầu.
+Clone/check pass xác nhận các file portable và liên kết/config nội bộ. UPM tải Git dependencies vẫn cần Git, mạng/quyền repo và đúng Unity; xem [GitHub private + preset](../packages/registry.md) để cấu hình auth và merge dependency. Không coi kiểm docs là compile pass trên máy mới. Package/Debugger đã được tiếp tục; registry Dreamy bỏ khỏi plan. Landscape, player build và test thiết bị nằm ngoài phạm vi hiện hành; host gateways và phiên native model cần bằng chứng riêng.

@@ -18,6 +18,8 @@ CLAUDE.md import AGENTS; `.claude/skills` là bản copy portable từ `.agents/
 
 `.mcp.json` khai HTTP endpoint cùng cổng với Codex. Khi phiên mới nạp cấu hình, xác minh bằng danh sách MCP/skill của client; file tồn tại chưa chứng minh client đã trust/nạp server.
 
+Kiểm local mới nhất: `claude mcp get ai-game-developer` đọc đúng project config/type/URL nhưng báo **Pending approval**. Mở Claude Code tại project và duyệt MCP project bằng giao diện native của Claude trước khi kiểm kết nối; không sửa trust global hoặc dùng cờ bỏ qua permission để thay thao tác này. Đây là trạng thái riêng của client trên máy, không phải lỗi transport. Codex đã đọc HTTP config và dùng RQL/C# thành công trong phiên hiện tại; chưa có benchmark model độc lập cho hai client.
+
 ## Unity MCP
 
 Manifest pin **2.0.1**, đối chiếu [upstream release](https://github.com/IvanMurzak/Unity-MCP/releases/tag/2.0.1). Đã thêm config Claude và giữ endpoint local `http://127.0.0.1:24340/mcp`; mỗi project mở đồng thời phải dùng cổng riêng.

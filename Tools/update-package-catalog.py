@@ -174,7 +174,8 @@ for package_file in sorted((args.sandbox / 'LocalPackages').glob('com.dreamy.*/p
 (ROOT / 'docs/packages/catalog.json').write_text(json.dumps({
     'schemaVersion': 1, 'observedOn': '2026-12-03',
     'policy': 'Discovery only. Verify installed source, compatibility and tests before API claims.',
-    'owner': 'Dreamy-Game-Foundation', 'registry': {'status': 'pending-endpoint'},
+    'owner': 'Dreamy-Game-Foundation',
+    'registry': {'status': 'not-planned', 'reason': 'GitHub private + pinned manifest presets selected'},
     'packages': records,
 }, indent=2, ensure_ascii=False) + '\n')
 print(f'Generated discovery catalog and source-linked quickstarts for {len(records)} packages.')

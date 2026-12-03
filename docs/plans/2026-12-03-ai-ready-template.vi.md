@@ -4,21 +4,24 @@ Ngày lập: 2026-12-03. Baseline template: `90c959b`. Trạng thái: **đang tr
 
 ## Trạng thái sau đợt commit và kiểm tra tiếp
 
-**Điều chỉnh phạm vi mới:** người dùng yêu cầu để các thay đổi package làm sau. Giữ các commit/bản vá đã có; không sửa tiếp package, không chẩn đoán/sửa Debugger, không tag/push/publish hoặc chuyển dependency registry trong nhánh công việc hiện tại. Tiếp tục tài liệu, cấu hình và kiểm tra chỉ thuộc template.
+**Điều chỉnh phạm vi hiện hành:** tiếp tục toàn bộ phần còn lại, gồm package và kiểm tra Editor liên quan. Người dùng đã chọn **GitHub private + manifest preset**, không dựng registry Dreamy, không đưa package lên OpenUPM, không đổi license. Bỏ qua landscape, player build và test thiết bị. Việc hoãn package ở đợt trước đã kết thúc; các receipt lịch sử vẫn giữ nguyên phạm vi của lượt chạy đó.
+
+**Visibility đã chốt 2026-12-03:** GitHub API báo template và 20 repo `com.dreamy.*` hiện PUBLIC; người dùng chọn **giữ visibility hiện tại, chỉ chuẩn bị hỗ trợ private**. Không đổi quyền truy cập hoặc license. “GitHub private + preset” ở đây là khả năng hỗ trợ, không phải tuyên bố các repo đã private.
 
 | Phần việc | Trạng thái |
 | --- | --- |
 | Baseline, tài liệu, convention và package-first | Đã commit; bộ 12 skill/4 agent đã kiểm cấu trúc/config |
-| Quickstart/catalog và dependency/input patch | Đã commit local tại 20 repo package; consumer tarball compile pass |
+| Quickstart/catalog và dependency/input patch | Đã push đúng commit đã review lên 20 nhánh package và tạo 20 draft PR; consumer Git/tarball compile pass |
 | Presenter lifecycle regression | Chuyển đúng test layer; 319/319 EditMode pass, sáu presenter PlayMode pass |
-| PlayMode rộng với graphics | 131/136; năm lỗi Debugger 0.1.7 còn mở, chưa toàn-suite acceptance |
-| MCP 2.0.1 | Protocol live/RQL/C# pass; chưa mở phiên model native của hai client |
-| Scoped registry / remote package release | Chờ endpoint/auth/review; chưa tag/push/publish |
-| Landscape | Hướng dẫn đã có; prefab variant và device visual matrix chưa yêu cầu triển khai |
-| Kiểm tra docs/config trong CI | Đã thêm script chỉ đọc và GitHub workflow; kiểm local pass, hosted CI chưa chạy |
+| PlayMode rộng với graphics | Lịch sử 131/136; lượt mới trên clone Debugger 96/97 (cả năm lỗi cũ pass), một pixel-capture flake chưa giải thích. Nhóm screenshot riêng 24/24; không coi đây là full-suite pass |
+| MCP 2.0.1 | Codex native C#/RQL đọc đúng project/scene/Console pass; Claude CLI đọc config được nhưng project MCP Pending approval, chưa nghiệm thu kết nối Claude |
+| Phân phối package | Giữ visibility hiện tại; hỗ trợ private qua SSH/HTTPS, helper merge/rollback, ba clean consumer compile pass; Economy New-only input/presenter 9/9 pass. Registry production bỏ khỏi kế hoạch |
+| Remote package release | 20 candidate có draft PR/remote commit receipt; bốn pin vá đã cập nhật preset và UPM lock consumer xác nhận đúng hash. Chưa merge main hoặc tag release |
+| Landscape / player build / device | Loại khỏi đợt triển khai này theo yêu cầu; hướng dẫn landscape cũ giữ để tham khảo |
+| Kiểm tra docs/config trong CI | Docs/skill checks + closure/pin snapshot và 7 regression merge helper pass local; workflow cập nhật. Hosted CI chưa chạy |
 | Ví dụ luồng sử dụng | Đã có panel, config/save, Daily Reward và capability chưa biết; source walkthrough, chưa phải benchmark model |
 | Clone/máy mới | Clone Git sạch tại 9bf0c32 chạy docs/config checks pass, native Codex config parse độc lập; hướng dẫn onboarding đã sửa drift. Không phải Unity/client-model acceptance |
-| Unity first-open | Phát hiện marker MCP ready được commit trong khi NuGet DLL bị ignore; chỉ sửa baseline ProjectSettings và thêm check. Clone candidate 34/34 EditMode + 12/12 PlayMode liên quan pass; bằng chứng ở clean-unity-consumer.json, package vẫn hoãn |
+| Unity first-open | Đã sửa baseline ProjectSettings và thêm check marker MCP ready khi chưa có NuGet DLL. Clone candidate 34/34 EditMode + 12/12 PlayMode liên quan pass; bằng chứng ở clean-unity-consumer.json |
 
 Commit/artifact ledger và các giới hạn tại [báo cáo](../ai-ready-implementation.md), [release preparation](../packages/release-preparation.json).
 
@@ -28,7 +31,7 @@ Giúp Claude/Codex tìm đúng luật, package, API và điểm tích hợp vớ
 
 Giữ kiến trúc hiện tại. Chuẩn hóa cách sử dụng `GameInstaller`, MVP, DI qua composition root, UniTask, EventBus và dữ liệu theo owner. Không thay DI framework, viết lại foundation hoặc tự xây thêm shop/save/tutorial chỉ để minh họa convention.
 
-Ưu tiên triển khai: **tài liệu + convention + package discovery → dependency/input → registry → MCP → responsive**. Registry là hạng mục chính của kế hoạch vì tổ chức dự kiến xây scoped registry; manifest Git là giải pháp dùng ngay trong lúc chờ.
+Ưu tiên triển khai: **tài liệu + convention + package discovery → dependency/input → GitHub + manifest preset → MCP**. Git là phương án phân phối chính thức của đợt này; không phụ thuộc endpoint registry, dịch vụ trả phí hoặc việc mở mã nguồn. Landscape không nằm trong nghiệm thu hiện hành.
 
 ## 2. Kết quả khảo sát
 
@@ -56,7 +59,7 @@ Giữ kiến trúc hiện tại. Chuẩn hóa cách sử dụng `GameInstaller`,
 
 - Ghi project profile: Unity, input, render pipeline đang active, manifest/lock, asmdef, scene khởi động và test hiện có.
 - Đối chiếu phiên bản khai báo, phiên bản `package.json`, commit resolved và compatibility record. Phân biệt dependency version cũ với lỗi không tương thích đã chứng minh.
-- Chốt revision toolkit dùng cho đợt tích hợp; xem trước nội dung cài bằng `--dry-run`. Kiểm tra hỗ trợ Claude thực tế; chưa có adapter thì lập patch upstream, không coi file cấu hình là bằng chứng hoạt động.
+- Chốt revision toolkit và xem diff selection agent/skill/convention trước khi tích hợp; không cài runtime CLI/harness. Kiểm tra hỗ trợ Claude thực tế; chưa có adapter thì chuẩn bị patch nguồn, không coi file cấu hình là bằng chứng hoạt động.
 - Xác định repo nguồn của từng package embedded và quy trình đồng bộ về template. Bản vá reusable phải có upstream owner/release; tránh duy trì hai bản package khác nhau vô thời hạn.
 - Tạo checkpoint cho công việc triển khai kéo dài nhiều phiên, ghi phạm vi, bước kế tiếp và bằng chứng mới. Không đổi checkpoint công việc cũ thành checkpoint của kế hoạch này.
 
@@ -136,13 +139,13 @@ Các hướng dẫn audio/feedback/localization, daily/shop/settings/tutorial/pr
 
 ## 6. Giai đoạn 3 — Ưu tiên package Dreamy và API quickstart
 
-**Ước lượng: 1,5–2 ngày. Giải quyết #3 và chuẩn bị registry.**
+**Ước lượng: 1,5–2 ngày. Giải quyết #3 và chuẩn bị manifest preset.**
 
 ### 6.1. Quy trình trước khi triển khai feature
 
 1. Tìm owner trong template và package đã cài.
 2. Tra catalog Dreamy: capability → package → phiên bản → tài liệu/API → dependency → sample → verification.
-3. Nếu chưa có cục bộ, tra registry và repo trong organization `Dreamy-Game-Foundation`; giai đoạn chưa có registry dùng catalog nguồn đã ghi provenance. Registry search cần metadata capability/keyword, không chỉ tìm theo tên.
+3. Nếu chưa có cục bộ, tra catalog và repo trong organization `Dreamy-Game-Foundation` bằng quyền GitHub hiện có. Tìm theo capability/keyword, không chỉ theo tên. Package bên thứ ba vẫn có thể dùng registry đã cấu hình; package Dreamy dùng Git.
 4. Kiểm tra Unity/version, Runtime/Editor asmdef, dependency, compatibility commit và license hiện hành.
 5. Nếu phù hợp: dùng package và viết glue nhỏ ở project. Nếu thiếu phần mở rộng: dùng extension point hoặc chuẩn bị bản vá upstream.
 6. Chỉ viết mới khi chưa có capability phù hợp hoặc có ràng buộc được chứng minh. Ghi ngắn đã tìm ở đâu, thiếu gì và owner của phần mới; không yêu cầu xin phép lặp lại cho các quyết định triển khai thông thường đã được giao.
@@ -157,7 +160,7 @@ Schema tối thiểu: package ID, capability, repo/registry, version + commit, U
 
 Mỗi README package có: mục đích; 3–5 thao tác API có thật; asmdef cần tham chiếu; dependency; đoạn tích hợp root ngắn; lifecycle/cleanup; sample và test. Tách dependency bắt buộc, integration tùy chọn và sample. Quickstart được kiểm tra ở repo nguồn package và minimal consumer; không chỉ chạy trong template đầy đủ dependency.
 
-Xuất manifest mẫu cho ba bộ: foundation, UI, economy/features. Git URL pin đủ dependency trong thời gian chưa có registry. Khi registry sẵn sàng, sinh biến thể semver từ cùng catalog và kiểm tra không có placeholder trong bản copy-paste chính thức.
+Xuất manifest mẫu cho ba bộ: foundation, UI, economy/features. Git URL pin đủ dependency trực tiếp vì UPM không tự resolve dependency Git giữa các package. Có hướng dẫn SSH/HTTPS cho repo private, merge vào project hiện có và kiểm tra conflict/embedded shadow trước khi dùng. Không có placeholder hoặc hash local chưa push trong preset dùng ngay.
 
 **Nghiệm thu:** tác vụ “thêm daily/mission/localization” luôn có kết quả discovery trước thiết kế; không mặc định viết lại. Các đoạn quickstart compile với đúng package/version được ghi; package không có trong baseline không được ghi là đã hỗ trợ runtime.
 
@@ -174,19 +177,21 @@ Xuất manifest mẫu cho ba bộ: foundation, UI, economy/features. Git URL pin
 
 **Nghiệm thu:** compile/test liên quan ở package nguồn và minimal consumer; import Settings/Shop sample không thiếu assembly. Template bootstrap và panel smoke pass. Không mất GUID, missing script, serialized reference hoặc tùy biến sample. Static check không thay thế PlayMode/input check.
 
-## 8. Giai đoạn 5 — Scoped registry Dreamy và pin dependency
+## 8. Giai đoạn 5 — GitHub private, manifest preset và pin dependency
 
-**Ước lượng: 2–3 ngày sau khi có hạ tầng/quyền publish. Giải quyết #6, #12.**
+**Phương án đã chốt với người dùng: GitHub private + manifest preset. Giải quyết #6, #12; không cần server/domain/registry riêng.**
 
-- Chốt owner vận hành, endpoint, authentication, nơi lưu package và quy trình backup. Chọn registry tương thích UPM sau một spike; có thể dùng Verdaccio nếu đáp ứng nhu cầu vận hành.
-- Scope `com.dreamy` trỏ registry tổ chức; giữ OpenUPM cho scope hiện tại. Không thêm scope rộng để chặn nhầm package Unity/third party.
-- Publish theo thứ tự dependency graph và phiên bản metadata đã đối chiếu. Một version là immutable; CI kiểm manifest, asmdef, dependency closure, test phù hợp, nội dung artifact và minimal consumer trước publish.
-- Xử lý dependency ngoài Dreamy: registry Dreamy không tự cung cấp UniTask/DOTween chỉ vì đã khai trong package.json. Chọn nguồn phân phối và pin hợp lệ cho cả dependency này; không đổi tên/mirror tùy tiện.
-- Chuyển template sang registry bằng PR riêng sau khi clean consumer resolve thành công. Package embedded có chủ đích để phát triển được tài liệu hóa; bản template tiêu thụ registry không giữ embedded copy vô tình che bản đã publish.
-- Không commit credential; cung cấp hướng dẫn auth cho máy dev/CI. Lưu manifest/lock baseline để rollback và thử cả clone sạch, cache trống, auth thiếu và registry không sẵn sàng.
-- UniTask/DOTween: đánh giá pin tại hash đang resolved trước để tách reproducibility khỏi nâng cấp. Đổi nguồn DOTween là quyết định riêng sau khi lead xác nhận nguồn/license/khả năng redistribute; không khẳng định mirror vi phạm chỉ từ URL.
+- Giữ repo/license hiện có; hỗ trợ repo private bằng SSH hoặc Git credential manager. Không ghi token, SSH private key hoặc URL chứa credential vào project. CI dùng credential riêng được cấp quyền đọc tất cả dependency private.
+- Ghi nhận visibility thực tế trước khi đổi. Đổi PUBLIC → PRIVATE là thao tác riêng cần xác nhận phạm vi, không suy ra từ việc thêm tài liệu auth.
+- Ba preset foundation/UI/economy khai đủ dependency Git và third-party, pin tag/commit có trên remote. Có công cụ merge dry-run, không thay manifest/lock toàn bộ hoặc xóa embedded package tự động.
+- Trước khi cập nhật pin: kiểm dependency closure, asmdef, changelog, test package và consumer tối thiểu. Chỉ cập nhật sau khi commit/tag có trên remote; version/tag đã phát hành không bị ghi đè. Bản vá chưa phát hành tiếp tục ghi local-only.
+- Giữ scoped registry OpenUPM hiện có cho MCP/third-party; không thêm scope `com.dreamy` và không đăng package Dreamy lên OpenUPM.
+- Package embedded trong template có chủ đích giữ provenance. Khi chuyển một package sang Git, bỏ embedded copy bằng thay đổi riêng sau verification; tránh bản embedded che source được chọn.
+- Kiểm clean consumer Git preset không dựa vào Assets/Library/sandbox của template. Phân biệt remote access hiện tại với auth private thực tế; thử nhánh thiếu auth mà không in credential.
+- Rollback bằng manifest + lock trước thay đổi; để UPM resolve, không tự viết kết quả lock. Không hứa cache mạng trống nếu dùng cache UPM chung.
+- UniTask/DOTween: giữ pin hash đã resolved. Không mirror/publish lại, đổi license hoặc đổi nguồn DOTween trong đợt này; quyết định thay vendor để riêng cho lead.
 
-**Nghiệm thu:** project ngoài template chỉ thêm registry + các package trực tiếp của bộ đã chọn và resolve đủ dependency. Không dựa vào `Library` của template. Có publish receipt/version, hướng rollback và đường Git pin dùng trong giai đoạn chuyển tiếp.
+**Nghiệm thu:** project ngoài template merge một preset và UPM resolve/compile đủ dependency từ Git, không cần registry Dreamy hay sandbox. Có hướng dẫn auth private, conflict/embedded checks và rollback. Pin remote và bản vá local được phân biệt. Repo chỉ được ghi private sau khi GitHub xác nhận visibility; auth private chỉ ghi pass khi có phép thử matching.
 
 ## 9. Giai đoạn 6 — Claude MCP và đánh giá nâng Unity MCP
 
@@ -198,7 +203,7 @@ Tách làm hai thay đổi: thêm `.mcp.json` Claude cho phiên bản đã biế
 
 Nghiệm thu từ phiên Codex và Claude mới: kết nối đúng project, đọc scene/Console, kiểm tra compile và chạy một test phù hợp; thử RQL/C# execution vô hại nếu có. Nếu thêm thử mutation thì dùng scene tạm và dọn sau kiểm tra. Giữ rollback package/lock/client config tương ứng. Không gọi MCP hoạt động chỉ vì đã ghi file config.
 
-## 10. Giai đoạn 7 — Hướng dẫn landscape và kiểm tra UI
+## 10. Giai đoạn 7 — Landscape (bỏ qua trong đợt hiện hành)
 
 **Ước lượng: 0,5 ngày tài liệu; thêm 1–2 ngày nếu làm prefab/layout. Giải quyết #14.**
 
@@ -215,7 +220,7 @@ Bản đầu ghi rõ orientation, CanvasScaler, anchor/safe area, camera và cá
 | 3 | Catalog package-first, quickstart, manifest Git presets | PR 1–2, xác minh API | Toolkit + các repo package + template |
 | 4 | Input/dependency patch và đồng bộ release | Baseline; bổ sung catalog sau release | Repo package + template |
 | 5 | Backup/IDE cleanup, sample path/provenance | Baseline; sample phải đối chiếu nguồn | Template |
-| 6 | Registry pipeline + migration template + dependency pin | PR 3–4, hạ tầng, quyết định nguồn/license liên quan | Registry infra + repo package + template |
+| 6 | Git private auth + manifest preset/merge/rollback + dependency pin | PR 3–4, quyền đọc remote; release theo visibility đã xác nhận | Repo package + template |
 | 7 | Claude MCP; upgrade MCP thành commit/PR tách biệt | PR 1; version/tool spike | Template, toolkit adapter nếu cần |
 | 8 | Landscape guide; prefab variant tùy nhu cầu | Tài liệu UI; stable sample paths | Template + package sample khi phù hợp |
 
@@ -223,7 +228,7 @@ Bản đầu ghi rõ orientation, CanvasScaler, anchor/safe area, camera và cá
 
 ## 12. Điều kiện hoàn thành toàn bộ
 
-Phần package/remote registry/Debugger dưới đây được hoãn theo điều chỉnh phạm vi ở đầu plan. Template có thể nghiệm thu riêng tài liệu/config; không dùng kết quả đó để đánh dấu phần package/device/client chưa chạy là hoàn thành.
+Phần package và Debugger được tiếp tục. Registry Dreamy không còn là điều kiện hoàn thành vì đã chọn Git; landscape/player build/device không thuộc phạm vi. Các giới hạn native client, remote release, visibility/auth và hosted CI phải ghi theo bằng chứng thực tế, không dùng kết quả docs để thay thế.
 
 - Clone sạch có hướng dẫn chung, agent/skill/rule theo toolkit revision cố định và docs liên kết đúng; không đòi công cụ chỉ tồn tại trên máy tác giả.
 - Claude và Codex đều tìm được owner/convention/package qua phiên mới; tác vụ không liên quan không phải đọc toàn bộ bộ skill.
@@ -231,8 +236,8 @@ Phần package/remote registry/Debugger dưới đây được hoãn theo điề
 - Đo số tài liệu/byte phải đọc trước và sau trên cùng tác vụ; không công bố giảm token khi chưa đo.
 - CI chạy static docs/catalog/package checks; Unity compile/EditMode/PlayMode chỉ ở phạm vi thay đổi cần chứng minh. Không chạy batchmode trên project đang mở trong Editor.
 - Mỗi PR báo `pass`, `fail`, `degraded` hoặc `not-run` với bằng chứng mới đúng revision/phạm vi. Không dùng receipt cũ để xác nhận runtime mới.
-- Package-source fixes đã có release hoặc được ghi rõ đang chờ upstream; registry consumer resolve được đủ dependency từ môi trường sạch.
-- Lead xác nhận phương án nguồn/license DOTween trước bước đổi nguồn/phân phối có liên quan; endpoint/quyền registry được chốt trước migration. Các quyết định này không cản việc làm tài liệu và convention trước.
+- Package-source fixes đã có remote release hoặc được ghi rõ local-only; consumer Git preset resolve/compile đủ dependency từ project sạch, không dựa vào sandbox.
+- Không đổi nguồn/license/phân phối lại DOTween khi chưa có quyết định riêng của lead. Giữ visibility hiện tại theo lựa chọn người dùng; không tự chuyển repo hoặc phát hành trên OpenUPM.
 
 ## Nguồn kỹ thuật tham chiếu
 

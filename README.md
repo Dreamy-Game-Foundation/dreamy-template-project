@@ -41,4 +41,4 @@ Bắt đầu từ [AGENTS.md](AGENTS.md), dùng [workflow](docs/agents/dreamy-wo
 [Foundation](docs/packages/manifest-presets/foundation.json) · [UI](docs/packages/manifest-presets/ui.json) · [Economy/features](docs/packages/manifest-presets/economy.json).
 Đây là các fragment `dependencies` dùng Git pin; hướng dẫn ghép và điều kiện phiên bản nằm trong [quickstart](docs/packages/quickstart.md).
 
-Scoped registry Dreamy: xem [lộ trình và cấu hình](docs/packages/registry.md). Chưa cấu hình endpoint production cho đến khi registry tổ chức sẵn sàng.
+Phân phối package: [GitHub private + manifest preset](docs/packages/registry.md), có hướng dẫn SSH/HTTPS và helper merge; không cần registry Dreamy.

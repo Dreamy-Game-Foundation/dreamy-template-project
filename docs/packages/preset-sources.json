@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-03",
+  "policy": "Metadata from pinned Git source, not the evolving discovery catalog. Check Unity consumer receipts for compatibility. Registry Unity dependencies resolve through UPM; Git/Dreamy dependencies must be explicit.",
+  "packages": {
+    "com.cysharp.unitask": {
+      "url": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#e5acc106ee196bc5a32fb14cdf2987b0f96d11e0",
+      "resolvedCommit": "e5acc106ee196bc5a32fb14cdf2987b0f96d11e0",
+      "version": "2.5.11",
+      "manifestSha256": "8473f09629d9ba43e6e6cbac02a6b5e0432c683855ccf77e840e48814f35e0b3",
+      "dependencies": {}
+    },
+    "com.demigiant.dotween": {
+      "url": "https://github.com/grashaar/DOTween.git#4c1537e2a618043d52436f65411f18919b8c1318",
+      "resolvedCommit": "4c1537e2a618043d52436f65411f18919b8c1318",
+      "version": "0.0.3",
+      "manifestSha256": "8aeabcc9ce56eb6a0d4242606c93157f7e7dce85ee9fd5a0bbb217e99c1a24f0",
+      "dependencies": {}
+    },
+    "com.dreamy.core": {
+      "url": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#a491b74282456ddf7a707f5bf4e31f08c589627d",
+      "resolvedCommit": "a491b74282456ddf7a707f5bf4e31f08c589627d",
+      "version": "1.2.0",
+      "manifestSha256": "e158bb7ffcfcffafdfbda4c4f4d2ea2edc788df0abde9f94fbff1ac4fd226bd2",
+      "dependencies": {}
+    },
+    "com.dreamy.assets": {
+      "url": "https://github.com/Dreamy-Game-Foundation/com.dreamy.assets.git#v1.0.1",
+      "resolvedCommit": "8785340d88041f6c06e5986818f22d9d7eb1f547",
+      "version": "1.0.1",
+      "manifestSha256": "8b4d03334cf5f0fd15e6bcc4be8f0d36c7c6bad7f51df95cf0178a0b69348f8b",
+      "dependencies": {
+        "com.unity.addressables": "2.7.2",
+        "com.cysharp.unitask": "2.5.10",
+        "com.dreamy.core": "1.1.2"
+      }
+    },
+    "com.dreamy.audio": {
+      "url": "https://github.com/Dreamy-Game-Foundation/com.dreamy.audio.git#v1.0.5",
+      "resolvedCommit": "59e8d8256c1dd2b796ef31ffefe3ebdec9074d49",
+      "version": "1.0.5",
+      "manifestSha256": "447740ab427db255d9829b6d31718ab94c2fce5eea4a716b7843e6cfd5888b0f",
+      "dependencies": {
+        "com.unity.ugui": "2.0.0",
+        "com.unity.modules.audio": "1.0.0",
+        "com.unity.modules.physics": "1.0.0",
+        "com.unity.modules.particlesystem": "1.0.0"
+      }
+    },
+    "com.dreamy.dataconfig": {
+      "url": "https://github.com/Dreamy-Game-Foundation/com.dreamy.dataconfig.git#b8b9de2827ccfe103d231ba97d1030af087e5415",
+      "resolvedCommit": "b8b9de2827ccfe103d231ba97d1030af087e5415",
+      "version": "1.0.2",
+      "manifestSha256": "36b1506f0bcf3a2899403d8490ab2809bee8708a073c84177e39f5dc44cb6d2b",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.cysharp.unitask": "2.5.10"
+      }
+    },
+    "com.dreamy.datasave": {
+      "url": "https://github.com/Dreamy-Game-Foundation/com.dreamy.datasave.git#v1.0.1",
+      "resolvedCommit": "8e8fcc82ff953c92986167c794e7c076b0d48236",
+      "version": "1.0.1",
+      "manifestSha256": "7696e2eebc907d32ca6f64273606e734a3f1aa193fb6efe97db5568122ff50cf",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.1"
+      }
+    },
+    "com.dreamy.feedback": {
+      "url": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feedback.git#v0.4.1",
+      "resolvedCommit": "02de01d1f1aec1edaf689dfae2c53b949ee70650",
+      "version": "0.4.1",
+      "manifestSha256": "a60bf22647100252f94b934e69d77c9bf1ecac9845ce2a554ecaa9e8175a67b7",
+      "dependencies": {
+        "com.unity.ugui": "2.0.0",
+        "com.unity.modules.particlesystem": "1.0.0",
+        "com.cysharp.unitask": "2.5.10",
+        "com.unity.modules.imageconversion": "1.0.0"
+      }
+    },
+    "com.dreamy.feature": {
+      "url": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.git#fec5ceeb850964c4a76d5b763cef3c1db406fec1",
+      "resolvedCommit": "fec5ceeb850964c4a76d5b763cef3c1db406fec1",
+      "version": "0.2.0",
+      "manifestSha256": "74d167d8a36d2643ffa04a1d4d2d119318747916c88c3f5cfc7e9abb2e192b31",
+      "dependencies": {}
+    },
+    "com.dreamy.ui": {
+      "url": "https://github.com/Dreamy-Game-Foundation/com.dreamy.ui.git#70ac152a3da6e494b8f260044b4d07414ef6e22d",
+      "resolvedCommit": "70ac152a3da6e494b8f260044b4d07414ef6e22d",
+      "version": "1.2.1",
+      "manifestSha256": "f1451b8c3c7a3a4805d939cff9af6f2a7bd696c7dcdfc802ccf81f6773473999",
+      "dependencies": {
+        "com.unity.ugui": "2.0.0",
+        "com.cysharp.unitask": "2.5.10",
+        "com.demigiant.dotween": "0.0.3",
+        "com.dreamy.core": "1.1.2",
+        "com.dreamy.assets": "1.0.1",
+        "com.unity.inputsystem": "1.19.0"
+      }
+    },
+    "com.dreamy.feature.economy": {
+      "url": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.economy.git#2ed43e881a879d93eab9d67f88e5c1c50b0ad77e",
+      "resolvedCommit": "2ed43e881a879d93eab9d67f88e5c1c50b0ad77e",
+      "version": "0.8.1",
+      "manifestSha256": "cd014277e99ff25e55f42c40372ccad8af109c3ea5627ef3b2f33cd2fd1a01b4",
+      "dependencies": {
+        "com.dreamy.core": "1.1.2",
+        "com.dreamy.ui": "1.0.5",
+        "com.dreamy.datasave": "0.2.0",
+        "com.cysharp.unitask": "2.5.10",
+        "com.unity.ugui": "2.0.0",
+        "com.dreamy.feature": "0.2.0"
+      }
+    },
+    "com.dreamy.feature.settings": {
+      "url": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings.git#c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4",
+      "resolvedCommit": "c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4",
+      "version": "0.3.1",
+      "manifestSha256": "14f9454d0e3e25e3fb6e4014f0b599b37ef39b0232fd9b8b096f16d84ed9678b",
+      "dependencies": {
+        "com.dreamy.core": "1.1.2",
+        "com.dreamy.audio": "0.1.0",
+        "com.cysharp.unitask": "2.5.10",
+        "com.dreamy.feature": "0.1.0",
+        "com.dreamy.ui": "0.2.0",
+        "com.dreamy.feature.economy": "0.8.1"
+      }
+    },
+    "com.dreamy.feature.shop": {
+      "url": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop.git#0469288e6fa7dbe0184766137d320c832a8fdce6",
+      "resolvedCommit": "0469288e6fa7dbe0184766137d320c832a8fdce6",
+      "version": "0.3.1",
+      "manifestSha256": "6a3270ff98fb114f1f2e4eb7bbfa363d491218f647bbb4825af9daf5f2e72a42",
+      "dependencies": {
+        "com.dreamy.core": "1.1.2",
+        "com.dreamy.dataconfig": "0.2.0",
+        "com.dreamy.feature.economy": "0.8.0",
+        "com.dreamy.feature": "0.2.0",
+        "com.dreamy.ui": "1.0.5",
+        "com.cysharp.unitask": "2.5.10",
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.dreamy.feedback": "0.4.1"
+      }
+    }
+  },
+  "extraConsumerRequirements": {
+    "com.demigiant.dotween": [
+      "com.unity.modules.physics2d"
+    ]
+  }
+}

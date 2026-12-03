@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "templateBaseline": "9eb97a2",
+  "unity": "6000.4.12f1",
+  "scope": "GitHub distribution and AI-readiness completion; no landscape changes, player builds or device tests",
+  "decisions": {
+    "dreamyRegistry": "not-planned",
+    "openupmDreamyPublication": false,
+    "visibility": "Keep existing PUBLIC repositories; document private support only",
+    "licenseChanges": false
+  },
+  "gitConsumers": [
+    {
+      "preset": "foundation",
+      "project": "/tmp/dreamy-git-preset-foundation-vfh2y1m0/Consumer",
+      "exit": 0,
+      "initialLibrary": false,
+      "status": "pass",
+      "fileDependencies": false,
+      "templateAssetsUsed": false,
+      "gitHashes": {
+        "com.dreamy.core": "a491b74282456ddf7a707f5bf4e31f08c589627d",
+        "com.dreamy.assets": "8785340d88041f6c06e5986818f22d9d7eb1f547",
+        "com.dreamy.audio": "59e8d8256c1dd2b796ef31ffefe3ebdec9074d49",
+        "com.dreamy.dataconfig": "b8b9de2827ccfe103d231ba97d1030af087e5415",
+        "com.dreamy.datasave": "8e8fcc82ff953c92986167c794e7c076b0d48236",
+        "com.dreamy.feedback": "02de01d1f1aec1edaf689dfae2c53b949ee70650",
+        "com.dreamy.feature": "fec5ceeb850964c4a76d5b763cef3c1db406fec1"
+      },
+      "manifestSha256": "ccbf80c6f4cd39e44a3cc914e3c530b75bb0fcb48ec2b0515cd6fa6c9dd8b204",
+      "lockSha256": "ba78e3d22eb5207856d9ee72f92af7e1e231af980b4676156c7c963ef2b28be7"
+    },
+    {
+      "preset": "ui",
+      "project": "/tmp/dreamy-git-preset-ui-jqzlhl58/Consumer",
+      "exit": 0,
+      "initialLibrary": false,
+      "status": "pass",
+      "fileDependencies": false,
+      "templateAssetsUsed": false,
+      "gitHashes": {
+        "com.dreamy.core": "a491b74282456ddf7a707f5bf4e31f08c589627d",
+        "com.dreamy.assets": "8785340d88041f6c06e5986818f22d9d7eb1f547",
+        "com.dreamy.audio": "59e8d8256c1dd2b796ef31ffefe3ebdec9074d49",
+        "com.dreamy.dataconfig": "b8b9de2827ccfe103d231ba97d1030af087e5415",
+        "com.dreamy.datasave": "8e8fcc82ff953c92986167c794e7c076b0d48236",
+        "com.dreamy.feedback": "02de01d1f1aec1edaf689dfae2c53b949ee70650",
+        "com.dreamy.feature": "fec5ceeb850964c4a76d5b763cef3c1db406fec1",
+        "com.dreamy.ui": "70ac152a3da6e494b8f260044b4d07414ef6e22d"
+      },
+      "manifestSha256": "034a92c43efd855dfee41868b9b85d8a3a931ce6ac009e931018c5aabead17ba",
+      "lockSha256": "cf3cf649958dd2594f0fa7c57bf2b7d671c207daa2709f8fe65fa72fff09f5d7"
+    },
+    {
+      "preset": "economy",
+      "project": "/tmp/dreamy-git-preset-economy-k3omfaqy/Private consumer",
+      "exit": 0,
+      "initialLibrary": false,
+      "status": "pass",
+      "fileDependencies": false,
+      "templateAssetsUsed": false,
+      "gitHashes": {
+        "com.dreamy.core": "a491b74282456ddf7a707f5bf4e31f08c589627d",
+        "com.dreamy.assets": "8785340d88041f6c06e5986818f22d9d7eb1f547",
+        "com.dreamy.audio": "59e8d8256c1dd2b796ef31ffefe3ebdec9074d49",
+        "com.dreamy.dataconfig": "b8b9de2827ccfe103d231ba97d1030af087e5415",
+        "com.dreamy.datasave": "8e8fcc82ff953c92986167c794e7c076b0d48236",
+        "com.dreamy.feedback": "02de01d1f1aec1edaf689dfae2c53b949ee70650",
+        "com.dreamy.feature": "fec5ceeb850964c4a76d5b763cef3c1db406fec1",
+        "com.dreamy.ui": "70ac152a3da6e494b8f260044b4d07414ef6e22d",
+        "com.dreamy.feature.economy": "2ed43e881a879d93eab9d67f88e5c1c50b0ad77e",
+        "com.dreamy.feature.settings": "c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4",
+        "com.dreamy.feature.shop": "0469288e6fa7dbe0184766137d320c832a8fdce6"
+      },
+      "manifestSha256": "9eb96b04ef189195fb79383b308bdbecf68cb85f008589da1cafbb80b0d3957d",
+      "lockSha256": "26f86dbb20eba75246fb7659eeb96f452fffc660f01738fcef456b66805c86cd",
+      "candidateTestRun": "Updated the original fresh Git consumer to four remote candidate commits; Library retained for this update",
+      "newInputSystemOnly": true,
+      "settingsAndShopSamplesImported": true,
+      "tests": {
+        "status": "pass",
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "xmlPath": "/tmp/dreamy-git-preset-candidates.xml",
+        "xmlSha256": "96132829ccf32f1bf2fa501741bd3ff6635781c6a0717856fb5dbc3f5e25daac",
+        "failures": []
+      }
+    }
+  ],
+  "initialEconomyConsumer": {
+    "compileExit": 0,
+    "settingsShopSampleCompileExit": 0,
+    "logPaths": [
+      "/tmp/dreamy-git-preset-economy.log",
+      "/tmp/dreamy-git-preset-samples.log"
+    ],
+    "note": "Initial remote revisions preceded the four candidate fixes; final candidate Git test run separately confirms the updated pins"
+  },
+  "mergeHelper": {
+    "status": "pass",
+    "tests": 7,
+    "command": "python3 -B -m unittest discover -s Tools/tests -p 'test_*.py'",
+    "coverage": [
+      "preview writes nothing",
+      "preserves unrelated dependencies/settings/lock",
+      "explicit conflict replacement",
+      "SSH conversion preserves pins and third-party sources",
+      "embedded shadow rejected",
+      "old Dreamy registry scope rejected",
+      "open Editor rejected",
+      "local/unpinned/unknown input rejected"
+    ]
+  },
+  "remotePackages": {
+    "count": 20,
+    "status": "20 draft PRs; exact candidate heads verified with GitHub API",
+    "noMainMerge": true,
+    "noTagChanges": true,
+    "noVisibilityChanges": true,
+    "ledger": "../../packages/release-preparation.json",
+    "draftHeadsVerified": 20,
+    "mergeable": 20
+  },
+  "debugger": {
+    "installedVersion": "0.1.7",
+    "productionChanges": false,
+    "fourOriginalFailuresIsolated": {
+      "status": "pass",
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "xmlPath": "/tmp/dreamy-remaining-debugger-baseline.xml",
+      "xmlSha256": "8e9ad77f175d7564af0352ca7179e62157b965926578b4ffcb6c2a2347ecfb83",
+      "failures": []
+    },
+    "broadSuite": {
+      "status": "fail",
+      "total": 97,
+      "passed": 96,
+      "failed": 1,
+      "xmlPath": "/tmp/dreamy-remaining-debugger-suite.xml",
+      "xmlSha256": "0e4995d14da7dcfc68d90c706a7b3728ed61a420fca5217d66b7f72b3ead7c83",
+      "failures": [
+        {
+          "test": "Dreamy.Debugger.Tests.ScreenshotModeTests.ArmedModeCapturesWithoutHideUsingIndependentCapturePreset",
+          "message": "  Expected: 1 +/- 0.0500000007f\n  But was:  0.0f\n"
+        }
+      ]
+    },
+    "armedCaptureIsolated": {
+      "status": "pass",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "xmlPath": "/tmp/dreamy-remaining-debugger-armed-alone.xml",
+      "xmlSha256": "f10a4b1de4498cfc1c0f63dbaa2a6dcc7ffb44686fc0b318377ecd35d9467a8a",
+      "failures": []
+    },
+    "screenshotFixture": {
+      "status": "pass",
+      "total": 24,
+      "passed": 24,
+      "failed": 0,
+      "xmlPath": "/tmp/dreamy-remaining-debugger-screenshots.xml",
+      "xmlSha256": "06a74c3028f77f0e3b868b1b68092069dcbf745b9bee159077780d4a96510746",
+      "failures": []
+    },
+    "conclusion": "All five historical failures passed in the new broad run. A different pixel assertion failed only in that broad run, then passed alone and within the full screenshot fixture. Root cause unknown; no runtime patch or full-suite success claim."
+  },
+  "nativeClients": {
+    "codex": {
+      "configParse": "pass",
+      "csharpExec": "pass",
+      "rqlSceneAndConsole": "pass",
+      "project": "/run/media/tutrinh/NewData/Unity Project/Dreamy Foundation/dreamy-template-project",
+      "compiling": false,
+      "playing": false,
+      "sceneDirty": false,
+      "existingConsoleErrors": [
+        "MCP project path contains spaces",
+        "IMGUI recursive rendering diagnostic"
+      ]
+    },
+    "claude": {
+      "configRead": "pass",
+      "scope": "project .mcp.json",
+      "transport": "http",
+      "status": "Pending approval",
+      "nextAction": "User opens Claude Code in project and approves project MCP natively before connection test"
+    },
+    "newModelSessionsLaunched": false,
+    "globalConfigChanged": false
+  },
+  "sourceSha256": {
+    "Tools/apply-package-preset.py": "d02ebb976643f5c07eaf00aa8680735ac01c043c3efad54849761066e400d215",
+    "Tools/tests/test_package_preset.py": "ee2c55c8f15147a6a8f809037bfd8b00dddaf2a622351afd9bc955267062b1ca",
+    "Tools/check-ai-docs.py": "6be424d3fe29c829ee3294b5c801799751e5e0a2f1ca77c789ff70fdbf3d0ef5",
+    "docs/packages/preset-sources.json": "c603b86ea4c5159dccf4dc6728a7ff5117a3c52a306e40a22274932540839bab",
+    "docs/packages/manifest-presets/foundation.json": "ccbf80c6f4cd39e44a3cc914e3c530b75bb0fcb48ec2b0515cd6fa6c9dd8b204",
+    "docs/packages/manifest-presets/ui.json": "034a92c43efd855dfee41868b9b85d8a3a931ce6ac009e931018c5aabead17ba",
+    "docs/packages/manifest-presets/economy.json": "47ef9724e2d25228ffa5b31e789b7d6c59fe71865a446c7256a94b991a8c951e"
+  },
+  "limits": [
+    "Repository access tests used currently public repositories; private auth is documented, not a private-server acceptance test",
+    "Normal system-wide UPM/Git caches may be reused; per-project initial Library was absent",
+    "Draft PRs are review candidates, not merged/tagged releases",
+    "Claude project MCP still needs native user approval; no independent model benchmark",
+    "Debugger broad screenshot flake remains unexplained; narrow green runs do not replace the failed broad receipt",
+    "Hosted CI pending template review branch; player/device/landscape excluded",
+    "Open main Editor and all unrelated sandbox work were preserved"
+  ]
+}

@@ -127,12 +127,30 @@ def check():
             recorded = candidates.get(package['id'], {})
             require(all(candidate.get(k) == recorded.get(k) for k in ('version', 'commit', 'publicationStatus')),
                     f'Local release metadata differs: {package["id"]}')
+    pinned = json.loads((ROOT / 'docs/packages/preset-sources.json').read_text())
+    presets = {}
     for path in (ROOT / 'docs/packages/manifest-presets').glob('*.json'):
         dependencies = json.loads(path.read_text())['dependencies']
+        presets[path.stem] = dependencies
         for name, value in dependencies.items():
             require(not value.startswith('file:'), f'Local machine dependency in shared preset: {name}')
             if '.git' in value:
-                require(bool(urlsplit(value).fragment), f'Unpinned Git dependency in preset: {name}')
+                revision = urlsplit(value).fragment
+                require(bool(re.fullmatch(r'(?:[a-f0-9]{40}|v?\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?)', revision)),
+                        f'Preset needs a commit or version tag, not a branch: {name}')
+                pinned_source = pinned['packages'].get(name, {})
+                require(pinned_source.get('url') == value, f'Pinned source snapshot differs: {path.stem}/{name}')
+                require(bool(re.fullmatch(r'[a-f0-9]{40}', pinned_source.get('resolvedCommit', ''))),
+                        f'Missing resolved Git revision: {name}')
+                required = set(pinned_source.get('dependencies', {})) | set(pinned.get('extraConsumerRequirements', {}).get(name, []))
+                for dependency in required:
+                    if not dependency.startswith('com.unity.') or dependency in pinned.get('extraConsumerRequirements', {}).get(name, []):
+                        require(dependency in dependencies,
+                                f'Missing explicit Git/consumer dependency: {path.stem}/{name} -> {dependency}')
+    require(set(presets) == {'foundation', 'ui', 'economy'}, 'Unexpected package preset selection')
+    for smaller, larger in (('foundation', 'ui'), ('ui', 'economy')):
+        require(all(presets[larger].get(k) == v for k, v in presets[smaller].items()),
+                f'Preset dependency/pin drift: {smaller} -> {larger}')
 
     # Check repository-local inline Markdown links, ignoring examples in code fences.
     documents = {ROOT / p for p in ('AGENTS.md', 'CLAUDE.md', 'README.md')}

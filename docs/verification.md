@@ -4,6 +4,8 @@
 
 Kiểm tra tài liệu/cấu hình AI tại root bằng `python3 Tools/check-ai-docs.py` (Python 3.11+). Script chỉ đọc link local, selection/adapter skill-agent, MCP transport và catalog metadata; không sửa file, không gọi network/model và không chạy Unity. CI [AI documentation](../.github/workflows/ai-docs.yml) chạy cùng lệnh; thêm `python3 Tools/sync-ai-skills.py --check` để kiểm bản Claude. Đây là bước kiểm tra riêng cho bộ docs/config, không phải harness toolkit và không chứng minh client đã nạp hay runtime chạy đúng.
 
+Khi thay manifest preset/helper, chạy thêm `python3 -B -m unittest discover -s Tools/tests -p 'test_*.py'`. Bảy regression kiểm preview không ghi, merge giữ dữ liệu/lock khác, conflict cần replace có chủ đích, URL SSH giữ pin, embedded shadow, scope registry cũ và Editor đang mở. Check docs đối chiếu pin/closure với [snapshot nguồn](packages/preset-sources.json); cần kiểm Unity consumer riêng khi đổi package/runtime, không dùng catalog revision khác thay metadata của pin.
+
 Script cũng bắt trường hợp ProjectSettings có cờ MCP ready nhưng không có DLL NuGet cục bộ. Đây là sanity check cho first-open; có một số DLL chưa đủ chứng minh đúng/đủ version. Baseline Git bỏ các marker restore sinh tự động, còn Editor đã restore có thể tự ghi lại chúng ở worktree; không commit trạng thái riêng của máy.
 
 | Thay đổi | Kiểm tra nhỏ nhất phù hợp |

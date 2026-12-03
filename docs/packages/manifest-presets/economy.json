@@ -9,14 +9,14 @@
     "com.dreamy.core": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#a491b74282456ddf7a707f5bf4e31f08c589627d",
     "com.dreamy.assets": "https://github.com/Dreamy-Game-Foundation/com.dreamy.assets.git#v1.0.1",
     "com.dreamy.audio": "https://github.com/Dreamy-Game-Foundation/com.dreamy.audio.git#v1.0.5",
-    "com.dreamy.dataconfig": "https://github.com/Dreamy-Game-Foundation/com.dreamy.dataconfig.git#df0a952f2ce95e3742b13d3607af2eb8dcb7df3c",
+    "com.dreamy.dataconfig": "https://github.com/Dreamy-Game-Foundation/com.dreamy.dataconfig.git#b8b9de2827ccfe103d231ba97d1030af087e5415",
     "com.dreamy.datasave": "https://github.com/Dreamy-Game-Foundation/com.dreamy.datasave.git#v1.0.1",
     "com.dreamy.feedback": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feedback.git#v0.4.1",
     "com.dreamy.feature": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.git#fec5ceeb850964c4a76d5b763cef3c1db406fec1",
-    "com.dreamy.ui": "https://github.com/Dreamy-Game-Foundation/com.dreamy.ui.git#c97753e8e0a0d9105db89a3b5d049faeecab64b7",
+    "com.dreamy.ui": "https://github.com/Dreamy-Game-Foundation/com.dreamy.ui.git#70ac152a3da6e494b8f260044b4d07414ef6e22d",
     "com.dreamy.feature.economy": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.economy.git#2ed43e881a879d93eab9d67f88e5c1c50b0ad77e",
-    "com.dreamy.feature.settings": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings.git#4eeb5cbe2a46474b13c5cac1cc6bce3e956c5fc2",
-    "com.dreamy.feature.shop": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop.git#3822cbaa6515168ff3fb9fa7254a4818d55cc736",
+    "com.dreamy.feature.settings": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings.git#c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4",
+    "com.dreamy.feature.shop": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop.git#0469288e6fa7dbe0184766137d320c832a8fdce6",
     "com.unity.modules.physics2d": "1.0.0"
   }
 }

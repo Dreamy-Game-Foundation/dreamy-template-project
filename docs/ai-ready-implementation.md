@@ -1,6 +1,16 @@
 # Tiến độ AI-ready template — 2026-12-03
 
-Phạm vi local đã triển khai theo plan, điều chỉnh theo yêu cầu: **chỉ agent, skill, rule và convention Unity/C#; không kèm runtime toolkit, harness, hooks hoặc lệnh gọi model**. Chưa publish package hay dựng registry production.
+Phạm vi triển khai: **chỉ agent, skill, rule và convention Unity/C#; không kèm runtime toolkit, harness, hooks hoặc lệnh gọi model**. Đã chọn GitHub + manifest preset, hỗ trợ private nhưng **giữ visibility PUBLIC hiện tại theo xác nhận của người dùng**. Không dựng registry Dreamy, không đưa Dreamy lên OpenUPM, không đổi license. Landscape, player build và test thiết bị nằm ngoài đợt này.
+
+## Kết quả mới nhất — GitHub + preset
+
+- Ba preset Foundation/UI/Economy resolve và compile trên consumer riêng, không có dependency `file:` hoặc dùng Assets/sandbox của template. Economy import Settings/Shop sample compile pass; cập nhật bốn commit vá remote và chạy New Input System only: **9/9 input/presenter tests pass**.
+- Thêm helper [apply-package-preset.py](../Tools/apply-package-preset.py): mặc định preview, merge giữ dữ liệu khác, conflict cần replace theo package, chặn embedded shadow/Editor đang mở/registry Dreamy cũ; không sửa lock hoặc gọi network. **7 regression pass** và được thêm vào CI. [Snapshot pin](packages/preset-sources.json) dùng cho closure checks, tách khỏi catalog discovery revision khác.
+- **20 package draft PR đã mở**, head hash khớp commit đã review; không merge main, không đổi tag/visibility. Preset đã pin bốn remote fix candidates DataConfig 1.0.2, UI 1.2.1, Settings/Shop 0.3.1. [Ledger PR/commit/artifact](packages/release-preparation.json). Các candidate còn chờ review/merge/tag, không gọi là stable release.
+- Codex native HTTP config parse và C#/RQL đọc đúng project/scene/Console pass. Claude CLI đọc đúng project config nhưng báo **Pending approval**; cần người dùng duyệt MCP trong Claude Code. Không chạy thêm model, không bypass trust hoặc sửa global config.
+- Năm lỗi Debugger lịch sử đều pass trong lượt clone mới; broad suite **96/97**, một pixel assertion khác fail. Test đó riêng **1/1**, cả fixture screenshot **24/24** pass. Chưa xác định nguyên nhân flake, không sửa runtime theo suy đoán hoặc công bố full suite xanh.
+
+Bằng chứng mới: [git-distribution.json](evidence/ai-ready/git-distribution.json). Receipt cũ bên dưới giữ scope/revision lịch sử; không dùng để khẳng định các phần chưa kiểm.
 
 ## Đã làm
 
@@ -9,14 +19,14 @@ Phạm vi local đã triển khai theo plan, điều chỉnh theo yêu cầu: **
 - Sau rút gọn: 12 skill mặc định và 4 agent; 31 hướng dẫn chuyên biệt chuyển thành tài liệu ngoài discovery. Luật gom vào coding convention, lifecycle/async và verification. Nguồn trong `.agents`/`.codex`, adapter Claude trong `.claude`; compatibility snapshot giữ provenance và phải đối chiếu source hiện tại. Không tự spawn specialist. Xem [kết quả rút gọn](agents/compact-guidance.md).
 - Có script đồng bộ skill giữa hai client; không copy toàn bộ toolkit. `.dreamy-codex`, `Tools/dreamy-kit` và wrapper toolkit không có trong kết quả cuối.
 - Catalog 21 package từ sandbox, bao gồm daily reward, missions, tutorial, localization; ghi source commit/fingerprint và trạng thái chưa xác minh tương thích. README package nguồn có bản đồ API 3–5 thao tác khi source đủ, asmdef và dependency; không bịa API chỉ để đủ số lượng.
-- Có ba manifest fragment Git pin cho foundation/UI/economy; bổ sung Physics2D mà DOTween cần, được phát hiện qua consumer tối thiểu.
+- Có ba manifest fragment Git pin cho foundation/UI/economy; bổ sung Physics2D mà DOTween cần, được phát hiện qua consumer tối thiểu. Có helper merge và hướng dẫn auth SSH/HTTPS/CI, conflict, rollback; Git là phương án phân phối đã chốt.
 - Bản vá package được sửa trước trong `dreamy-package-sandbox/LocalPackages`, sau đó đồng bộ đúng phần liên quan: DataConfig 1.0.2 local khai UniTask; Settings/Shop 0.3.1 local khai Economy/Feedback; UI có Input System dependency, asmdef và Esc phân nhánh input mode, null-check keyboard. Giữ công việc button feedback dở của sandbox.
 - Template vendored DataConfig patch để không phụ thuộc release chưa tồn tại; UI template giữ 1.1.0 + patch, không copy toàn bộ UI 1.2.0 đang dirty trong sandbox. Không đổi runtime API ngoài phần input đã nêu.
 - UniTask/DOTween pin hash đã resolved, giữ nguyên nguồn DOTween hiện tại. Chưa quyết định license/nguồn phân phối mới.
 - Dọn 8 backup config và `.meta`; bỏ tracked IDE state, giữ cấu hình VS Code dùng chung trong `docs/ide/vscode` và thêm ignore.
 - Sample nhập vào `_Feature` đổi tên theo Shop/Settings/Economy/Feedback, giữ GUID và cập nhật code/test paths. README ghi version import lịch sử và owner tùy biến. 136/138 GUID được giữ; hai GUID bỏ đi thuộc thư mục bọc rỗng và không có asset tham chiếu.
 - MCP pin 2.0.1, UPM resolve/compile được; thêm `.mcp.json` Claude. Bỏ entry Codex cũ thiếu cả URL/command gây rủi ro `invalid transport`; config hiện tại được Codex CLI 0.172.0 đọc thành công trong môi trường tách khỏi global config.
-- Có hướng dẫn scoped registry và landscape, nêu đầu vào/cách verification cần thiết.
+- Hướng dẫn phân phối đã chuyển sang GitHub + preset; không còn chờ hạ tầng registry. Hướng dẫn landscape cũ giữ để tham khảo, chưa làm prefab/device matrix.
 
 ## Kiểm tra
 
@@ -43,22 +53,23 @@ Chi tiết và fingerprint source: [verification.json](evidence/ai-ready/verific
 
 Kết quả/fingerprint: [followthrough.json](evidence/ai-ready/followthrough.json), [MCP live](evidence/ai-ready/mcp-live.json). Local commit/artifact ledger: [release-preparation.json](packages/release-preparation.json); tarballs ở `/tmp/dreamy-ai-package-artifacts`. Native client config và MCP protocol đã kiểm; chưa gọi model hay mở phiên Claude/Codex mới để benchmark discovery.
 
-## Phần còn chờ bên ngoài / chưa nghiệm thu
+## Phần còn chờ review / thao tác native / chưa chứng minh
 
-**Theo yêu cầu mới: hoãn mọi sửa đổi package và Debugger.** Các commit local trước đó được giữ nguyên; đợt tiếp tục hiện tại chỉ thay template docs/config/checks, không thay package hay chuyển registry.
+Package và verification Editor đã được tiếp tục theo yêu cầu mới. Quyết định phân phối và visibility hiện hành ghi ở đầu báo cáo; không áp dụng việc hoãn package của lượt trước cho công việc mới.
 
-- **Registry:** cần endpoint, owner, auth/publish và storage của tổ chức. Hiện chỉ chuẩn bị manifest và quy trình; chưa publish artifact hay migration sang endpoint giả.
-- **Release package:** các bản vá đã commit local và đóng tarball kiểm tra; chưa tag/push/publish lên organization. Cần release review trước khi consumer dùng qua registry/Git tag.
-- **DOTween:** lead chốt nguồn và quyền phân phối nếu đổi vendor/mirror; pin hash hiện tại không tự giải quyết quyền publish lại.
-- **Live client/MCP:** MCP protocol/tool discovery/RQL/C# đã chạy trực tiếp với server local 24340. Chưa kiểm tra phiên mới Claude/Codex thật; không dùng protocol pass để khẳng định native client đã nạp mọi skill.
-- **Platform/UI:** Legacy-only compile đã pass; chưa chạy Android Back trên thiết bị hoặc landscape visual matrix; chưa tạo landscape prefab. Hướng dẫn đã ghi các bước và ma trận cần chạy khi làm layout.
+- **Release review:** 20 draft PR trên organization có đúng candidate commit; đang dùng Git hash để cài các bản vá đã kiểm. Chưa merge main hoặc tạo Git tag release. Danh sách URL trong ledger; không có runtime ButtonFeedback WIP trong commit UI được push.
+- **Claude MCP:** native client báo Pending approval; cần mở Claude Code tại project để duyệt rồi kiểm kết nối. Codex C#/RQL đã chạy từ phiên hiện tại; chưa có benchmark hành vi model độc lập.
+- **Debugger:** broad suite 96/97 còn một screenshot pixel flake chưa rõ nguyên nhân, dù test/fixture chạy riêng pass. Đây là giới hạn verification, không tự kết luận lỗi runtime hoặc xóa receipt fail.
+- **Private auth:** repo hiện public theo lựa chọn người dùng. Hướng dẫn/SSH transform đã có, nhưng chưa chứng minh resolve trên repo private thật; public access pass không thay acceptance private auth.
+- **DOTween:** giữ nguyên nguồn/hash/license, không publish lại. Chỉ cần quyết định riêng của lead nếu sau này đổi vendor/phân phối lại.
+- **Platform/UI:** không chạy Android Back thiết bị, player build hoặc landscape visual matrix theo phạm vi đã loại trừ. Legacy-only compile và New-only input đã có bằng chứng tương ứng.
 
 ## Tiếp tục
 
-1. Phần template: chạy `python3 Tools/check-ai-docs.py` và `python3 Tools/sync-ai-skills.py --check`. GitHub workflow đã cấu hình chạy cùng lệnh, chưa có hosted run trong phiên này.
+1. Phần template: chạy `python3 Tools/check-ai-docs.py`, `python3 Tools/sync-ai-skills.py --check` và `python3 -B -m unittest discover -s Tools/tests -p 'test_*.py'`. GitHub workflow chạy cùng lệnh; hosted run ghi riêng khi có receipt.
 2. Dùng [ba ví dụ tra cứu](agents/task-examples.md) để thêm panel/config-save/feature theo package-first. Đây là walkthrough từ source, không phải kết quả phiên model độc lập.
-3. Mở phiên mới của hai client để kiểm tra skill discovery/integration khi cần nghiệm thu native client; không tự gọi model nền. MCP protocol đã được probe trực tiếp.
-4. Khi người dùng tiếp tục nhánh package: review/publish local candidates, chẩn đoán riêng năm lỗi Debugger và triển khai registry sau khi có endpoint/auth. Hiện hoãn, không tự thực hiện.
+3. Duyệt project MCP trong Claude Code bằng giao diện native rồi kiểm identity/scene/Console trước mutation; không tự gọi model nền hoặc sửa trust global.
+4. Review/merge các draft PR package trước khi gắn tag release; giữ nguyên candidate hash đã test và không ghi đè tag. Registry Dreamy không còn là bước tiếp theo của plan.
 
 ## Kiểm tra chỉ thuộc template
 
