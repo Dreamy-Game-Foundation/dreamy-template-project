@@ -17,6 +17,7 @@ Ngày lập: 2026-12-03. Baseline template: `90c959b`. Trạng thái: **đang tr
 | Landscape | Hướng dẫn đã có; prefab variant và device visual matrix chưa yêu cầu triển khai |
 | Kiểm tra docs/config trong CI | Đã thêm script chỉ đọc và GitHub workflow; kiểm local pass, hosted CI chưa chạy |
 | Ví dụ luồng sử dụng | Đã có panel, config/save, Daily Reward và capability chưa biết; source walkthrough, chưa phải benchmark model |
+| Clone/máy mới | Clone Git sạch tại 9bf0c32 chạy docs/config checks pass, native Codex config parse độc lập; hướng dẫn onboarding đã sửa drift. Không phải Unity/client-model acceptance |
 
 Commit/artifact ledger và các giới hạn tại [báo cáo](../ai-ready-implementation.md), [release preparation](../packages/release-preparation.json).
 

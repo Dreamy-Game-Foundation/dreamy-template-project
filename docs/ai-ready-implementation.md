@@ -66,3 +66,11 @@ Kết quả/fingerprint: [followthrough.json](evidence/ai-ready/followthrough.js
 - Thêm workflow `.github/workflows/ai-docs.yml` với quyền contents read; không cài Unity, không gọi model/network trong script, không thêm runtime toolkit/harness. Checkout action cần network trong hosted CI; script kiểm tra không cần.
 - Local pass trên repo và bản sao tạm portable. Thử sáu tình huống hỏng: link thiếu, skill Claude lệch source, entry MCP thiếu transport, agent adapter lệch instruction, duplicate package ID, thư mục skill ngoài selection. Tất cả được phát hiện, file trong bản sao không bị script thay đổi.
 - Workflow YAML parse pass và đúng hai lệnh check. Chưa push hoặc chạy GitHub Actions, chưa xác nhận hiệu quả lựa chọn skill trong phiên model mới. Không chạy Unity tests cho thay đổi tài liệu/script này.
+
+## Onboarding trên clone sạch
+
+- Clone local từ Git tại commit `9bf0c32` sang thư mục tạm riêng, không có Library, runtime toolkit hoặc sandbox bên cạnh. Chạy hai check bằng đường dẫn tuyệt đối từ cwd khác: pass, checkout không bị thay đổi.
+- Config Codex lấy từ clone được parser đọc trong CODEX_HOME riêng: pass, chỉ endpoint project được liệt kê và bốn role file resolve được. Không dùng account config/global toolkit làm dependency cho phép kiểm này.
+- Rà lại hướng dẫn cài đặt/package overview, sửa thông tin lịch sử còn trình bày như hiện tại: UniTask/DOTween đã pin hash, MCP hiện là 2.0.1, DataConfig và Settings/Shop là các bản local patch. Không thay manifest hay source package.
+- Thêm [hướng dẫn máy/game mới](agents/new-project.md): file ẩn cần giữ, dependency tooling tùy chọn, context theo tác vụ và cổng MCP riêng cho mỗi game.
+- Đây là nghiệm thu file/config portable, không phải Unity compile trên clone, quyền tải package, discovery/behavior của phiên model mới hoặc CI hosted. Bằng chứng ở [clean-clone.json](evidence/ai-ready/clean-clone.json).

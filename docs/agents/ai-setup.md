@@ -2,6 +2,8 @@
 
 Template chỉ chứa 12 skill mặc định, 4 agent và convention cho Unity/C#; **không có runtime CLI, harness hoặc hooks**. 31 guide chuyên biệt nằm trong docs, ngoài discovery. Revision/selection nguồn trong `.agents/toolkit-source.json`.
 
+Máy/game mới: theo [onboarding portable](new-project.md). Bộ file AI được mang theo Git; không cần cài toàn bộ toolkit global. Kiểm tra clone không thay thế Unity import hoặc phiên model mới.
+
 ## Codex
 
 Đọc AGENTS và `.agents/skills`; specialist instructions nằm trong `.codex/agents`. Chỉ dùng specialist khi người dùng yêu cầu delegation. Luật được gom vào [coding convention](coding-conventions.md), [lifecycle/async](lifecycle-and-async.md), [verification](../verification.md); compatibility snapshot là dữ liệu tham khảo theo commit cũ, cần đối chiếu catalog/source cài hiện tại.

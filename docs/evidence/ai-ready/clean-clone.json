@@ -1,0 +1,35 @@
+{
+  "baseline": "9bf0c320a81c68ec2afd7e67c4cc0a0b8ade77a6",
+  "checks": [
+    {
+      "command": "check-ai-docs.py",
+      "exit": 0
+    },
+    {
+      "command": "sync-ai-skills.py",
+      "exit": 0
+    }
+  ],
+  "nativeConfig": "pass: codex mcp list using isolated CODEX_HOME populated only from cloned project; no model call or MCP connection",
+  "nativeAgentCount": 4,
+  "noRuntimeOrSiblingDependency": true,
+  "clientDiscovery": "not-run: native skill/agent auto-discovery in a new model session",
+  "unity": "not-run: clone documentation/config checks only; no UPM resolve or Editor import",
+  "scope": "Read-only docs/config portability from a clean Git clone; package changes deferred",
+  "measurement": "Files and parser checks only; no model calls, no transcript collection",
+  "clonePathTemporary": "/tmp/dreamy-template-clean-n6ujovkv/consumer",
+  "followupDocs": {
+    "status": "corrected historical version/pin drift in current worktree; local docs check pass",
+    "paths": [
+      "docs/getting-started.md",
+      "docs/packages/overview.md",
+      "docs/agents/new-project.md"
+    ]
+  },
+  "sourceSha256": {
+    "Tools/check-ai-docs.py": "f7c377db5c4bdd6cc075335063cb546cc18586b8651e21094d55b7d7dd43ca52",
+    "Tools/sync-ai-skills.py": "9ed05f4dd59938f7c3ac9c0f58494fae90556f4e9f64e180cd94b89ca2d78a13",
+    ".codex/config.toml": "966052969305ad9712eb985d22aa2c3f357fe903db9fc0869ccc2bb13eaf01ec",
+    ".mcp.json": "024917851a21349eb606f8435d684f79ee1728c7e33c71f4fdaab8ca001a2b75"
+  }
+}

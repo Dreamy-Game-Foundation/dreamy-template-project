@@ -2,6 +2,12 @@
 
 Lịch sử thay đổi tích hợp của Dreamy Template. Changelog của từng package nằm trong source package tương ứng.
 
+## 2026-12-03 — Onboarding portable
+
+- Kiểm clone Git sạch không có Library/toolkit runtime/sandbox; docs và skill-copy checks pass từ cwd khác, native Codex config parse được trong home riêng.
+- Thêm hướng dẫn máy/game mới và đổi cổng MCP khi mở nhiều project. Sửa getting-started/package overview còn ghi MCP 1.17.0, dependency chưa pin và version trước local patch.
+- Không đổi package, asset hoặc runtime; chưa nghiệm thu Unity import trên clone hoặc phiên model mới của hai client.
+
 ## 2026-12-03 — Kiểm tra tài liệu/config template
 
 - Hoãn sửa tiếp package và Debugger theo yêu cầu; giữ các commit local đã có.
