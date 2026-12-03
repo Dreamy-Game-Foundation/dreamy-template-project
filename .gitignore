@@ -111,3 +111,11 @@ InitTestScene*.unity*
 # Unity MCP restores these generated dependencies on first import
 /Assets/Plugins/NuGet/
 /Assets/Plugins/NuGet.meta
+
+# Local IDE state; shared VS Code templates live in docs/ide/vscode.
+/.idea/
+/.vscode/
+*.bak
+*.bak-*
+*.bak.meta
+*.bak-*.meta

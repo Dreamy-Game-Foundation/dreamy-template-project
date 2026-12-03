@@ -1,5 +1,20 @@
 # Dreamy Feature
 
+<!-- DREAMY-QUICKSTART:START -->
+## Dùng nhanh
+
+Bản đồ API đọc từ source; xem signature tại file được dẫn trước khi gọi. Các thao tác dưới đây không thay thế hướng dẫn tích hợp hoặc bằng chứng runtime.
+
+- [`FeaturePresenter.Show`](Runtime/FeaturePresenter.cs)
+- [`FeaturePresenter.Refresh`](Runtime/FeaturePresenter.cs)
+
+**Asmdef:** `Dreamy.Feature.Runtime`.
+
+**Dependency:** .
+
+Cài dependency trước khi import sample. Khởi tạo tại composition root, truyền dependency xuống consumer; owner giải phóng subscription/tác vụ/handle khi kết thúc. Đọc README đầy đủ để chọn integration/sample đúng owner.
+<!-- DREAMY-QUICKSTART:END -->
+
 Contract C# và vòng đời presenter dùng chung cho các tính năng game.
 `Dreamy.Feature.Runtime` không phụ thuộc package/assembly khác và giữ
 `noEngineReferences=true`. Config, save, giao thưởng và điều hướng UI thuộc

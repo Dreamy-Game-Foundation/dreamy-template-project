@@ -1,0 +1,1352 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-03",
+  "policy": "Discovery only. Verify installed source, compatibility and tests before API claims.",
+  "owner": "Dreamy-Game-Foundation",
+  "registry": {
+    "status": "pending-endpoint"
+  },
+  "packages": [
+    {
+      "id": "com.dreamy.assets",
+      "capabilities": [
+        "asset-loading",
+        "addressables"
+      ],
+      "sourceVersion": "1.0.1",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.assets",
+      "sourceCommit": "8785340d88041f6c06e5986818f22d9d7eb1f547",
+      "sourceModified": true,
+      "sourceFingerprint": "f910d3f9780fd0d8e645d16596299a147704f338a6ac0210ebd5299e9b5195f2",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.assets.git#v1.0.1",
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.unity.addressables": "2.7.2",
+        "com.cysharp.unitask": "2.5.10",
+        "com.dreamy.core": "1.1.2"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.Assets.Editor",
+          "path": "Editor/Dreamy.Assets.Editor.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "Dreamy.Assets.Runtime",
+          "path": "Runtime/Dreamy.Assets.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [],
+      "quickstart": "com.dreamy.assets.md",
+      "operations": [
+        {
+          "symbol": "AssetLoader.LoadAsync",
+          "source": "Runtime/AssetLoader.cs"
+        },
+        {
+          "symbol": "AssetLoader.RequestAsync",
+          "source": "Runtime/AssetLoader.cs"
+        },
+        {
+          "symbol": "AssetLoader.LoadResource",
+          "source": "Runtime/AssetLoader.cs"
+        },
+        {
+          "symbol": "AssetLoader.LoadSprite",
+          "source": "Runtime/AssetLoader.cs"
+        },
+        {
+          "symbol": "AssetLoader.Unload",
+          "source": "Runtime/AssetLoader.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.audio",
+      "capabilities": [
+        "audio",
+        "music",
+        "sfx"
+      ],
+      "sourceVersion": "1.0.5",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.audio",
+      "sourceCommit": "59e8d8256c1dd2b796ef31ffefe3ebdec9074d49",
+      "sourceModified": true,
+      "sourceFingerprint": "0663d1aed65322cba6f690b0a29a84fb1e70c12628247030364606e61f38ead8",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.audio.git#v1.0.5",
+      "license": null,
+      "dependencies": {
+        "com.unity.ugui": "2.0.0",
+        "com.unity.modules.audio": "1.0.0",
+        "com.unity.modules.physics": "1.0.0",
+        "com.unity.modules.particlesystem": "1.0.0"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.Audio.Editor",
+          "path": "Editor/Dreamy.Audio.Editor.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "Dreamy.Audio.Runtime",
+          "path": "Runtime/Dreamy.Audio.Runtime.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Audio.Runtime.Components",
+          "path": "Runtime.Components/Dreamy.Audio.Runtime.Components.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "UnityEditor.TestRunner",
+          "path": "TestProject~/Library/PackageCache/com.unity.test-framework@645e1dc04325/UnityEditor.TestRunner/UnityEditor.TestRunner.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "UnityEngine.TestRunner",
+          "path": "TestProject~/Library/PackageCache/com.unity.test-framework@645e1dc04325/UnityEngine.TestRunner/UnityEngine.TestRunner.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "UnityEditor.UI.Analytics",
+          "path": "TestProject~/Library/PackageCache/com.unity.ugui@80c574892b7a/Editor/Analytics/UnityEditor.UI.Analytics.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "Unity.TextMeshPro.Editor",
+          "path": "TestProject~/Library/PackageCache/com.unity.ugui@80c574892b7a/Editor/TMP/Unity.TextMeshPro.Editor.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "UnityEditor.UI",
+          "path": "TestProject~/Library/PackageCache/com.unity.ugui@80c574892b7a/Editor/UGUI/UnityEditor.UI.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "Unity.InternalAPIEngineBridge.004",
+          "path": "TestProject~/Library/PackageCache/com.unity.ugui@80c574892b7a/Runtime/InternalBridge/Unity.InternalAPIEngineBridge.004.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Unity.TextMeshPro",
+          "path": "TestProject~/Library/PackageCache/com.unity.ugui@80c574892b7a/Runtime/TMP/Unity.TextMeshPro.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "UnityEngine.UI",
+          "path": "TestProject~/Library/PackageCache/com.unity.ugui@80c574892b7a/Runtime/UGUI/UnityEngine.UI.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/Casual Audio Preset",
+        "Samples~/Basic Playback"
+      ],
+      "quickstart": "com.dreamy.audio.md",
+      "operations": [
+        {
+          "symbol": "AudioService.Initialize",
+          "source": "Runtime/Services/AudioService.cs"
+        },
+        {
+          "symbol": "AudioService.Play",
+          "source": "Runtime/Services/AudioService.cs"
+        },
+        {
+          "symbol": "AudioService.PlayAttached",
+          "source": "Runtime/Services/AudioService.cs"
+        },
+        {
+          "symbol": "AudioService.PlayLoop",
+          "source": "Runtime/Services/AudioService.cs"
+        },
+        {
+          "symbol": "AudioService.PlayMusic",
+          "source": "Runtime/Services/AudioService.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.connectivity",
+      "capabilities": [
+        "connectivity"
+      ],
+      "sourceVersion": "0.1.1",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.connectivity",
+      "sourceCommit": "522f4a4d7e47911e2683f32ecd34af11b5a1c1e4",
+      "sourceModified": true,
+      "sourceFingerprint": "e061e98f1ee35430bb23c8790451d1c3d2e1e65db2724a2c3c02d042430077f2",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": null,
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.cysharp.unitask": "2.5.10",
+        "com.unity.modules.unitywebrequest": "1.0.0",
+        "com.unity.modules.androidjni": "1.0.0"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.Connectivity.Unity",
+          "path": "Integration/Unity/Dreamy.Connectivity.Unity.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Connectivity.Runtime",
+          "path": "Runtime/Dreamy.Connectivity.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/Connectivity Feature",
+        "Samples~/Connectivity Diagnostics"
+      ],
+      "quickstart": "com.dreamy.connectivity.md",
+      "operations": [
+        {
+          "symbol": "ConnectivityService.CheckAsync",
+          "source": "Runtime/Domain/ConnectivityService.cs"
+        },
+        {
+          "symbol": "ConnectivityService.Invalidate",
+          "source": "Runtime/Domain/ConnectivityService.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.core",
+      "capabilities": [
+        "services",
+        "eventbus",
+        "state-machine"
+      ],
+      "sourceVersion": "1.2.0",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core",
+      "sourceCommit": "a491b74282456ddf7a707f5bf4e31f08c589627d",
+      "sourceModified": true,
+      "sourceFingerprint": "33da181c9e11a667d8b93f35c0710d38dfc1defb012309aec3d3e87851c60c12",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#a491b74282456ddf7a707f5bf4e31f08c589627d",
+      "license": "UNLICENSED",
+      "dependencies": {},
+      "assemblies": [
+        {
+          "name": "Dreamy.Core.Runtime",
+          "path": "Runtime/Dreamy.Core.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/CoreDemo"
+      ],
+      "quickstart": "com.dreamy.core.md",
+      "operations": [
+        {
+          "symbol": "ServiceLocator.Register",
+          "source": "Runtime/ServiceLocator/ServiceLocator.cs"
+        },
+        {
+          "symbol": "ServiceLocator.Get",
+          "source": "Runtime/ServiceLocator/ServiceLocator.cs"
+        },
+        {
+          "symbol": "ServiceLocator.TryGet",
+          "source": "Runtime/ServiceLocator/ServiceLocator.cs"
+        },
+        {
+          "symbol": "ServiceLocator.IsRegistered",
+          "source": "Runtime/ServiceLocator/ServiceLocator.cs"
+        },
+        {
+          "symbol": "ServiceLocator.Unregister",
+          "source": "Runtime/ServiceLocator/ServiceLocator.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.dataconfig",
+      "capabilities": [
+        "json-config",
+        "typed-config"
+      ],
+      "sourceVersion": "1.0.2",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.dataconfig",
+      "sourceCommit": "df0a952f2ce95e3742b13d3607af2eb8dcb7df3c",
+      "sourceModified": true,
+      "sourceFingerprint": "0b2515a984293dbdaceb61e644f792d69bd695468bf9b2bd9f96ccedf5a0da9d",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": "file:com.dreamy.dataconfig",
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.cysharp.unitask": "2.5.10"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.DataConfig.Editor",
+          "path": "Editor/Dreamy.DataConfig.Editor.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "Dreamy.DataConfig.Runtime",
+          "path": "Runtime/Dreamy.DataConfig.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [],
+      "quickstart": "com.dreamy.dataconfig.md",
+      "operations": [
+        {
+          "symbol": "DataConfigService.Register",
+          "source": "Runtime/DataConfigService.cs"
+        },
+        {
+          "symbol": "DataConfigService.RegisterAllConfigs",
+          "source": "Runtime/DataConfigService.cs"
+        },
+        {
+          "symbol": "DataConfigService.InitializeAsync",
+          "source": "Runtime/DataConfigService.cs"
+        },
+        {
+          "symbol": "DataConfigService.GetTable",
+          "source": "Runtime/DataConfigService.cs"
+        },
+        {
+          "symbol": "DataConfigService.TryGetTable",
+          "source": "Runtime/DataConfigService.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.datasave",
+      "capabilities": [
+        "save",
+        "persistence"
+      ],
+      "sourceVersion": "1.0.1",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.datasave",
+      "sourceCommit": "8e8fcc82ff953c92986167c794e7c076b0d48236",
+      "sourceModified": true,
+      "sourceFingerprint": "08552c76d003fbe142bd2a90f4b61a6114885b04f8eda4ae6dbe318c52647a1d",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.datasave.git#v1.0.1",
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.1"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.Datasave.Editor",
+          "path": "Editor/Dreamy.Datasave.Editor.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "Dreamy.Datasave.Runtime",
+          "path": "Runtime/Dreamy.Datasave.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [],
+      "quickstart": "com.dreamy.datasave.md",
+      "operations": [
+        {
+          "symbol": "DatasaveService.Load",
+          "source": "Runtime/DatasaveService.cs"
+        },
+        {
+          "symbol": "DatasaveService.Save",
+          "source": "Runtime/DatasaveService.cs"
+        },
+        {
+          "symbol": "DatasaveService.SaveAll",
+          "source": "Runtime/DatasaveService.cs"
+        },
+        {
+          "symbol": "DatasaveService.Exists",
+          "source": "Runtime/DatasaveService.cs"
+        },
+        {
+          "symbol": "DatasaveService.Delete",
+          "source": "Runtime/DatasaveService.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.debugger",
+      "capabilities": [
+        "debugger"
+      ],
+      "sourceVersion": "0.1.8",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger",
+      "sourceCommit": "071a8159d1898614171cbb0c2def151dbaa8e5bb",
+      "sourceModified": true,
+      "sourceFingerprint": "2762b881d256e844982cec9ba086e5b2b99da3aeeb088e077b8cfe93cb10d04e",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger.git#v0.1.7",
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.unity.ugui": "2.0.0",
+        "com.unity.modules.imgui": "1.0.0",
+        "com.unity.modules.jsonserialize": "1.0.0",
+        "com.unity.modules.unitywebrequest": "1.0.0",
+        "com.unity.modules.imageconversion": "1.0.0",
+        "com.unity.modules.screencapture": "1.0.0",
+        "com.unity.modules.androidjni": "1.0.0",
+        "com.unity.modules.animation": "1.0.0",
+        "com.unity.modules.audio": "1.0.0",
+        "com.unity.modules.physics": "1.0.0",
+        "com.unity.modules.physics2d": "1.0.0",
+        "com.unity.modules.particlesystem": "1.0.0"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.Debugger.Editor",
+          "path": "Editor/Dreamy.Debugger.Editor.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "Dreamy.Debugger.DirectQa",
+          "path": "Runtime/DirectQa/Dreamy.Debugger.DirectQa.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Debugger.Runtime",
+          "path": "Runtime/Dreamy.Debugger.Runtime.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Debugger.Engine",
+          "path": "Runtime/Engine/Dreamy.Debugger.Engine.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Debugger.Foundation",
+          "path": "Runtime/Imported/Foundation/Dreamy.Debugger.Foundation.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Debugger.Presentation",
+          "path": "Runtime/Imported/Presentation/Dreamy.Debugger.Presentation.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Debugger.InputSystem",
+          "path": "Runtime/InputSystem/Dreamy.Debugger.InputSystem.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/QuickStart"
+      ],
+      "quickstart": "com.dreamy.debugger.md",
+      "operations": [
+        {
+          "symbol": "DreamyDebug.Init",
+          "source": "Runtime/Imported/Presentation/Scripts/DreamyDebug.cs"
+        },
+        {
+          "symbol": "DreamyDebug.GetDefaultCopyConsoleItemCallback",
+          "source": "Runtime/Imported/Presentation/Scripts/DreamyDebug.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.editor-tools",
+      "capabilities": [
+        "editor-tools",
+        "harness"
+      ],
+      "sourceVersion": "1.2.0",
+      "unity": "6000.4",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.editor-tools",
+      "sourceCommit": "074aa33bd98257293d49ab860a5ca53c31649576",
+      "sourceModified": true,
+      "sourceFingerprint": "4c89bf943b29d9cada43d0a184900573083e1bcbe24a50372b19813209222ba9",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": "file:com.dreamy.editor-tools",
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.unity.modules.screencapture": "1.0.0",
+        "com.unity.modules.imageconversion": "1.0.0"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.EditorTools.Editor",
+          "path": "Editor/Dreamy.EditorTools.Editor.asmdef",
+          "editorOnly": true
+        }
+      ],
+      "samplePaths": [],
+      "quickstart": "com.dreamy.editor-tools.md",
+      "operations": [
+        {
+          "symbol": "DreamyScreenshotWindow.Open",
+          "source": "Editor/Capture/DreamyScreenshotWindow.cs"
+        },
+        {
+          "symbol": "DreamyScreenshotWindow.CaptureQuick",
+          "source": "Editor/Capture/DreamyScreenshotWindow.cs"
+        },
+        {
+          "symbol": "DreamyScreenshotWindow.OpenCaptureFolder",
+          "source": "Editor/Capture/DreamyScreenshotWindow.cs"
+        },
+        {
+          "symbol": "DreamyBuildToolsWindow.Open",
+          "source": "Editor/Build/DreamyBuildToolsWindow.cs"
+        },
+        {
+          "symbol": "DreamyBuildToolsWindow.BuildCurrentTarget",
+          "source": "Editor/Build/DreamyBuildToolsWindow.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.feature",
+      "capabilities": [
+        "feature-contracts"
+      ],
+      "sourceVersion": "0.2.0",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature",
+      "sourceCommit": "fec5ceeb850964c4a76d5b763cef3c1db406fec1",
+      "sourceModified": true,
+      "sourceFingerprint": "721b96f95f1e083711841fc87dcbbce31a206bba3839c2618665fb454a15dad4",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": "file:com.dreamy.feature",
+      "license": null,
+      "dependencies": {},
+      "assemblies": [
+        {
+          "name": "Dreamy.Feature.Runtime",
+          "path": "Runtime/Dreamy.Feature.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [],
+      "quickstart": "com.dreamy.feature.md",
+      "operations": [
+        {
+          "symbol": "FeaturePresenter.Show",
+          "source": "Runtime/FeaturePresenter.cs"
+        },
+        {
+          "symbol": "FeaturePresenter.Refresh",
+          "source": "Runtime/FeaturePresenter.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.feature.battle-pass",
+      "capabilities": [
+        "battle-pass"
+      ],
+      "sourceVersion": "0.1.1",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.battle-pass",
+      "sourceCommit": null,
+      "sourceModified": true,
+      "sourceFingerprint": "70872e9b049649817e1b8e39cc99fca42321f02dc0a2d098a27e69aa165b3338",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": null,
+      "license": null,
+      "dependencies": {
+        "com.dreamy.core": "1.1.2",
+        "com.dreamy.feature": "0.2.0",
+        "com.dreamy.dataconfig": "0.2.0",
+        "com.dreamy.datasave": "0.2.0",
+        "com.dreamy.feature.economy": "0.7.0",
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.cysharp.unitask": "2.5.10"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.BattlePass.RewardPresentation",
+          "path": "Integration/RewardPresentation/Dreamy.BattlePass.RewardPresentation.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.BattlePass.Runtime",
+          "path": "Runtime/Dreamy.BattlePass.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/Battle Pass Feature"
+      ],
+      "quickstart": "com.dreamy.feature.battle-pass.md",
+      "operations": [
+        {
+          "symbol": "BattlePassInstaller.RegisterConfig",
+          "source": "Runtime/Installation/BattlePassInstaller.cs"
+        },
+        {
+          "symbol": "BattlePassInstaller.Install",
+          "source": "Runtime/Installation/BattlePassInstaller.cs"
+        },
+        {
+          "symbol": "BattlePassInstaller.HasAccess",
+          "source": "Runtime/Installation/BattlePassInstaller.cs"
+        },
+        {
+          "symbol": "BattlePassModel.Refresh",
+          "source": "Runtime/Domain/BattlePassModel.cs"
+        },
+        {
+          "symbol": "BattlePassModel.Enroll",
+          "source": "Runtime/Domain/BattlePassModel.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.feature.daily-reward",
+      "capabilities": [
+        "daily",
+        "daily-reward"
+      ],
+      "sourceVersion": "0.3.0",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.daily-reward",
+      "sourceCommit": "db539e91ffa1705f6c6adb87414797885b3ceaef",
+      "sourceModified": true,
+      "sourceFingerprint": "736a58d153aef392819301e7ef9b4d4fa02e44975d6412e74960c49e1dae4ad4",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": null,
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.dreamy.core": "1.1.2",
+        "com.dreamy.dataconfig": "0.2.0",
+        "com.dreamy.datasave": "0.2.0",
+        "com.dreamy.audio": "0.1.0",
+        "com.dreamy.feature.economy": "0.7.0",
+        "com.dreamy.feature": "0.2.0",
+        "com.dreamy.ui": "0.2.0",
+        "com.cysharp.unitask": "2.5.10",
+        "com.dreamy.feedback": "0.4.0"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.DailyReward.RewardPresentation",
+          "path": "Integration/RewardPresentation/Dreamy.DailyReward.RewardPresentation.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.DailyReward.Runtime",
+          "path": "Runtime/Dreamy.DailyReward.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/Daily Reward Feature",
+        "Samples~/Daily Reward Bundle"
+      ],
+      "quickstart": "com.dreamy.feature.daily-reward.md",
+      "operations": [
+        {
+          "symbol": "DailyRewardInstaller.RegisterConfig",
+          "source": "Runtime/Installation/DailyRewardInstaller.cs"
+        },
+        {
+          "symbol": "DailyRewardInstaller.Install",
+          "source": "Runtime/Installation/DailyRewardInstaller.cs"
+        },
+        {
+          "symbol": "DailyRewardModel.GetState",
+          "source": "Runtime/Domain/DailyRewardModel.cs"
+        },
+        {
+          "symbol": "DailyRewardModel.Claim",
+          "source": "Runtime/Domain/DailyRewardModel.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.feature.economy",
+      "capabilities": [
+        "wallet",
+        "rewards",
+        "economy"
+      ],
+      "sourceVersion": "0.8.1",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.economy",
+      "sourceCommit": "2ed43e881a879d93eab9d67f88e5c1c50b0ad77e",
+      "sourceModified": true,
+      "sourceFingerprint": "06fdcca4437dd403bd36952572220ae8ede7044297ab461110b5dbb5876c9934",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": "file:com.dreamy.feature.economy",
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.dreamy.core": "1.1.2",
+        "com.dreamy.ui": "1.0.5",
+        "com.dreamy.datasave": "0.2.0",
+        "com.cysharp.unitask": "2.5.10",
+        "com.unity.ugui": "2.0.0",
+        "com.dreamy.feature": "0.2.0"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.Economy.UI.Editor",
+          "path": "Editor/Dreamy.Economy.UI.Editor.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "Dreamy.Economy.UI.Integration",
+          "path": "Integration/UI/Dreamy.Economy.UI.Integration.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Economy.Recovery.Unity",
+          "path": "Integration/Unity/Dreamy.Economy.Recovery.Unity.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Economy.Runtime",
+          "path": "Runtime/Dreamy.Economy.Runtime.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Economy.UI.Runtime",
+          "path": "Runtime.UI/Dreamy.Economy.UI.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/Resource Holders",
+        "Samples~/Wallet Demo",
+        "Samples~/Resource Recovery",
+        "Samples~/Reward Presentation"
+      ],
+      "quickstart": "com.dreamy.feature.economy.md",
+      "operations": [
+        {
+          "symbol": "DatasaveResourceWallet.GetBalance",
+          "source": "Runtime/DatasaveResourceWallet.cs"
+        },
+        {
+          "symbol": "DatasaveResourceWallet.TryGrant",
+          "source": "Runtime/DatasaveResourceWallet.cs"
+        },
+        {
+          "symbol": "DatasaveResourceWallet.TryExchange",
+          "source": "Runtime/DatasaveResourceWallet.cs"
+        },
+        {
+          "symbol": "DatasaveResourceWallet.Validate",
+          "source": "Runtime/DatasaveResourceWallet.cs"
+        },
+        {
+          "symbol": "DatasaveResourceWallet.Deliver",
+          "source": "Runtime/DatasaveResourceWallet.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.feature.lucky-wheel",
+      "capabilities": [
+        "lucky-wheel"
+      ],
+      "sourceVersion": "0.1.1",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.lucky-wheel",
+      "sourceCommit": "4819bd91663fa4eedb572ec1152fdcb663255b5b",
+      "sourceModified": true,
+      "sourceFingerprint": "d5ddb2e16c54a89aea3765187a59bad84f07426cd90e7e8a1378aa0c64e0826a",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": null,
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.dreamy.core": "1.1.2",
+        "com.dreamy.dataconfig": "0.2.0",
+        "com.dreamy.datasave": "0.2.0",
+        "com.dreamy.feature.economy": "0.1.0",
+        "com.dreamy.feature": "0.1.0",
+        "com.dreamy.ui": "0.2.0",
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.unity.ugui": "2.0.0",
+        "com.cysharp.unitask": "2.5.10"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.LuckyWheel.Runtime",
+          "path": "Runtime/Dreamy.LuckyWheel.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/Lucky Wheel Feature"
+      ],
+      "quickstart": "com.dreamy.feature.lucky-wheel.md",
+      "operations": [
+        {
+          "symbol": "LuckyWheelInstaller.RegisterConfig",
+          "source": "Runtime/Installation/LuckyWheelInstaller.cs"
+        },
+        {
+          "symbol": "LuckyWheelInstaller.Install",
+          "source": "Runtime/Installation/LuckyWheelInstaller.cs"
+        },
+        {
+          "symbol": "LuckyWheelModel.GetState",
+          "source": "Runtime/Domain/LuckyWheelModel.cs"
+        },
+        {
+          "symbol": "LuckyWheelModel.TrySpin",
+          "source": "Runtime/Domain/LuckyWheelModel.cs"
+        },
+        {
+          "symbol": "LuckyWheelModel.RetryPendingGrant",
+          "source": "Runtime/Domain/LuckyWheelModel.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.feature.missions",
+      "capabilities": [
+        "missions",
+        "quests"
+      ],
+      "sourceVersion": "0.4.0",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.missions",
+      "sourceCommit": "9d146b0c955242ed816137f63c267aa1d1d7c7e1",
+      "sourceModified": true,
+      "sourceFingerprint": "b85e9eeb1c1f0e21e4390ceef9388d35047971bb6a3dec855434a9236d860bbb",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": null,
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.dreamy.core": "1.1.2",
+        "com.dreamy.feature": "0.2.0",
+        "com.dreamy.dataconfig": "0.2.0",
+        "com.dreamy.datasave": "0.2.0",
+        "com.dreamy.feature.economy": "0.7.0",
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.cysharp.unitask": "2.5.10"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.Missions.RewardPresentation",
+          "path": "Integration/RewardPresentation/Dreamy.Missions.RewardPresentation.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Missions.Runtime",
+          "path": "Runtime/Dreamy.Missions.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/Mission Feature",
+        "Samples~/Periodic Missions"
+      ],
+      "quickstart": "com.dreamy.feature.missions.md",
+      "operations": [
+        {
+          "symbol": "MissionInstaller.RegisterConfig",
+          "source": "Runtime/Installation/MissionInstaller.cs"
+        },
+        {
+          "symbol": "MissionInstaller.Install",
+          "source": "Runtime/Installation/MissionInstaller.cs"
+        },
+        {
+          "symbol": "MissionModel.GetState",
+          "source": "Runtime/Domain/MissionModel.cs"
+        },
+        {
+          "symbol": "MissionModel.Refresh",
+          "source": "Runtime/Domain/MissionModel.cs"
+        },
+        {
+          "symbol": "MissionModel.Reroll",
+          "source": "Runtime/Domain/MissionModel.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.feature.progression",
+      "capabilities": [
+        "progression",
+        "xp"
+      ],
+      "sourceVersion": "0.2.1",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.progression",
+      "sourceCommit": "5a76a7c887ca4a635ab27ee43ea5ba4c105fbff7",
+      "sourceModified": true,
+      "sourceFingerprint": "7c5e1bce79ec826023ea7f6d2d11ffa3d6fa827c2fddfc407e41dc5c9b270e2a",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": null,
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.dreamy.core": "1.1.2",
+        "com.dreamy.dataconfig": "0.2.0",
+        "com.dreamy.datasave": "0.2.0",
+        "com.dreamy.feature.economy": "0.5.0",
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.dreamy.ui": "0.2.0",
+        "com.cysharp.unitask": "2.5.10"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.Progression.Runtime",
+          "path": "Runtime/Dreamy.Progression.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/Basic Progression",
+        "Samples~/Progression Rewards"
+      ],
+      "quickstart": "com.dreamy.feature.progression.md",
+      "operations": [
+        {
+          "symbol": "ProgressionInstaller.RegisterConfig",
+          "source": "Runtime/Installation/ProgressionInstaller.cs"
+        },
+        {
+          "symbol": "ProgressionInstaller.Install",
+          "source": "Runtime/Installation/ProgressionInstaller.cs"
+        },
+        {
+          "symbol": "ProgressionModel.GetState",
+          "source": "Runtime/Domain/ProgressionModel.cs"
+        },
+        {
+          "symbol": "ProgressionModel.AdvanceNext",
+          "source": "Runtime/Domain/ProgressionModel.cs"
+        },
+        {
+          "symbol": "ProgressionModel.GrantExperience",
+          "source": "Runtime/Domain/ProgressionModel.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.feature.settings",
+      "capabilities": [
+        "settings"
+      ],
+      "sourceVersion": "0.3.1",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings",
+      "sourceCommit": "4eeb5cbe2a46474b13c5cac1cc6bce3e956c5fc2",
+      "sourceModified": true,
+      "sourceFingerprint": "b3191345f7dc304164d198c18243bef5e2dbef0f5d96ecbf8f348346d8d39991",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": "file:com.dreamy.feature.settings",
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.dreamy.core": "1.1.2",
+        "com.dreamy.audio": "0.1.0",
+        "com.cysharp.unitask": "2.5.10",
+        "com.dreamy.feature": "0.1.0",
+        "com.dreamy.ui": "0.2.0",
+        "com.dreamy.feature.economy": "0.8.1"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.Settings.Runtime",
+          "path": "Runtime/Dreamy.Settings.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/Settings Feature"
+      ],
+      "quickstart": "com.dreamy.feature.settings.md",
+      "operations": [
+        {
+          "symbol": "SettingsInstaller.Install",
+          "source": "Runtime/Installation/SettingsInstaller.cs"
+        },
+        {
+          "symbol": "SettingsModel.GetLanguageState",
+          "source": "Runtime/Domain/SettingsModel.cs"
+        },
+        {
+          "symbol": "SettingsModel.SetLanguageAsync",
+          "source": "Runtime/Domain/SettingsModel.cs"
+        },
+        {
+          "symbol": "SettingsModel.GetState",
+          "source": "Runtime/Domain/SettingsModel.cs"
+        },
+        {
+          "symbol": "SettingsModel.SetMusicVolume",
+          "source": "Runtime/Domain/SettingsModel.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.feature.shop",
+      "capabilities": [
+        "shop"
+      ],
+      "sourceVersion": "0.3.1",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop",
+      "sourceCommit": "3822cbaa6515168ff3fb9fa7254a4818d55cc736",
+      "sourceModified": true,
+      "sourceFingerprint": "bf88b9c6f613ed93fb3d66a6e0c1e77ca1c9c7fe4ce74e33ec97489b9e3eae7a",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": "file:com.dreamy.feature.shop",
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.dreamy.core": "1.1.2",
+        "com.dreamy.dataconfig": "0.2.0",
+        "com.dreamy.feature.economy": "0.8.0",
+        "com.dreamy.feature": "0.2.0",
+        "com.dreamy.ui": "1.0.5",
+        "com.cysharp.unitask": "2.5.10",
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.dreamy.feedback": "0.4.1"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.Shop.UI.Integration",
+          "path": "Integration/UI/Dreamy.Shop.UI.Integration.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Shop.Runtime",
+          "path": "Runtime/Dreamy.Shop.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/Shop Feature"
+      ],
+      "quickstart": "com.dreamy.feature.shop.md",
+      "operations": [
+        {
+          "symbol": "ShopInstaller.RegisterConfig",
+          "source": "Runtime/Installation/ShopInstaller.cs"
+        },
+        {
+          "symbol": "ShopInstaller.Install",
+          "source": "Runtime/Installation/ShopInstaller.cs"
+        },
+        {
+          "symbol": "ShopModel.GetState",
+          "source": "Runtime/Domain/ShopModel.cs"
+        },
+        {
+          "symbol": "ShopModel.Purchase",
+          "source": "Runtime/Domain/ShopModel.cs"
+        },
+        {
+          "symbol": "ShopModel.PurchaseAsync",
+          "source": "Runtime/Domain/ShopModel.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.feature.tutorial",
+      "capabilities": [
+        "tutorial"
+      ],
+      "sourceVersion": "0.3.0",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.tutorial",
+      "sourceCommit": "dbf1f6ef6f0ced68d5ee4f73740662c466c7d331",
+      "sourceModified": true,
+      "sourceFingerprint": "7aa7ceae3de08fd652d83c37ab3d361ecf12cdccc29b4642f0284a30af4c2b39",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": null,
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.dreamy.core": "1.2.0",
+        "com.dreamy.dataconfig": "1.0.1",
+        "com.dreamy.datasave": "1.0.1",
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.unity.ugui": "2.0.0",
+        "com.unity.modules.physics": "1.0.0",
+        "com.dreamy.ui": "1.1.0",
+        "com.unity.modules.physics2d": "1.0.0"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.Tutorial.Editor",
+          "path": "Editor/Dreamy.Tutorial.Editor.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "Dreamy.Tutorial.Integration.Runtime",
+          "path": "Integration/Runtime/Dreamy.Tutorial.Integration.Runtime.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Tutorial.Runtime",
+          "path": "Runtime/Dreamy.Tutorial.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/Tutorial Feature"
+      ],
+      "quickstart": "com.dreamy.feature.tutorial.md",
+      "operations": [
+        {
+          "symbol": "TutorialInstaller.RegisterConfig",
+          "source": "Runtime/Installation/TutorialInstaller.cs"
+        },
+        {
+          "symbol": "TutorialInstaller.Install",
+          "source": "Runtime/Installation/TutorialInstaller.cs"
+        },
+        {
+          "symbol": "TutorialModel.TryAcquirePresentation",
+          "source": "Runtime/Domain/TutorialModel.cs"
+        },
+        {
+          "symbol": "TutorialModel.ReleasePresentation",
+          "source": "Runtime/Domain/TutorialModel.cs"
+        },
+        {
+          "symbol": "TutorialModel.GetState",
+          "source": "Runtime/Domain/TutorialModel.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.feedback",
+      "capabilities": [
+        "vfx",
+        "haptics",
+        "feedback"
+      ],
+      "sourceVersion": "0.4.1",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feedback",
+      "sourceCommit": "02de01d1f1aec1edaf689dfae2c53b949ee70650",
+      "sourceModified": true,
+      "sourceFingerprint": "b52e36557dd7d8c3e8cc6fd1cc2efb830ebc1d613d3b48116ba5889ceb513b51",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feedback.git#v0.4.1",
+      "license": null,
+      "dependencies": {
+        "com.unity.ugui": "2.0.0",
+        "com.unity.modules.particlesystem": "1.0.0",
+        "com.cysharp.unitask": "2.5.10",
+        "com.unity.modules.imageconversion": "1.0.0"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.Feedback.Contracts",
+          "path": "Contracts/Dreamy.Feedback.Contracts.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Feedback.Editor",
+          "path": "Editor/Dreamy.Feedback.Editor.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "Dreamy.Feedback.Integration.Core",
+          "path": "Integration/Core/Dreamy.Feedback.Integration.Core.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Feedback.Runtime",
+          "path": "Runtime/Dreamy.Feedback.Runtime.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/BasicFeedbackSample",
+        "Samples~/DOTweenFeedbackSample"
+      ],
+      "quickstart": "com.dreamy.feedback.md",
+      "operations": [
+        {
+          "symbol": "FeedbackService.SetDatabase",
+          "source": "Runtime/Composition/FeedbackService.cs"
+        },
+        {
+          "symbol": "FeedbackService.FindAsset",
+          "source": "Runtime/Composition/FeedbackService.cs"
+        },
+        {
+          "symbol": "FeedbackService.Play",
+          "source": "Runtime/Composition/FeedbackService.cs"
+        },
+        {
+          "symbol": "FeedbackService.StopAll",
+          "source": "Runtime/Composition/FeedbackService.cs"
+        },
+        {
+          "symbol": "VfxService.SetDatabase",
+          "source": "Runtime/Vfx/VfxService.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.localization",
+      "capabilities": [
+        "localization",
+        "locale"
+      ],
+      "sourceVersion": "0.2.0",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.localization",
+      "sourceCommit": "bc656116b08861f445cca50f8f3bcc88c5e05383",
+      "sourceModified": true,
+      "sourceFingerprint": "753d08d7e33c81d23c8539b91e244a45f9456bc6d46acdf2386cdabebf37094b",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": null,
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.unity.localization": "1.5.5",
+        "com.unity.textmeshpro": "5.0.0",
+        "com.unity.ugui": "2.0.0",
+        "com.unity.modules.audio": "1.0.0",
+        "com.cysharp.unitask": "2.5.10",
+        "com.unity.nuget.newtonsoft-json": "3.2.2"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.Localization.Editor",
+          "path": "Editor/Dreamy.Localization.Editor.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "Dreamy.Localization.Runtime",
+          "path": "Runtime/Dreamy.Localization.Runtime.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.Localization.Runtime.UI",
+          "path": "Runtime.UI/Dreamy.Localization.Runtime.UI.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/Production Starter",
+        "Samples~/Settings Integration",
+        "Samples~/Country Flags"
+      ],
+      "quickstart": "com.dreamy.localization.md",
+      "operations": [
+        {
+          "symbol": "LocalizationService.InitializeAsync",
+          "source": "Runtime/Services/LocalizationService.cs"
+        },
+        {
+          "symbol": "LocalizationService.SetLocaleAsync",
+          "source": "Runtime/Services/LocalizationService.cs"
+        },
+        {
+          "symbol": "LocalizationService.GetStringAsync",
+          "source": "Runtime/Services/LocalizationService.cs"
+        },
+        {
+          "symbol": "LocalizationService.GetAssetAsync",
+          "source": "Runtime/Services/LocalizationService.cs"
+        }
+      ]
+    },
+    {
+      "id": "com.dreamy.ui",
+      "capabilities": [
+        "panels",
+        "popups",
+        "mvp"
+      ],
+      "sourceVersion": "1.2.0",
+      "unity": "6000.0",
+      "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.ui",
+      "sourceCommit": "c97753e8e0a0d9105db89a3b5d049faeecab64b7",
+      "sourceModified": true,
+      "sourceFingerprint": "f03405b334338ed8de4b70515c15a4c8079fda4ac0ff807b16e63bab7c95414d",
+      "sourceStatus": "observed-source",
+      "compatibilityStatus": "not-verified-for-template",
+      "installed": "file:com.dreamy.ui",
+      "license": "UNLICENSED",
+      "dependencies": {
+        "com.unity.ugui": "2.0.0",
+        "com.cysharp.unitask": "2.5.10",
+        "com.demigiant.dotween": "0.0.3",
+        "com.dreamy.core": "1.1.2",
+        "com.dreamy.assets": "1.0.1",
+        "com.unity.inputsystem": "1.19.0"
+      },
+      "assemblies": [
+        {
+          "name": "Dreamy.UI.Editor",
+          "path": "Editor/Dreamy.UI.Editor.asmdef",
+          "editorOnly": true
+        },
+        {
+          "name": "Dreamy.UI.Runtime",
+          "path": "Runtime/Dreamy.UI.Runtime.asmdef",
+          "editorOnly": false
+        },
+        {
+          "name": "Dreamy.UI.Presentation",
+          "path": "Runtime/Presentation/Dreamy.UI.Presentation.asmdef",
+          "editorOnly": false
+        }
+      ],
+      "samplePaths": [
+        "Samples~/TweenPresets",
+        "Samples~/ButtonFeedback"
+      ],
+      "quickstart": "com.dreamy.ui.md",
+      "operations": [
+        {
+          "symbol": "PanelManager.Create",
+          "source": "Runtime/Panel/PanelManager.cs"
+        },
+        {
+          "symbol": "PanelManager.Show",
+          "source": "Runtime/Panel/PanelManager.cs"
+        },
+        {
+          "symbol": "PanelManager.Close",
+          "source": "Runtime/Panel/PanelManager.cs"
+        },
+        {
+          "symbol": "PanelManager.Get",
+          "source": "Runtime/Panel/PanelManager.cs"
+        },
+        {
+          "symbol": "PanelManager.TryGet",
+          "source": "Runtime/Panel/PanelManager.cs"
+        }
+      ]
+    }
+  ]
+}

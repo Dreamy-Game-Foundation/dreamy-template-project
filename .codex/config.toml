@@ -1,7 +1,22 @@
-[mcp_servers.unityMCP]
-enabled = false
-
 [mcp_servers.ai-game-developer]
 url = "http://127.0.0.1:24340/mcp"
 startup_timeout_sec = 60
 tool_timeout_sec = 300
+
+# Dreamy specialists; delegate only when explicitly requested.
+
+[agents.dreamy_code_reviewer]
+description = "Review a Dreamy diff for defects, ownership, serialization, lifecycle and verification gaps."
+config_file = "agents/dreamy-code-reviewer.toml"
+
+[agents.dreamy_plan]
+description = "Plan non-trivial Dreamy changes: owners, package reuse, steps and verification."
+config_file = "agents/dreamy-plan.toml"
+
+[agents.dreamy_tester]
+description = "Select and run focused Unity checks for the assigned behavior and lifecycle risk."
+config_file = "agents/dreamy-tester.toml"
+
+[agents.dreamy_unity_developer]
+description = "Implement Unity features and fixes using existing Dreamy packages and template conventions."
+config_file = "agents/dreamy-unity-developer.toml"

@@ -17,10 +17,10 @@ namespace Dreamy.Template.Tests
 {
     public sealed class PackageUpgradeTests
     {
-        [TestCase("Assets/_Project/_Feature/Dreamy Economy Contracts/0.2.1/Resource Holders/Prefabs/CoinHolder.prefab", 1)]
-        [TestCase("Assets/_Project/_Feature/Dreamy Economy Contracts/0.2.1/Resource Holders/Prefabs/GemHolder.prefab", 1)]
+        [TestCase("Assets/_Project/_Feature/Economy/Resource Holders/Prefabs/CoinHolder.prefab", 1)]
+        [TestCase("Assets/_Project/_Feature/Economy/Resource Holders/Prefabs/GemHolder.prefab", 1)]
         [TestCase("Assets/_Project/Prefabs/UI/EconomyHolder.prefab", 2)]
-        [TestCase("Assets/_Project/_Feature/Dreamy Shop/0.1.2/Shop Feature/Prefabs/ShopPanel.prefab", 2)]
+        [TestCase("Assets/_Project/_Feature/Shop/Prefabs/ShopPanel.prefab", 2)]
         public void HolderPrefabs_RetainBindingsAndAutomaticRefresh(string path, int count)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -104,7 +104,7 @@ namespace Dreamy.Template.Tests
             parent.SetActive(false);
             try
             {
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/_Feature/Dreamy Settings/0.2.2/Settings Feature/Prefabs/SettingsPanel.prefab");
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/_Feature/Settings/Prefabs/SettingsPanel.prefab");
                 var instance = UnityEngine.Object.Instantiate(prefab, parent.transform);
                 var panel = instance.GetComponent<SettingsPanel>();
                 var dropdownRoot = new GameObject("Language", typeof(RectTransform), typeof(TMP_Dropdown));

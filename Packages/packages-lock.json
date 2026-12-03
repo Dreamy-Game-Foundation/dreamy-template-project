@@ -8,14 +8,14 @@
       "hash": "3aea959649c771299ce93958ff4d58b4a3874f37"
     },
     "com.cysharp.unitask": {
-      "version": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
+      "version": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#e5acc106ee196bc5a32fb14cdf2987b0f96d11e0",
       "depth": 0,
       "source": "git",
       "dependencies": {},
       "hash": "e5acc106ee196bc5a32fb14cdf2987b0f96d11e0"
     },
     "com.demigiant.dotween": {
-      "version": "https://github.com/grashaar/DOTween.git",
+      "version": "https://github.com/grashaar/DOTween.git#4c1537e2a618043d52436f65411f18919b8c1318",
       "depth": 0,
       "source": "git",
       "dependencies": {},
@@ -52,13 +52,13 @@
       "hash": "a491b74282456ddf7a707f5bf4e31f08c589627d"
     },
     "com.dreamy.dataconfig": {
-      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.dataconfig.git#v1.0.1",
+      "version": "file:com.dreamy.dataconfig",
       "depth": 0,
-      "source": "git",
+      "source": "embedded",
       "dependencies": {
-        "com.unity.nuget.newtonsoft-json": "3.2.1"
-      },
-      "hash": "df0a952f2ce95e3742b13d3607af2eb8dcb7df3c"
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.cysharp.unitask": "2.5.10"
+      }
     },
     "com.dreamy.datasave": {
       "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.datasave.git#v1.0.1",
@@ -124,7 +124,8 @@
         "com.dreamy.audio": "0.1.0",
         "com.cysharp.unitask": "2.5.10",
         "com.dreamy.feature": "0.1.0",
-        "com.dreamy.ui": "0.2.0"
+        "com.dreamy.ui": "0.2.0",
+        "com.dreamy.feature.economy": "0.8.1"
       }
     },
     "com.dreamy.feature.shop": {
@@ -138,7 +139,8 @@
         "com.dreamy.feature": "0.2.0",
         "com.dreamy.ui": "1.0.5",
         "com.cysharp.unitask": "2.5.10",
-        "com.unity.nuget.newtonsoft-json": "3.2.1"
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.dreamy.feedback": "0.4.1"
       }
     },
     "com.dreamy.feedback": {
@@ -162,11 +164,12 @@
         "com.cysharp.unitask": "2.5.10",
         "com.demigiant.dotween": "0.0.3",
         "com.dreamy.core": "1.1.2",
-        "com.dreamy.assets": "1.0.1"
+        "com.dreamy.assets": "1.0.1",
+        "com.unity.inputsystem": "1.19.0"
       }
     },
     "com.ivanmurzak.unity.mcp": {
-      "version": "1.17.0",
+      "version": "2.0.1",
       "depth": 0,
       "source": "registry",
       "dependencies": {

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "measurement": "UTF-8 bytes only; no tokenizer, model calls or behavioral cost benchmark",
+  "before": {
+    ".agents/skills": {
+      "files": 91,
+      "bytes": 257914
+    },
+    ".agents/rules": {
+      "files": 41,
+      "bytes": 37784
+    },
+    ".codex/agents": {
+      "files": 12,
+      "bytes": 30672
+    },
+    ".claude/skills": {
+      "files": 91,
+      "bytes": 257914
+    },
+    ".claude/agents": {
+      "files": 12,
+      "bytes": 30324
+    },
+    "discovery": {
+      "skills": 43,
+      "frontmatterBytes": 9488,
+      "skillBodyBytes": 192138
+    }
+  },
+  "after": {
+    ".agents/skills": {
+      "files": 31,
+      "bytes": 27822
+    },
+    ".codex/agents": {
+      "files": 4,
+      "bytes": 3171
+    },
+    ".claude/skills": {
+      "files": 31,
+      "bytes": 27822
+    },
+    ".claude/agents": {
+      "files": 4,
+      "bytes": 3055
+    },
+    "discovery": {
+      "skills": 12,
+      "frontmatterBytes": 1642,
+      "skillBodyBytes": 19416
+    }
+  },
+  "reductionPercent": {
+    "frontmatterBytes": 82.7,
+    "skillBodyBytes": 89.9
+  },
+  "checks": {
+    "defaultSkillShape": "12/12 validated by skill-creator quick_validate.py",
+    "clientSkillSync": "pass",
+    "configuration": "isolated native codex mcp list parser pass; 4 roles resolve",
+    "localMarkdownLinks": "pass",
+    "optionalGuides": "31 ordinary guides outside discovery; no SKILL.md entrypoints",
+    "ruleConsolidation": "40 IDs mapped to 3 existing convention documents",
+    "syncSmoke": "generate/check; obsolete managed cleanup; stale file cleanup; unknown user skill preserved",
+    "unityTests": "not-run: instructions/configuration only, no Unity runtime source or assets changed in this trim"
+  },
+  "limits": [
+    "Global/plugin skills remain; project trimming does not remove their context overhead",
+    "Current sessions retain prior context; restart to assess discovery",
+    "Actual token usage and selection effectiveness not measured"
+  ]
+}

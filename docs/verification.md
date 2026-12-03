@@ -1,0 +1,50 @@
+# Kiểm tra và xử lý lỗi
+
+## Chọn bằng chứng theo thay đổi
+
+| Thay đổi | Kiểm tra nhỏ nhất phù hợp |
+| --- | --- |
+| Tài liệu, skill, config discovery | Link, cấu trúc, parser, nguồn/adapter đồng bộ; không cần chạy gameplay test |
+| Logic C# thuần | Fixture pure C#/EditMode, dependency fake khi phù hợp |
+| Serialized field/type, prefab/editor | EditMode/Editor integration với dữ liệu đại diện, GUID/reference/override và migration |
+| Async, scene, pool, input, MonoBehaviour lifecycle | PlayMode có setup/teardown, cancellation và fixture deterministic |
+| UI presentation | Screenshot thật, input, ma trận aspect/safe-area/content và shared consumers bị ảnh hưởng |
+| Dependency/platform/build | Resolve/compile consumer thích hợp và build target bị ảnh hưởng; hành vi native/performance cần device/profiling |
+
+Trước khi sửa, kiểm Git status và nguyên nhân có bằng chứng, giữ thay đổi không liên quan. Sau khi sửa, review diff và chạy kiểm tra chứng minh hành vi; không viết test chỉ phản chiếu implementation hoặc mở rộng kiểm tra khi chưa có lý do mới.
+
+Ghi command/tool, version/revision hoặc fingerprint của input, kết quả thực tế và giới hạn. Báo `pass`, `fail`, `degraded` hoặc `not-run` đúng với bằng chứng; static pass không chứng minh gameplay/device. Chỉ tái sử dụng kết quả khi input liên quan còn khớp. Tách rõ observed, intended và unknown trong tài liệu/API claims; compatibility snapshot cũ cần đối chiếu source đúng commit.
+
+Không chạy batchmode vào project đang mở trong Editor. Không đọc/thu transcript hoặc gọi model nền để kiểm tra hướng dẫn; file MCP/config tồn tại chưa chứng minh client đã nạp hoặc kết nối live. Log/artifact chia sẻ không chứa credential, PII hay save người chơi.
+
+### Kiểm tra thay đổi
+
+- Chờ compile xong và kiểm tra Console không có lỗi mới.
+- Chạy BootstrapScene, thử Home → Demo/Shop/Settings, Back và mở lại panel cache.
+- Với thay đổi service/save/presenter, chạy test liên quan ở **Window > General > Test Runner > EditMode**. Test hiện có: `TemplateSaveTests`, `InstallerOwnershipTests`, `HomePresenterLifecycleTests`, `LeanPoolServiceTests`, `ShopBillingTests`, `PackageUpgradeTests`.
+- Với scene/prefab/async UI, kiểm tra PlayMode; với content/build, thử Existing Build và player đúng target.
+- Test package upstream là phạm vi khác với regression của host; không suy ra mọi test package đã pass khi chỉ chạy test template.
+
+Kiểm tra whitespace/diff nhanh từ thư mục root:
+
+```bash
+git diff --check
+git diff -- README.md
+```
+
+### Lỗi thường gặp
+
+| Hiện tượng | Cách kiểm tra |
+| --- | --- |
+| Package Git không tải được | Git/PATH, mạng, quyền repository và URL/tag trong manifest. |
+| Type/namespace không tồn tại | Console compile, phiên bản đã resolve, asmdef reference và platform/define constraint. |
+| Bootstrap Failed hoặc thiếu service | Chạy từ BootstrapScene, đọc exception đầu tiên; kiểm tra FeedbackHost prefab và JSON config. |
+| Không tải được panel/asset | Address, entry/folder trong group, active profile, Play Mode Script và content build đúng target. |
+| Panel không có nghiệp vụ hoặc input gọi hai lần | Presenter factory đã gán chưa, registration đúng panel type, listener có được gỡ và presenter có bị tạo thủ công thêm không. |
+| Icon Shop trống | Icon Atlas/Fallback trên prefab, `iconKey`, tên sprite và Pack Preview. |
+| Đóng panel rồi async vẫn cập nhật UI | Token theo lần mở, Dispose/unsubscribe, guard sau await; OnDestroy không đủ cho panel cache. |
+| UI không bấm được | EventSystem, input module, raycast target, Canvas và overlay đang chặn input. |
+| Save không hoạt động | Exception đọc/ghi, schema/codec, đường dẫn lưu và trạng thái Load của Demo; giữ dữ liệu lỗi để chẩn đoán. |
+| IAP luôn thất bại | Callback billing trong GameInstaller chưa nối SDK/backend; không dùng kết quả giả để cấp hàng. |
+
+[← Mục lục](../README.md)

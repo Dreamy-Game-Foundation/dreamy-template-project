@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-03",
+  "baselineCommit": "90c959b8010f8ab2b1527ef8f59617594940485f",
+  "unity": "6000.4.12f1",
+  "checks": [
+    {
+      "lane": "template-playmode-both",
+      "status": "pass",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "resultSha256": "c3c4915169d11a7f4b31acf4c9c7e429cf405bcca4909144ebd2e25fb0ae8210",
+      "tests": [
+        "Dreamy.Template.Tests.ShopFeedbackIntegrationTests.ShopHideHookStopsFlightAndReleasesWhileGameObjectRemainsActive",
+        "Dreamy.Template.Tests.ShopFeedbackIntegrationTests.ShopPrefabCommitsWalletThenUpdatesHolderAfterRealIconFly",
+        "Dreamy.Template.Tests.ShopFeedbackIntegrationTests.ShopPresenterDisposeStopsFlightAndReleasesRewardHolder",
+        "Dreamy.UI.Tests.PlayMode.PanelBackInputTests.NewInput_NoKeyboard_DoesNotThrow",
+        "Dreamy.UI.Tests.PlayMode.PanelBackInputTests.NewInput_OnlyEscapeClosesPanel(Escape,False)",
+        "Dreamy.UI.Tests.PlayMode.PanelBackInputTests.NewInput_OnlyEscapeClosesPanel(Space,True)"
+      ],
+      "logPath": "/tmp/dreamy-ai-ready-playmode-v2.log"
+    },
+    {
+      "lane": "minimal-consumer-new-only",
+      "status": "pass",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "resultSha256": "87c9b22a9fbfa8392cd91b1362ba86b11ba9bd79520f711eaafbf1693772e352",
+      "tests": [
+        "Dreamy.UI.Tests.PlayMode.PanelBackInputTests.NewInput_NoKeyboard_DoesNotThrow",
+        "Dreamy.UI.Tests.PlayMode.PanelBackInputTests.NewInput_OnlyEscapeClosesPanel(Escape,False)",
+        "Dreamy.UI.Tests.PlayMode.PanelBackInputTests.NewInput_OnlyEscapeClosesPanel(Space,True)"
+      ],
+      "logPath": "/tmp/dreamy-ai-consumer-new-input.log"
+    },
+    {
+      "lane": "template-editmode",
+      "status": "pass",
+      "total": 34,
+      "passed": 34,
+      "failed": 0,
+      "resultSha256": "a4522d19a8b9233d84098fba5ccee8a6b71fcaccd3b4046aa43e686649d34429",
+      "logPath": "/tmp/dreamy-ai-ready-template-final.log"
+    }
+  ],
+  "cleanConsumer": {
+    "status": "pass",
+    "resolvedPackages": 34,
+    "importedSamples": [
+      "Settings Feature",
+      "Shop Feature"
+    ],
+    "compileLog": "/tmp/dreamy-ai-consumer-v2.log",
+    "note": "Fresh Library, only selected package dependencies and imported samples; no template Assets"
+  },
+  "codexConfiguration": {
+    "status": "pass",
+    "version": "0.172.0",
+    "check": "codex mcp list with a separate CODEX_HOME holding only the project config and role files",
+    "liveMcp": "not-run; local HTTP endpoint unavailable"
+  },
+  "remaining": [
+    "Production registry endpoint/auth/publish are not provided",
+    "Package patches are local, not published",
+    "Claude/Codex live skill discovery and Unity MCP connection require new client sessions and running server",
+    "Android hardware Back, Legacy-only and landscape visual/device checks not run",
+    "Initial broad EditMode run had lifecycle/debugger failures; not a full-suite acceptance"
+  ],
+  "sourceSha256": {
+    "Packages/com.dreamy.ui/Runtime/Panel/PanelManager.cs": "551c00e5d1fc4659300f99d23570049ef39320db7edab6e80b8358cb3b2cffe6",
+    "Packages/com.dreamy.ui/Runtime/Dreamy.UI.Runtime.asmdef": "31c269055e0548d92fa36c8d18bab4e27f39618a4d3e0fda5220a2f83aa819c2",
+    "Packages/com.dreamy.ui/Tests/PlayMode/PanelBackInputTests.cs": "9cc5c4c64f03ebdd6f007995e5c015be52d8ed380946364b414ac8367063861f",
+    "Packages/com.dreamy.ui/Tests/PlayMode/Dreamy.UI.Input.PlayMode.Tests.asmdef": "28b790c6feadc6c42bc08263c687fabc2801b9223abd56029ff0f8f70a1e2e76"
+  }
+}

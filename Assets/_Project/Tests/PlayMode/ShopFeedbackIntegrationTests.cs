@@ -28,8 +28,8 @@ namespace Dreamy.Template.Tests
             string saveDirectory = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "dreamy-template-flight-" + Guid.NewGuid().ToString("N"));
             var canvas = new GameObject("ShopFeedbackCanvas", typeof(Canvas));
             canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
-            var rig = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/_Feature/Dreamy Feedback/0.4.0/Basic Feedback/Generated/Rigs/GameFeedbackRig.prefab"));
-            var viewRoot = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/_Feature/Dreamy Shop/0.1.2/Shop Feature/Prefabs/ShopPanel.prefab"), canvas.transform);
+            var rig = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/_Feature/Feedback/Basic Feedback/Generated/Rigs/GameFeedbackRig.prefab"));
+            var viewRoot = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/_Feature/Shop/Prefabs/ShopPanel.prefab"), canvas.transform);
             Dreamy.Shop.ShopPresenter presenter = null;
             try
             {

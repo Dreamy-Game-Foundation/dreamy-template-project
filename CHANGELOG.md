@@ -2,6 +2,20 @@
 
 Lịch sử thay đổi tích hợp của Dreamy Template. Changelog của từng package nằm trong source package tương ứng.
 
+## 2026-12-03 — Rút gọn hướng dẫn AI
+
+- Giữ 12 skill với entrypoint ngắn và 4 agent cho mỗi client; chuyển 31 skill chuyên biệt thành tài liệu ngoài discovery.
+- Gom 40 rule vào coding convention, lifecycle/async và verification; sửa routing/adapter, giữ provenance và package-first.
+- Script đồng bộ Claude dọn đúng bản managed cũ và báo file lạ. Đo byte trước/sau, kiểm parser/link/config và cấu trúc skill; không chạy lại Unity cho thay đổi tài liệu này.
+
+## 2026-12-03 — AI-ready template (local)
+
+- Thêm hướng dẫn chung Claude/Codex, skill/agent/rule Unity-C# được chọn, convention và package-first discovery; không kèm runtime toolkit/harness/hooks.
+- Tách README; thêm catalog/quickstart và manifest Git presets. Chuẩn hóa thư mục sample theo feature, giữ GUID/binding; dọn backup config và local IDE state.
+- Đồng bộ bản vá dependency DataConfig/Settings/Shop từ sandbox; sửa Esc cho Input System mới với legacy guard. Pin UniTask/DOTween tại hash đã resolved; MCP lên 2.0.1 và bỏ entry Codex thiếu transport.
+- 34 EditMode + 6 PlayMode template pass; consumer tối thiểu compile/import sample pass và 3 New-only input tests pass. Chưa nghiệm thu toàn suite, registry production, publish package, MCP live hay landscape/device.
+- Xem [báo cáo và giới hạn verification](docs/ai-ready-implementation.md).
+
 ## 2026-11-17
 
 ### Cập nhật toàn bộ package Dreamy đang cài

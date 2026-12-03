@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AI-ready integration
+
+- Local 0.3.1: declare Economy dependency required by the Settings sample.
+
 ## [Unreleased]
 
 ## [0.3.0] - 2026-11-03
