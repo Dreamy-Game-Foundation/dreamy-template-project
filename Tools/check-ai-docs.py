@@ -107,6 +107,13 @@ def check():
             claude.get('url') == config['mcp_servers']['ai-game-developer'].get('url'),
             'Claude/Codex Unity MCP endpoints differ')
 
+    # Ready flags are local restore state, not proof that a clean checkout contains DLLs.
+    player_settings = ROOT / 'ProjectSettings/ProjectSettings.asset'
+    ready_flags = re.search(r'\bUNITY_MCP_(?:READY|DEPS_\d+)\b', player_settings.read_text())
+    require(not ready_flags or any((ROOT / 'Assets/Plugins/NuGet').rglob('*.dll')),
+            'MCP ready flags are set but no NuGet DLLs exist. For a clean checkout, '
+            'clear only generated UNITY_MCP_READY/UNITY_MCP_DEPS_* flags and let the plugin restore.')
+
     catalog = json.loads((ROOT / 'docs/packages/catalog.json').read_text())['packages']
     ids = [p['id'] for p in catalog]
     require(len(set(ids)) == len(ids), 'Duplicate package IDs in discovery catalog')

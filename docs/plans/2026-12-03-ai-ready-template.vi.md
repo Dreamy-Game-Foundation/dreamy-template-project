@@ -18,6 +18,7 @@ Ngày lập: 2026-12-03. Baseline template: `90c959b`. Trạng thái: **đang tr
 | Kiểm tra docs/config trong CI | Đã thêm script chỉ đọc và GitHub workflow; kiểm local pass, hosted CI chưa chạy |
 | Ví dụ luồng sử dụng | Đã có panel, config/save, Daily Reward và capability chưa biết; source walkthrough, chưa phải benchmark model |
 | Clone/máy mới | Clone Git sạch tại 9bf0c32 chạy docs/config checks pass, native Codex config parse độc lập; hướng dẫn onboarding đã sửa drift. Không phải Unity/client-model acceptance |
+| Unity first-open | Phát hiện marker MCP ready được commit trong khi NuGet DLL bị ignore; chỉ sửa baseline ProjectSettings và thêm check. Clone candidate 34/34 EditMode + 12/12 PlayMode liên quan pass; bằng chứng ở clean-unity-consumer.json, package vẫn hoãn |
 
 Commit/artifact ledger và các giới hạn tại [báo cáo](../ai-ready-implementation.md), [release preparation](../packages/release-preparation.json).
 

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "6587fafcfbfe049e716f57b7e59af9186e274a75",
+  "unity": "6000.4.12f1",
+  "scope": "Template consumer configuration only; no package/version/source changes",
+  "baselineFailure": {
+    "exit": 1,
+    "kind": "compiler errors before tests",
+    "missingNamespaces": [
+      "System.Text.Json",
+      "com.IvanMurzak.ReflectorNet",
+      "com.IvanMurzak.McpPlugin",
+      "R3"
+    ],
+    "logSha256": "71b7cead25029b6346ac8e443689fc9a6522182b94f55125fa7547c949d4f16d",
+    "rootCause": "Committed MCP ready/dependency-generation markers open assembly gates before ignored NuGet DLLs exist in fresh clone"
+  },
+  "fix": "Remove only generated READY/DEPS flags from tracked baseline; let installed resolver restore before enabling MCP assemblies",
+  "checks": [
+    {
+      "lane": "recovery-after-removing-restore-markers",
+      "total": 34,
+      "passed": 34,
+      "failed": 0,
+      "status": "pass",
+      "xmlSha256": "52e4fa8d68d2dc2158f114b0375c0b87f65364d56d8de7328518fd4c1d253ab7",
+      "logPath": "/tmp/dreamy-unity-clean-editmode-recovery.log"
+    },
+    {
+      "lane": "fresh-candidate-editmode",
+      "total": 34,
+      "passed": 34,
+      "failed": 0,
+      "status": "pass",
+      "xmlSha256": "87a540f97d978009fcbef30d5e14ec5e5da356a87125e9cc1fc629179485e17b",
+      "logPath": "/tmp/dreamy-unity-clean-first-open-final.log"
+    }
+  ],
+  "playmode": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "status": "pass",
+    "xmlSha256": "0b8ad51f32f71325f0ec48363965b66756c31ef7cecdf94f8ee4c2babbf57643",
+    "logPath": "/tmp/dreamy-unity-clean-playmode-final.log",
+    "tests": [
+      "Dreamy.Template.Tests.ShopFeedbackIntegrationTests.ShopHideHookStopsFlightAndReleasesWhileGameObjectRemainsActive",
+      "Dreamy.Template.Tests.ShopFeedbackIntegrationTests.ShopPrefabCommitsWalletThenUpdatesHolderAfterRealIconFly",
+      "Dreamy.Template.Tests.ShopFeedbackIntegrationTests.ShopPresenterDisposeStopsFlightAndReleasesRewardHolder",
+      "Dreamy.UI.Tests.PlayMode.PanelBackInputTests.NewInput_NoKeyboard_DoesNotThrow",
+      "Dreamy.UI.Tests.PlayMode.PanelBackInputTests.NewInput_OnlyEscapeClosesPanel(Escape,False)",
+      "Dreamy.UI.Tests.PlayMode.PanelBackInputTests.NewInput_OnlyEscapeClosesPanel(Space,True)",
+      "Dreamy.UI.Tests.PlayMode.PanelPresenterTests.ConcurrentCreate_WaitsForPostInit_InsteadOfUsingRegisteredPartialPanel",
+      "Dreamy.UI.Tests.PlayMode.PanelPresenterTests.DisableAndFactoryTeardown_ReleaseExactlyOnce",
+      "Dreamy.UI.Tests.PlayMode.PanelPresenterTests.FailedShow_ReleasesPresenter_AndCanRetry",
+      "Dreamy.UI.Tests.PlayMode.PanelPresenterTests.ManagerShow_CachedReopen_CreatesOncePerOpening",
+      "Dreamy.UI.Tests.PlayMode.PanelPresenterTests.NonPanelHost_ReopenDisableDestroy_UsesTheSharedLifecycle",
+      "Dreamy.UI.Tests.PlayMode.PanelPresenterTests.Transition_VisualPreviousPanel_KeepsPresenterUntilClosed"
+    ]
+  },
+  "candidate": {
+    "initialLibrary": false,
+    "initialNuGetDlls": false,
+    "interruptedAttempt": "An initial candidate import/test process and an earlier PlayMode process ended without result XML during tool-session interruption; neither counted as pass",
+    "resumedImport": "Same candidate resumed without copying caches/DLLs from main checkout",
+    "restoredNugetDllCount": 45,
+    "cacheLimit": "Ordinary system-wide UPM/NuGet caches may be reused; no claim of an empty network cache",
+    "trackedChangesAfterTests": [
+      ".vscode/settings.json"
+    ]
+  },
+  "configurationRegression": "pass: isolated docs clone rejects ready flags with no DLLs, accepts portable baseline; workflow includes ProjectSettings trigger",
+  "nativeMcpReadCheck": {
+    "project": "/run/media/tutrinh/NewData/Unity Project/Dreamy Foundation/dreamy-template-project",
+    "unity": "6000.4.12f1",
+    "compiling": false,
+    "playing": false,
+    "scene": "Assets/_Project/Scenes/BootstrapScene.unity",
+    "sceneDirty": false,
+    "consoleErrors": 2,
+    "diagnostics": [
+      "Upstream project-path-spaces warning",
+      "IMGUI window rendering error"
+    ],
+    "mutation": "none; errors left intact and package work deferred"
+  },
+  "sourceSha256": {
+    "Tools/check-ai-docs.py": "7ec089c7789649d5ccc6569ef81de31c2f5966e31683258f1266a5e74caab19a",
+    ".github/workflows/ai-docs.yml": "012c504b959f089568ac15c06d5310fc6b89a7313a657a8c31e4bb901cd6c71e",
+    "Packages/manifest.json": "9a224aa5a58d44a02d1cc65e2eb2ed9f5206ccee8b511c82658d9b26e326345d",
+    "Packages/packages-lock.json": "38c01ae909b41763ab6a8482bd2e1042666cea2823d89277d49ef0b34fa76e26"
+  },
+  "stagedProjectSettingsSha256": "b7fb19f441cac4aa3fd3a9180807804f8d1a3468f27c884e2b7204bd74bd5cdc",
+  "limits": [
+    "Full Debugger PlayMode suite not rerun; prior five failures remain open",
+    "No player/device build",
+    "No fresh model-session skill-discovery benchmark; Claude not tested",
+    "No hosted CI, push or publication",
+    "Main Editor local ProjectSettings preserved; only portable baseline staged in Git"
+  ]
+}

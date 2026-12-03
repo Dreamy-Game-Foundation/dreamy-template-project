@@ -22,6 +22,8 @@ CLAUDE.md import AGENTS; `.claude/skills` là bản copy portable từ `.agents/
 
 Manifest pin **2.0.1**, đối chiếu [upstream release](https://github.com/IvanMurzak/Unity-MCP/releases/tag/2.0.1). Đã thêm config Claude và giữ endpoint local `http://127.0.0.1:24340/mcp`; mỗi project mở đồng thời phải dùng cổng riêng.
 
+Lần import đầu: để dependency resolver khôi phục NuGet trước khi bật gate của MCP. `UNITY_MCP_READY`/`UNITY_MCP_DEPS_*` được plugin tự ghi vào ProjectSettings sau restore; baseline Git bỏ các cờ này vì `Assets/Plugins/NuGet` không được commit. Cờ tồn tại không chứng minh DLL có trên máy mới. Không commit các marker sinh tự động từ máy đã cài dependency; xem [first-open](../getting-started.md).
+
 Mở **Window → AI Game Dev**, cấu hình Custom/local HTTP theo plugin và endpoint đã chọn. Không tự bật auto-generated skills. Không commit UserSettings cá nhân hoặc token. Khi server đã hoạt động, mở phiên client mới và kiểm tra:
 
 1. Project path/Unity version phải là project cần sửa; kiểm tra scene dirty, prefab stage và Console trước mutation.

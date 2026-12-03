@@ -2,6 +2,12 @@
 
 Lịch sử thay đổi tích hợp của Dreamy Template. Changelog của từng package nằm trong source package tương ứng.
 
+## 2026-12-03 — First-open NuGet gate của template
+
+- Bỏ marker sinh tự động `UNITY_MCP_READY`/`UNITY_MCP_DEPS_*` khỏi baseline ProjectSettings lưu trong Git; tránh compile MCP trước khi DLL NuGet được restore trên clone mới. Giữ define khác, không đổi package/version.
+- Thêm check và CI trigger cho cấu hình first-open; cập nhật hướng dẫn không commit lại trạng thái restore của riêng máy. Editor đang mở giữ state local, không bị ép recompile bởi đợt kiểm tra clone.
+- Kiểm dependency restore/compile và test trên clone tạm; xem evidence clean-unity-consumer để phân biệt lỗi baseline, recovery, test bị ngắt và kết quả cuối.
+
 ## 2026-12-03 — Onboarding portable
 
 - Kiểm clone Git sạch không có Library/toolkit runtime/sandbox; docs và skill-copy checks pass từ cwd khác, native Codex config parse được trong home riêng.

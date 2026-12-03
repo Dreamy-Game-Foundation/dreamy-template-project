@@ -19,6 +19,8 @@ Có thể gọi script bằng đường dẫn tuyệt đối từ thư mục kh�
 
 Không có Python vẫn mở/chạy Unity được. Không cần sửa quyền hoặc cài package để chữa một lỗi docs; xem thông báo check chỉ ra đúng file thiếu/lệch.
 
+Trước lần mở đầu, ProjectSettings không được mang marker `UNITY_MCP_READY`/`UNITY_MCP_DEPS_*` từ máy cũ khi không có DLL NuGet. Git baseline đã bỏ marker; plugin tự khôi phục dependency và sinh marker cục bộ khi sẵn sàng. Không commit lại marker, không copy cache hay NuGet từ checkout khác để làm bằng chứng clone sạch. Xem [first-open](../getting-started.md) khi dependency restore thất bại.
+
 ## Phiên Codex / Claude mới
 
 - Mở client tại root game mới, đọc AGENTS; Claude nhập cùng luật qua CLAUDE. Chọn skill theo [task routing](task-routing.md), không dán toàn bộ README hoặc 31 guide vào prompt.

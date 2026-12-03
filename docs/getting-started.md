@@ -18,6 +18,10 @@
 
 Dùng BootstrapScene làm scene vào đầu tiên: mở MainScene trực tiếp sẽ thiếu các service do bootstrap cài đặt. `GameInit` đặt `Application.targetFrameRate = 60` trước khi chờ bootstrap.
 
+Unity MCP khôi phục DLL NuGet cục bộ vào `Assets/Plugins/NuGet` ở lần import đầu; cần quyền truy cập nguồn dependency. Các cờ `UNITY_MCP_READY` và `UNITY_MCP_DEPS_*` là trạng thái đã restore của máy đó, không phải cấu hình portable. Baseline Git không lưu chúng khi DLL tương ứng bị ignore; plugin tự thêm sau khi restore thành công. Không commit lại các cờ này chỉ vì Editor vừa sinh ra.
+
+Nếu lần mở đầu báo thiếu `System.Text.Json`, `R3`, `ReflectorNet` hoặc `McpPlugin`, kiểm tra NuGet restore và cờ ready trước khi sửa game/package. Một bản copy ProjectSettings từ máy đã restore có thể mở gate compile sớm dù DLL chưa có. Kiểm `python3 Tools/check-ai-docs.py` trước khi mở clone để phát hiện tình trạng cờ ready có nhưng không có DLL; check này không thay thế xác minh restore đầy đủ. Không copy Library hoặc toàn bộ plugin từ máy khác để che lỗi.
+
 ### Cài hoặc cập nhật package
 
 Project đã khai báo dependency trong [manifest.json](../Packages/manifest.json); không cần cài lại từng package khi clone. [packages-lock.json](../Packages/packages-lock.json) ghi dependency đã resolve, bao gồm commit của package Git.

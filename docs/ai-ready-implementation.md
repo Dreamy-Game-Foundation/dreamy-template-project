@@ -74,3 +74,15 @@ Kết quả/fingerprint: [followthrough.json](evidence/ai-ready/followthrough.js
 - Rà lại hướng dẫn cài đặt/package overview, sửa thông tin lịch sử còn trình bày như hiện tại: UniTask/DOTween đã pin hash, MCP hiện là 2.0.1, DataConfig và Settings/Shop là các bản local patch. Không thay manifest hay source package.
 - Thêm [hướng dẫn máy/game mới](agents/new-project.md): file ẩn cần giữ, dependency tooling tùy chọn, context theo tác vụ và cổng MCP riêng cho mỗi game.
 - Đây là nghiệm thu file/config portable, không phải Unity compile trên clone, quyền tải package, discovery/behavior của phiên model mới hoặc CI hosted. Bằng chứng ở [clean-clone.json](evidence/ai-ready/clean-clone.json).
+
+## Unity import trên clone không có cache project
+
+Lượt kiểm tra tiếp theo phát hiện lỗi first-open tại baseline `6587faf`: ProjectSettings đã commit `UNITY_MCP_READY` và `UNITY_MCP_DEPS_61` trong khi DLL `Assets/Plugins/NuGet` bị ignore. Clone chưa có DLL nhưng gate đã mở nên compile MCP báo thiếu System.Text.Json/ReflectorNet/McpPlugin/R3 trước khi resolver có thể chạy.
+
+Sửa chỉ ở template: bỏ các marker restore khỏi ProjectSettings lưu trong Git, giữ nguyên define khác. Plugin tự thêm lại marker sau khi restore thành công. Không đổi package, manifest, lock hoặc version. Editor chính đang mở giữ state cục bộ trên đĩa; bản portable được stage riêng để không ép Editor của người dùng recompile. Sau commit có thể thấy diff ProjectSettings chỉ chứa marker local đã restore, không phải bản vá còn thiếu.
+
+Thêm regression vào `Tools/check-ai-docs.py`: bắt cờ ready khi không có DLL NuGet. CI chạy khi ProjectSettings thay đổi. Có DLL chưa chứng minh đầy đủ/đúng version; kết quả Unity/test mới là bằng chứng runtime tương ứng. Hướng dẫn first-open cập nhật cách phân biệt marker local với cấu hình chia sẻ.
+
+Kết quả cuối: clone candidate đã restore dependency, **34/34 EditMode** và **12/12 PlayMode liên quan** pass; package source không thay đổi. Cache UPM/NuGet chung của hệ thống có thể được dùng lại, không coi đây là test mạng/cache trống hoàn toàn.
+
+Các lần test bị ngắt không có XML không tính là pass. Kết quả đầy đủ, source fingerprint, cache scope và giới hạn ở [clean-unity-consumer.json](evidence/ai-ready/clean-unity-consumer.json). Không dùng kết quả clone để suy ra toàn bộ suite Debugger hay native device đã đạt.
