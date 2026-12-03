@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "scope": "Template docs/config only; package, Debugger, registry and publication deferred by user",
+  "checks": {
+    "repository": "pass: python3 Tools/check-ai-docs.py",
+    "claudeCopies": "pass: python3 Tools/sync-ai-skills.py --check",
+    "portableCopy": "pass: script executed outside project cwd in an isolated documentation/config copy with actual linked file targets",
+    "readOnly": "pass: file hashes unchanged after baseline run and broken-state checks restored",
+    "negativeCases": [
+      "missing local link",
+      "Claude skill drift",
+      "missing MCP transport",
+      "agent adapter drift",
+      "duplicate catalog ID",
+      "unexpected skill directory preserved"
+    ],
+    "workflowYaml": "pass: parsed; pull_request/push main/manual triggers, contents read, both check commands",
+    "hostedCI": "not-run; no push/remote workflow execution",
+    "nativeClientModelBehavior": "not-run; source walkthroughs only, no model calls",
+    "unity": "not-run; docs/config/script change only"
+  },
+  "sourceSha256": {
+    "Tools/check-ai-docs.py": "f7c377db5c4bdd6cc075335063cb546cc18586b8651e21094d55b7d7dd43ca52",
+    ".github/workflows/ai-docs.yml": "2d9f59201faee862e714eb0c94d6b0cb381ababfb4f714877e318d831d9b0450",
+    "docs/agents/task-examples.md": "2a541059872aa784074e73e2aabd58187f501d848650562b6f5a1f91d1f7b3da"
+  }
+}

@@ -1,0 +1,47 @@
+name: AI documentation
+
+on:
+  pull_request:
+    paths:
+      - '.agents/**'
+      - '.claude/**'
+      - '.codex/**'
+      - '.mcp.json'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'README.md'
+      - 'docs/**'
+      - 'Tools/check-ai-docs.py'
+      - 'Tools/sync-ai-skills.py'
+      - '.github/workflows/ai-docs.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.agents/**'
+      - '.claude/**'
+      - '.codex/**'
+      - '.mcp.json'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'README.md'
+      - 'docs/**'
+      - 'Tools/check-ai-docs.py'
+      - 'Tools/sync-ai-skills.py'
+      - '.github/workflows/ai-docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check documentation and AI client configuration
+        run: python3 Tools/check-ai-docs.py
+      - name: Check generated Claude skill copies
+        run: python3 Tools/sync-ai-skills.py --check

@@ -45,6 +45,8 @@ Kết quả/fingerprint: [followthrough.json](evidence/ai-ready/followthrough.js
 
 ## Phần còn chờ bên ngoài / chưa nghiệm thu
 
+**Theo yêu cầu mới: hoãn mọi sửa đổi package và Debugger.** Các commit local trước đó được giữ nguyên; đợt tiếp tục hiện tại chỉ thay template docs/config/checks, không thay package hay chuyển registry.
+
 - **Registry:** cần endpoint, owner, auth/publish và storage của tổ chức. Hiện chỉ chuẩn bị manifest và quy trình; chưa publish artifact hay migration sang endpoint giả.
 - **Release package:** các bản vá đã commit local và đóng tarball kiểm tra; chưa tag/push/publish lên organization. Cần release review trước khi consumer dùng qua registry/Git tag.
 - **DOTween:** lead chốt nguồn và quyền phân phối nếu đổi vendor/mirror; pin hash hiện tại không tự giải quyết quyền publish lại.
@@ -53,7 +55,14 @@ Kết quả/fingerprint: [followthrough.json](evidence/ai-ready/followthrough.js
 
 ## Tiếp tục
 
-1. Review/publish patch từ sandbox, thay vendored/local patch bằng revision release đã xác minh khi có.
-2. Khi registry được cấp, làm clean-consumer verification rồi mới chuyển manifest template.
-3. Mở phiên mới của hai client để kiểm tra skill discovery và integration; MCP protocol đã được probe trực tiếp.
-4. Nếu muốn nghiệm thu toàn suite, chẩn đoán năm lỗi UI/screenshot của Debugger 0.1.7 còn quan sát được với graphics bật. Presenter lifecycle fixture đã pass sau khi chuyển đúng test layer.
+1. Phần template: chạy `python3 Tools/check-ai-docs.py` và `python3 Tools/sync-ai-skills.py --check`. GitHub workflow đã cấu hình chạy cùng lệnh, chưa có hosted run trong phiên này.
+2. Dùng [ba ví dụ tra cứu](agents/task-examples.md) để thêm panel/config-save/feature theo package-first. Đây là walkthrough từ source, không phải kết quả phiên model độc lập.
+3. Mở phiên mới của hai client để kiểm tra skill discovery/integration khi cần nghiệm thu native client; không tự gọi model nền. MCP protocol đã được probe trực tiếp.
+4. Khi người dùng tiếp tục nhánh package: review/publish local candidates, chẩn đoán riêng năm lỗi Debugger và triển khai registry sau khi có endpoint/auth. Hiện hoãn, không tự thực hiện.
+
+## Kiểm tra chỉ thuộc template
+
+- Thêm `Tools/check-ai-docs.py`, Python 3.11+ dùng standard library, chỉ đọc nội bộ repo: selection và bản sao skill/agent, path/transport MCP, link Markdown local, quickstart/catalog/release metadata và Git pin của shared manifest presets.
+- Thêm workflow `.github/workflows/ai-docs.yml` với quyền contents read; không cài Unity, không gọi model/network trong script, không thêm runtime toolkit/harness. Checkout action cần network trong hosted CI; script kiểm tra không cần.
+- Local pass trên repo và bản sao tạm portable. Thử sáu tình huống hỏng: link thiếu, skill Claude lệch source, entry MCP thiếu transport, agent adapter lệch instruction, duplicate package ID, thư mục skill ngoài selection. Tất cả được phát hiện, file trong bản sao không bị script thay đổi.
+- Workflow YAML parse pass và đúng hai lệnh check. Chưa push hoặc chạy GitHub Actions, chưa xác nhận hiệu quả lựa chọn skill trong phiên model mới. Không chạy Unity tests cho thay đổi tài liệu/script này.

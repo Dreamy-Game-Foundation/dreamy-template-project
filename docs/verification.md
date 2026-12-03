@@ -2,6 +2,8 @@
 
 ## Chọn bằng chứng theo thay đổi
 
+Kiểm tra tài liệu/cấu hình AI tại root bằng `python3 Tools/check-ai-docs.py` (Python 3.11+). Script chỉ đọc link local, selection/adapter skill-agent, MCP transport và catalog metadata; không sửa file, không gọi network/model và không chạy Unity. CI [AI documentation](../.github/workflows/ai-docs.yml) chạy cùng lệnh; thêm `python3 Tools/sync-ai-skills.py --check` để kiểm bản Claude. Đây là bước kiểm tra riêng cho bộ docs/config, không phải harness toolkit và không chứng minh client đã nạp hay runtime chạy đúng.
+
 | Thay đổi | Kiểm tra nhỏ nhất phù hợp |
 | --- | --- |
 | Tài liệu, skill, config discovery | Link, cấu trúc, parser, nguồn/adapter đồng bộ; không cần chạy gameplay test |

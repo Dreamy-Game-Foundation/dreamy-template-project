@@ -4,6 +4,8 @@ Ngày lập: 2026-12-03. Baseline template: `90c959b`. Trạng thái: **đang tr
 
 ## Trạng thái sau đợt commit và kiểm tra tiếp
 
+**Điều chỉnh phạm vi mới:** người dùng yêu cầu để các thay đổi package làm sau. Giữ các commit/bản vá đã có; không sửa tiếp package, không chẩn đoán/sửa Debugger, không tag/push/publish hoặc chuyển dependency registry trong nhánh công việc hiện tại. Tiếp tục tài liệu, cấu hình và kiểm tra chỉ thuộc template.
+
 | Phần việc | Trạng thái |
 | --- | --- |
 | Baseline, tài liệu, convention và package-first | Đã commit; bộ 12 skill/4 agent đã kiểm cấu trúc/config |
@@ -13,6 +15,8 @@ Ngày lập: 2026-12-03. Baseline template: `90c959b`. Trạng thái: **đang tr
 | MCP 2.0.1 | Protocol live/RQL/C# pass; chưa mở phiên model native của hai client |
 | Scoped registry / remote package release | Chờ endpoint/auth/review; chưa tag/push/publish |
 | Landscape | Hướng dẫn đã có; prefab variant và device visual matrix chưa yêu cầu triển khai |
+| Kiểm tra docs/config trong CI | Đã thêm script chỉ đọc và GitHub workflow; kiểm local pass, hosted CI chưa chạy |
+| Ví dụ luồng sử dụng | Đã có panel, config/save, Daily Reward và capability chưa biết; source walkthrough, chưa phải benchmark model |
 
 Commit/artifact ledger và các giới hạn tại [báo cáo](../ai-ready-implementation.md), [release preparation](../packages/release-preparation.json).
 
@@ -216,6 +220,8 @@ Bản đầu ghi rõ orientation, CanvasScaler, anchor/safe area, camera và cá
 Ước lượng tổng khoảng **9–15 ngày công** cho một người, chưa tính thời gian chờ hạ tầng/review và landscape prefab tùy chọn. Đây là dự trù để chia việc; điều chỉnh sau giai đoạn 0, số lượng package cần quickstart và kết quả spike registry/MCP.
 
 ## 12. Điều kiện hoàn thành toàn bộ
+
+Phần package/remote registry/Debugger dưới đây được hoãn theo điều chỉnh phạm vi ở đầu plan. Template có thể nghiệm thu riêng tài liệu/config; không dùng kết quả đó để đánh dấu phần package/device/client chưa chạy là hoàn thành.
 
 - Clone sạch có hướng dẫn chung, agent/skill/rule theo toolkit revision cố định và docs liên kết đúng; không đòi công cụ chỉ tồn tại trên máy tác giả.
 - Claude và Codex đều tìm được owner/convention/package qua phiên mới; tác vụ không liên quan không phải đọc toàn bộ bộ skill.

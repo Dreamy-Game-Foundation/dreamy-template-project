@@ -29,6 +29,8 @@ Tra [mục lục chuyên biệt](optional-skills/README.md) khi làm audio, feed
 
 ## Agent
 
+Xem [ba luồng cụ thể](task-examples.md) khi cần ví dụ thêm panel, config/save hoặc Daily Reward; đây là hướng dẫn tra cứu, không phải benchmark model.
+
 Chỉ có `dreamy_plan`, `dreamy_unity_developer`, `dreamy_tester`, `dreamy_code_reviewer`; Codex config và Claude adapter dùng cùng vai trò. Chỉ delegate khi người dùng yêu cầu; đăng ký agent không tự chạy model.
 
 Danh sách này áp dụng cho project. Skill global của máy và plugin/client có thể tiếp tục xuất hiện; phiên hiện tại có thể còn context cũ. Mở phiên mới sau khi đổi discovery; không chỉnh global skill của các project khác trong đợt rút gọn này.

@@ -2,6 +2,12 @@
 
 Lịch sử thay đổi tích hợp của Dreamy Template. Changelog của từng package nằm trong source package tương ứng.
 
+## 2026-12-03 — Kiểm tra tài liệu/config template
+
+- Hoãn sửa tiếp package và Debugger theo yêu cầu; giữ các commit local đã có.
+- Thêm script read-only kiểm link, bộ skill/agent, MCP transport và catalog metadata; GitHub workflow chạy checks, chưa có hosted execution.
+- Thêm walkthrough panel, config/save và Daily Reward; ghi rõ đây là hướng dẫn từ source, chưa phải benchmark model. Kiểm repo và sáu tình huống hỏng trên bản sao tạm pass; không đổi package/runtime/prefab.
+
 ## 2026-12-03 — Tiếp tục kiểm tra và chuẩn bị package release
 
 - Sửa fixture presenter UI tại sandbox: chuyển sang PlayMode và reset counters, giữ assertion/GUID; không đổi runtime. 319/319 EditMode pass; PlayMode graphics-enabled 131/136, năm lỗi còn lại thuộc Debugger 0.1.7 và được ghi rõ.
