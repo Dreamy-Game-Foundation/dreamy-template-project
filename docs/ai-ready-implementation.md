@@ -4,16 +4,18 @@ Phạm vi triển khai: **chỉ agent, skill, rule và convention Unity/C#; khô
 
 ## Kết quả mới nhất — GitHub + preset
 
+**Cập nhật 2026-12-04:** theo yêu cầu push thẳng, code đã lên `main` của template và 20 repo package. Không tạo thêm PR, force-push, thay tag, visibility hoặc license. Giữ commit upstream mới của Debugger khi hợp nhất quickstart; không push ButtonFeedback WIP hoặc ProjectSettings của Editor. [Bằng chứng direct push](evidence/ai-ready/direct-push.json).
+
 - Ba preset Foundation/UI/Economy resolve và compile trên consumer riêng, không có dependency `file:` hoặc dùng Assets/sandbox của template. Economy import Settings/Shop sample compile pass; cập nhật bốn commit vá remote và chạy New Input System only: **9/9 input/presenter tests pass**.
 - Thêm helper [apply-package-preset.py](../Tools/apply-package-preset.py): mặc định preview, merge giữ dữ liệu khác, conflict cần replace theo package, chặn embedded shadow/Editor đang mở/registry Dreamy cũ; không sửa lock hoặc gọi network. **7 regression pass** và được thêm vào CI. [Snapshot pin](packages/preset-sources.json) dùng cho closure checks, tách khỏi catalog discovery revision khác.
 - Rà helper bổ sung trường hợp embedded có tên thư mục tùy ý: lấy identity từ `package.json` thay vì suy từ tên folder, regression vẫn 7/7. Clone Git sạch tại `01ee122` chạy từ cwd khác pass ba lệnh docs/skill/merge và checkout giữ sạch; ba kiểm tra âm (thiếu dependency Git, pin branch động, hash lệch snapshot) đều bị chặn và không ghi file ngoài mutation thử nghiệm đã rollback.
-- **20 package draft PR đã mở**, head hash khớp commit đã review; không merge main, không đổi tag/visibility. Preset đã pin bốn remote fix candidates DataConfig 1.0.2, UI 1.2.1, Settings/Shop 0.3.1. [Ledger PR/commit/artifact](packages/release-preparation.json). Các candidate còn chờ review/merge/tag, không gọi là stable release.
+- **20 repo package đã push main**, có commit receipt và ancestry giữ nguyên các commit đã kiểm tra. Preset pin bốn bản vá DataConfig 1.0.2, UI 1.2.1, Settings/Shop 0.3.1. [Ledger commit/artifact](packages/release-preparation.json). Không tạo/thay tag; cài bằng hash không cần chờ tag. Các PR trước đó là lịch sử.
 - Codex native HTTP config parse và C#/RQL đọc đúng project/scene/Console pass. Claude CLI đọc đúng project config nhưng báo **Pending approval**; cần người dùng duyệt MCP trong Claude Code. Không chạy thêm model, không bypass trust hoặc sửa global config.
 - Năm lỗi Debugger lịch sử đều pass trong lượt clone mới; broad suite **96/97**, một pixel assertion khác fail. Test đó riêng **1/1**, cả fixture screenshot **24/24** pass. Chưa xác định nguyên nhân flake, không sửa runtime theo suy đoán hoặc công bố full suite xanh.
 
 Bằng chứng mới: [git-distribution.json](evidence/ai-ready/git-distribution.json). Receipt cũ bên dưới giữ scope/revision lịch sử; không dùng để khẳng định các phần chưa kiểm.
 
-[Template draft PR #1](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/pull/1) đã có hosted [CI pass tại `e91e703`](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/actions/runs/47091844116): docs/config, skill copy và bảy merge regressions, bao gồm follow-up nhận diện embedded theo package ID. Không merge main hoặc đánh dấu full runtime/native-client acceptance từ CI docs.
+Template đã có hosted [CI pass tại `e91e703`](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/actions/runs/47091844116): docs/config, skill copy và bảy merge regressions, bao gồm follow-up nhận diện embedded theo package ID. Code hiện đã push main theo yêu cầu mới; receipt CI/runtime cũ vẫn giữ đúng scope/revision. Không đánh dấu full runtime/native-client acceptance từ CI docs.
 
 ## Đã làm
 
@@ -56,11 +58,11 @@ Chi tiết và fingerprint source: [verification.json](evidence/ai-ready/verific
 
 Kết quả/fingerprint: [followthrough.json](evidence/ai-ready/followthrough.json), [MCP live](evidence/ai-ready/mcp-live.json). Local commit/artifact ledger: [release-preparation.json](packages/release-preparation.json); tarballs ở `/tmp/dreamy-ai-package-artifacts`. Native client config và MCP protocol đã kiểm; chưa gọi model hay mở phiên Claude/Codex mới để benchmark discovery.
 
-## Phần còn chờ review / thao tác native / chưa chứng minh
+## Phần còn thao tác native / chưa chứng minh
 
 Package và verification Editor đã được tiếp tục theo yêu cầu mới. Quyết định phân phối và visibility hiện hành ghi ở đầu báo cáo; không áp dụng việc hoãn package của lượt trước cho công việc mới.
 
-- **Release review:** 20 draft PR trên organization có đúng candidate commit; đang dùng Git hash để cài các bản vá đã kiểm. Chưa merge main hoặc tạo Git tag release. Danh sách URL trong ledger; không có runtime ButtonFeedback WIP trong commit UI được push.
+- **Source distribution đã xong:** 20 package và template đã push main, giữ Git hash của các bản vá đã kiểm; không còn chờ PR/merge. Không có runtime ButtonFeedback WIP trong commit UI được push. Tạo tag là bước phát hành tùy chọn sau này, không phải điều kiện cài preset hiện tại.
 - **Claude MCP:** native client báo Pending approval; cần mở Claude Code tại project để duyệt rồi kiểm kết nối. Codex C#/RQL đã chạy từ phiên hiện tại; chưa có benchmark hành vi model độc lập.
 - **Debugger:** broad suite 96/97 còn một screenshot pixel flake chưa rõ nguyên nhân, dù test/fixture chạy riêng pass. Đây là giới hạn verification, không tự kết luận lỗi runtime hoặc xóa receipt fail.
 - **Private auth:** repo hiện public theo lựa chọn người dùng. Hướng dẫn/SSH transform đã có, nhưng chưa chứng minh resolve trên repo private thật; public access pass không thay acceptance private auth.
@@ -72,7 +74,7 @@ Package và verification Editor đã được tiếp tục theo yêu cầu mới
 1. Phần template: chạy `python3 Tools/check-ai-docs.py`, `python3 Tools/sync-ai-skills.py --check` và `python3 -B -m unittest discover -s Tools/tests -p 'test_*.py'`. GitHub workflow chạy cùng lệnh; hosted run ghi riêng khi có receipt.
 2. Dùng [ba ví dụ tra cứu](agents/task-examples.md) để thêm panel/config-save/feature theo package-first. Đây là walkthrough từ source, không phải kết quả phiên model độc lập.
 3. Duyệt project MCP trong Claude Code bằng giao diện native rồi kiểm identity/scene/Console trước mutation; không tự gọi model nền hoặc sửa trust global.
-4. Review/merge các draft PR package trước khi gắn tag release; giữ nguyên candidate hash đã test và không ghi đè tag. Registry Dreamy không còn là bước tiếp theo của plan.
+4. Dùng main và preset đã pin hash; PR không còn là gate theo yêu cầu mới. Khi cần phát hành tag sau này, giữ nguyên source đã kiểm và không ghi đè tag cũ. Registry Dreamy không còn là bước tiếp theo của plan.
 
 ## Kiểm tra chỉ thuộc template
 

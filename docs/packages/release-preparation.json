@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "remote-review-branches-not-tagged",
+  "status": "pushed-to-main-not-tagged",
   "artifactsDirectory": "/tmp/dreamy-ai-package-artifacts",
   "templateBaselineCommit": "612fc42",
   "sandboxCommit": "7b80e8f9ffe7e6309522d653855429a22d77fcd5",
@@ -13,10 +13,13 @@
       "artifactSha256": "b01aac99071e52d0a9fd9b858ef71887ac02cc0c740ea6918d16cd39a9a1999b",
       "artifactBytes": 9131,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.assets/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "be507f60dfca950f44caa4d64c7a0f60f48a1aed",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.audio",
@@ -26,10 +29,13 @@
       "artifactSha256": "f41338020e613011d7264a9ee97b0cdf9a6d5e30b2ae60e5098955972d1a1a03",
       "artifactBytes": 65659,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.audio/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "4b9fd85ba4872382130e8a85417fcf97d09e6251",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.connectivity",
@@ -39,10 +45,13 @@
       "artifactSha256": "3e0f5d3dcb470b9452be72109974d6b73562dd186b4cf380d1f3bb4dec5c8f17",
       "artifactBytes": 187321,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.connectivity/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "146296fad1c27d9313802fe05ab65adebd3058cc",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.core",
@@ -52,10 +61,13 @@
       "artifactSha256": "44ea9c8822073d631152fa0440b5a453807d9068ba0c2313b198855caabd0f29",
       "artifactBytes": 24756,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "867011006f57dd06acc6614f9b1d2a9a3efa155d",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.dataconfig",
@@ -65,10 +77,13 @@
       "artifactSha256": "21e4f7a01c2a24327d3a11df0affe872e89eb20a5a96d81efc7f71ebdf3cae7d",
       "artifactBytes": 15285,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.dataconfig/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "b8b9de2827ccfe103d231ba97d1030af087e5415",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.datasave",
@@ -78,10 +93,13 @@
       "artifactSha256": "d94cb81e9567d24463a457199af2bed7a67f5c577df02e7f6bdb5dde23c0eb4f",
       "artifactBytes": 12202,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.datasave/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "e9f49e8cbee999fabe8e56c3686f97301c012226",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.debugger",
@@ -91,10 +109,13 @@
       "artifactSha256": "67f122880a9551e7c929bcf36bb1523a5b24288f1b002cc7686ffd8239a447f2",
       "artifactBytes": 4136571,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "12dc12d114161ed3464fff2b9e3658a24c6f0225",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.editor-tools",
@@ -104,10 +125,13 @@
       "artifactSha256": "2779d0825759a40b41357b7f903658e67d329919d58f7a74e8f5d0b19f28bf03",
       "artifactBytes": 73419,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.editor-tools/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "8972bed2e82ddccb68d6f4c0e7533a7b17ec9fa7",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.feature",
@@ -117,10 +141,13 @@
       "artifactSha256": "5de76787da55010929c01eb6f8e3fb3a5edf4075b5e462ab4708c57348352e38",
       "artifactBytes": 10307,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "a51140ac29c990c7b8c2a42c150c913ac9dce83a",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.feature.daily-reward",
@@ -130,10 +157,13 @@
       "artifactSha256": "3df6ed308f04f25e67c0c9a9eda426dd6e58f311dcc4e02f73740971aa7d9b15",
       "artifactBytes": 40248,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.daily-reward/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "d482e383bac4ec438e9d9697331fe46731428ced",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.feature.economy",
@@ -143,10 +173,13 @@
       "artifactSha256": "17e77cc4cdd6a7167bf83703c805d6ea846b856e3e3a0124f466e745cad06b73",
       "artifactBytes": 148424,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.economy/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "fffd7d1a8f40817a3643e4523c981296a942e5ea",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.feature.lucky-wheel",
@@ -156,10 +189,13 @@
       "artifactSha256": "8725fa91f6009d0c0049276d151a91c9105a6c45108f62736f1c2467003e3541",
       "artifactBytes": 24641,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.lucky-wheel/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "8c8f0352c0d07d98a533562b82987f971aeb0184",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.feature.missions",
@@ -169,10 +205,13 @@
       "artifactSha256": "602d1183e67744a3c5dc56208c92387f6c076a930357f59a98220a2720eeafad",
       "artifactBytes": 107526,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.missions/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "e41332825c28acfd49d46b6a95b9f353e305040f",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.feature.progression",
@@ -182,10 +221,13 @@
       "artifactSha256": "151264c55b717d2e85721bc9c23e9d730cb5e792f9a64b267c045a78b0061d7a",
       "artifactBytes": 42820,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.progression/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "228ee889064d9a514a8ee5c08dc00556a79b7bcd",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.feature.settings",
@@ -195,10 +237,13 @@
       "artifactSha256": "0d2e13dc3a1a43be2edfce40273d1615bfa27e53fd347ddbc374b02e0a0dae6a",
       "artifactBytes": 36135,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.feature.shop",
@@ -208,10 +253,13 @@
       "artifactSha256": "c2bf714d80e7820cfda0f092c15d6acf8e67a585664a502a3f12aab6c22a42eb",
       "artifactBytes": 43920,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "0469288e6fa7dbe0184766137d320c832a8fdce6",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.feature.tutorial",
@@ -221,10 +269,13 @@
       "artifactSha256": "18d73c0743fb80123147a66faaaed4c86c61887b477cdd1c75d1ff5f96c450ff",
       "artifactBytes": 140221,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.tutorial/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "c6e4bccc745e2d5ee785e1c5c716b3581d7d03d3",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.feedback",
@@ -234,10 +285,13 @@
       "artifactSha256": "e99112abcaed95da13c9a3d1db97d042782e164f7982eeeb1d707928f9365522",
       "artifactBytes": 594521,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feedback/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "319c6153b23e2306da43e049cec5de70a3ce58bc",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.localization",
@@ -247,10 +301,13 @@
       "artifactSha256": "34f9c3d7a4027ecd0daefb8e61033582ad880ff33330b7b69871f3ab1d2bb1b2",
       "artifactBytes": 18913661,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.localization/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "0e4ddbe0091d96f1bf22d6d7c8f46f1220579b16",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     },
     {
       "package": "com.dreamy.ui",
@@ -260,17 +317,22 @@
       "artifactSha256": "0eb28ef6e7ee5bfb68f5376f2d10fce76d6042d0b73c0c2072f78c6cef157360",
       "artifactBytes": 42897,
       "archivePolicy": "git archive HEAD only; no untracked/worktree changes",
-      "publicationStatus": "remote-review-branch",
-      "remoteBranch": "ai-ready-template-2026-12-03",
+      "publicationStatus": "pushed-to-main",
+      "remoteBranch": "main",
       "pullRequest": "https://github.com/Dreamy-Game-Foundation/com.dreamy.ui/pull/1",
-      "taggedRelease": false
+      "taggedRelease": false,
+      "mainCommit": "70ac152a3da6e494b8f260044b4d07414ef6e22d",
+      "pullRequestState": "MERGED",
+      "upstreamPreserved": true
     }
   ],
   "validation": "Four behavior/dependency patched artifacts compiled in a minimal UPM consumer; docs-only artifacts structurally inspected, not individually runtime-tested.",
   "remaining": [
-    "Organization registry endpoint/authentication/storage",
-    "Review, tag and publish package revisions",
-    "Third-party redistribution/source decision for DOTween if changing distribution"
+    "Optional immutable Git tags for later named releases; current presets install by pinned commit",
+    "Claude project MCP native approval and independent client acceptance remain separate",
+    "Debugger broad-suite screenshot flake remains unexplained"
   ],
-  "distribution": "GitHub pinned commits + manifest presets; keep current visibility; private auth documented"
+  "distribution": "GitHub pinned commits + manifest presets; keep current visibility; private auth documented",
+  "mainPushDate": "2026-12-04",
+  "deliveryPolicy": "User requested direct push to main; no new pull requests, force-push or tag changes"
 }

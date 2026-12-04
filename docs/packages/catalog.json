@@ -68,7 +68,7 @@
       "localReleaseCandidate": {
         "version": "1.0.1",
         "commit": "be507f60dfca950f44caa4d64c7a0f60f48a1aed",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -182,7 +182,7 @@
       "localReleaseCandidate": {
         "version": "1.0.5",
         "commit": "4b9fd85ba4872382130e8a85417fcf97d09e6251",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -236,7 +236,7 @@
       "localReleaseCandidate": {
         "version": "0.1.1",
         "commit": "146296fad1c27d9313802fe05ab65adebd3058cc",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -294,7 +294,7 @@
       "localReleaseCandidate": {
         "version": "1.2.0",
         "commit": "867011006f57dd06acc6614f9b1d2a9a3efa155d",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -357,7 +357,7 @@
       "localReleaseCandidate": {
         "version": "1.0.2",
         "commit": "b8b9de2827ccfe103d231ba97d1030af087e5415",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -419,7 +419,7 @@
       "localReleaseCandidate": {
         "version": "1.0.1",
         "commit": "e9f49e8cbee999fabe8e56c3686f97301c012226",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -506,7 +506,7 @@
       "localReleaseCandidate": {
         "version": "0.1.8",
         "commit": "3328987b73f9ea92dcb8125ca3ff7a2e9970f8b4",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -565,7 +565,7 @@
       "localReleaseCandidate": {
         "version": "1.2.0",
         "commit": "8972bed2e82ddccb68d6f4c0e7533a7b17ec9fa7",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -607,7 +607,7 @@
       "localReleaseCandidate": {
         "version": "0.2.0",
         "commit": "a51140ac29c990c7b8c2a42c150c913ac9dce83a",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -739,7 +739,7 @@
       "localReleaseCandidate": {
         "version": "0.3.0",
         "commit": "d482e383bac4ec438e9d9697331fe46731428ced",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -827,7 +827,7 @@
       "localReleaseCandidate": {
         "version": "0.8.1",
         "commit": "fffd7d1a8f40817a3643e4523c981296a942e5ea",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -893,7 +893,7 @@
       "localReleaseCandidate": {
         "version": "0.1.1",
         "commit": "8c8f0352c0d07d98a533562b82987f971aeb0184",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -964,7 +964,7 @@
       "localReleaseCandidate": {
         "version": "0.4.0",
         "commit": "e41332825c28acfd49d46b6a95b9f353e305040f",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -1030,7 +1030,7 @@
       "localReleaseCandidate": {
         "version": "0.2.1",
         "commit": "228ee889064d9a514a8ee5c08dc00556a79b7bcd",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -1093,7 +1093,7 @@
       "localReleaseCandidate": {
         "version": "0.3.1",
         "commit": "c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -1163,7 +1163,7 @@
       "localReleaseCandidate": {
         "version": "0.3.1",
         "commit": "0469288e6fa7dbe0184766137d320c832a8fdce6",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -1238,7 +1238,7 @@
       "localReleaseCandidate": {
         "version": "0.3.0",
         "commit": "c6e4bccc745e2d5ee785e1c5c716b3581d7d03d3",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -1317,7 +1317,7 @@
       "localReleaseCandidate": {
         "version": "0.4.1",
         "commit": "319c6153b23e2306da43e049cec5de70a3ce58bc",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -1389,7 +1389,7 @@
       "localReleaseCandidate": {
         "version": "0.2.0",
         "commit": "0e4ddbe0091d96f1bf22d6d7c8f46f1220579b16",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     },
@@ -1465,7 +1465,7 @@
       "localReleaseCandidate": {
         "version": "1.2.1",
         "commit": "70ac152a3da6e494b8f260044b4d07414ef6e22d",
-        "publicationStatus": "remote-review-branch",
+        "publicationStatus": "pushed-to-main",
         "evidence": "release-preparation.json"
       }
     }

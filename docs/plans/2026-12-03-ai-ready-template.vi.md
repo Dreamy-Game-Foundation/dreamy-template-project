@@ -1,6 +1,6 @@
 # Plan: Dreamy template thuận tiện cho AI và tái sử dụng package
 
-Ngày lập: 2026-12-03. Baseline template: `90c959b`. Trạng thái: **đã có bản triển khai để review; nghiệm thu tổng còn các giới hạn bên dưới**. Điều chỉnh theo yêu cầu: chỉ tích hợp agent/skill/rule Unity-C#, không đưa runtime CLI, harness hoặc hooks vào template. Tiến độ tại [báo cáo triển khai](../ai-ready-implementation.md).
+Ngày lập: 2026-12-03. Baseline template: `90c959b`. Trạng thái: **đã push bản triển khai lên main; nghiệm thu tổng còn các giới hạn bên dưới**. Điều chỉnh theo yêu cầu: chỉ tích hợp agent/skill/rule Unity-C#, không đưa runtime CLI, harness hoặc hooks vào template. Tiến độ tại [báo cáo triển khai](../ai-ready-implementation.md).
 
 ## Trạng thái sau đợt commit và kiểm tra tiếp
 
@@ -8,15 +8,17 @@ Ngày lập: 2026-12-03. Baseline template: `90c959b`. Trạng thái: **đã có
 
 **Visibility đã chốt 2026-12-03:** GitHub API báo template và 20 repo `com.dreamy.*` hiện PUBLIC; người dùng chọn **giữ visibility hiện tại, chỉ chuẩn bị hỗ trợ private**. Không đổi quyền truy cập hoặc license. “GitHub private + preset” ở đây là khả năng hỗ trợ, không phải tuyên bố các repo đã private.
 
+**Cách giao thay đổi đã chốt 2026-12-04:** người dùng yêu cầu push thẳng, không cần PR. Đã push commit đã kiểm tra lên `main` của template và 20 repo package, không force-push; giữ commit upstream mới trong Debugger và mọi worktree WIP không liên quan. PR cũ là lịch sử, không còn là gate; không tạo thêm PR hoặc thay tag. [Bằng chứng direct push](../evidence/ai-ready/direct-push.json).
+
 | Phần việc | Trạng thái |
 | --- | --- |
 | Baseline, tài liệu, convention và package-first | Đã commit; bộ 12 skill/4 agent đã kiểm cấu trúc/config |
-| Quickstart/catalog và dependency/input patch | Đã push đúng commit đã review lên 20 nhánh package và tạo 20 draft PR; consumer Git/tarball compile pass |
+| Quickstart/catalog và dependency/input patch | Đã push commit đã review lên main của 20 repo package; consumer Git/tarball compile pass |
 | Presenter lifecycle regression | Chuyển đúng test layer; 319/319 EditMode pass, sáu presenter PlayMode pass |
 | PlayMode rộng với graphics | Lịch sử 131/136; lượt mới trên clone Debugger 96/97 (cả năm lỗi cũ pass), một pixel-capture flake chưa giải thích. Nhóm screenshot riêng 24/24; không coi đây là full-suite pass |
 | MCP 2.0.1 | Codex native C#/RQL đọc đúng project/scene/Console pass; Claude CLI đọc config được nhưng project MCP Pending approval, chưa nghiệm thu kết nối Claude |
 | Phân phối package | Giữ visibility hiện tại; hỗ trợ private qua SSH/HTTPS, helper merge/rollback, ba clean consumer compile pass; Economy New-only input/presenter 9/9 pass. Registry production bỏ khỏi kế hoạch |
-| Remote package release | 20 candidate có draft PR/remote commit receipt; bốn pin vá đã cập nhật preset và UPM lock consumer xác nhận đúng hash. Chưa merge main hoặc tag release |
+| Remote package release | 20 repo main đã chứa các commit đã kiểm tra; bốn pin vá trong preset giữ nguyên hash UPM consumer đã xác nhận. Không tạo/thay tag release |
 | Landscape / player build / device | Loại khỏi đợt triển khai này theo yêu cầu; hướng dẫn landscape cũ giữ để tham khảo |
 | Kiểm tra docs/config trong CI | Docs/skill checks + closure/pin snapshot và 7 regression merge helper pass local/clone sạch; hosted CI pass tại `e91e703`, bao gồm nhận diện embedded theo package ID ([run](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/actions/runs/47091844116)) |
 | Ví dụ luồng sử dụng | Đã có panel, config/save, Daily Reward và capability chưa biết; source walkthrough, chưa phải benchmark model |
@@ -25,7 +27,7 @@ Ngày lập: 2026-12-03. Baseline template: `90c959b`. Trạng thái: **đã có
 
 Commit/artifact ledger và các giới hạn tại [báo cáo](../ai-ready-implementation.md), [release preparation](../packages/release-preparation.json).
 
-Bản review template: [draft PR #1](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/pull/1). Còn bốn việc trước khi gọi nghiệm thu toàn bộ: duyệt/kết nối project MCP trong Claude Code; kiểm hành vi model trên các tác vụ mẫu nếu cần nghiệm thu độc lập; xác định flake screenshot Debugger ở broad suite; review/merge/tag package candidates. Cấu hình/metadata pass không thay thế các mục này. Không cần dựng registry hoặc chạy landscape/build/device để hoàn thành phạm vi hiện hành.
+Template hiện dùng [main trên GitHub](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/tree/main). Còn các giới hạn nghiệm thu: duyệt/kết nối project MCP trong Claude Code; kiểm hành vi model trên tác vụ mẫu nếu cần nghiệm thu độc lập; xác định flake screenshot Debugger ở broad suite. Việc đưa code lên main đã xong; Git preset dùng hash nên không đòi thêm tag để cài. Cấu hình/metadata pass không thay thế runtime/client acceptance. Không cần dựng registry hoặc chạy landscape/build/device để hoàn thành phạm vi hiện hành.
 
 ## 1. Mục tiêu và giới hạn
 

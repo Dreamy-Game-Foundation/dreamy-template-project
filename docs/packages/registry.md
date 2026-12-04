@@ -32,7 +32,7 @@ Sau merge, mở Unity cho UPM resolve và chạy compile/test đúng integration
 ## Release và rollback
 
 - Dependency Git phải nằm trực tiếp trong project manifest: Unity không hỗ trợ Git dependency giữa các `package.json`. Vì vậy preset bao gồm cả dependency bắc cầu; chỉ thêm Shop một mình có thể chưa đủ.
-- Giữ pin remote hiện tại cho đến khi source patch đã review, kiểm tra consumer và push commit/tag thành công. Không đưa hash chỉ có local hoặc tên branch di động vào preset dùng chung. Xem [local candidates](release-preparation.json).
+- Giữ pin remote hiện tại cho đến khi source patch đã review, kiểm tra consumer và push commit/tag thành công. Không đưa hash chỉ có local hoặc tên branch di động vào preset dùng chung. Các commit hiện có đã push main; xem [commit/artifact ledger](release-preparation.json).
 - Không di chuyển/ghi đè tag cũ. Khi cập nhật preset, đối chiếu `package.json` đúng revision, dependency closure và asmdef, rồi resolve/compile consumer riêng, không dùng `Library` hoặc package `file:` của template.
 - Trước cập nhật lưu manifest + lock trong Git. Rollback cả hai về baseline trước thay đổi rồi mở Unity resolve lại. Không viết tay lock để giả kết quả resolve.
 - Lỗi `repository not found` trên GitHub có thể là thiếu quyền; không kết luận package không tồn tại. Kiểm URL, credential/SSO, quyền repo và revision. Không in credential khi chẩn đoán.

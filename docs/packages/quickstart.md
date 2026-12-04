@@ -12,7 +12,7 @@ Ghép object `dependencies` vào `Packages/manifest.json` hiện có, giữ depe
 
 **Đã chọn GitHub private + preset làm phương án phân phối; không cần registry Dreamy.** Xem [auth SSH/HTTPS, helper merge dry-run và rollback](registry.md). Helper giữ dependency khác và báo conflict/embedded shadow trước khi ghi; không tự resolve Unity hoặc thay lock. Visibility repo thực tế được ghi riêng trong hướng dẫn, không suy từ cấu hình private.
 
-Preset Git đã cập nhật bốn bản vá DataConfig 1.0.2, UI 1.2.1 và Settings/Shop 0.3.1 bằng **commit có trên nhánh remote review**, không dùng hash chỉ tồn tại local. Xem [PR/commit ledger](release-preparation.json); đây là candidate đã kiểm consumer, chưa phải Git tag release. Preset kê trực tiếp UniTask/Economy/Feedback và dependency Git bắc cầu để UPM resolve đầy đủ. Template vẫn giữ embedded UI 1.1.0 + patch input có chủ đích; không tự thay bằng UI 1.2.1 để tránh kéo thêm hành vi ngoài scope.
+Preset Git đã cập nhật bốn bản vá DataConfig 1.0.2, UI 1.2.1 và Settings/Shop 0.3.1 bằng **commit đã có trên main của repo package**, không dùng hash chỉ tồn tại local. Xem [commit ledger](release-preparation.json); các hash đã kiểm consumer, chưa tạo Git tag release. Preset kê trực tiếp UniTask/Economy/Feedback và dependency Git bắc cầu để UPM resolve đầy đủ. Template vẫn giữ embedded UI 1.1.0 + patch input có chủ đích; không tự thay bằng UI 1.2.1 để tránh kéo thêm hành vi ngoài scope.
 
 ## Tích hợp
 
@@ -27,10 +27,10 @@ Preset Git đã cập nhật bốn bản vá DataConfig 1.0.2, UI 1.2.1 và Sett
 
 | Package | Delta |
 | --- | --- |
-| DataConfig | 1.0.2 remote candidate: khai UniTask 2.5.10; template vendored trong Packages |
-| Settings | 0.3.1 remote candidate: khai Economy 0.8.1 vì sample dùng economy contract |
-| Shop | 0.3.1 remote candidate: khai Feedback 0.4.1 vì sample có assembly reference trực tiếp |
-| UI | 1.2.1 remote candidate: Input System dependency/asmdef + Esc có null-check, ưu tiên input mới, legacy fallback được guard |
+| DataConfig | 1.0.2 trên main: khai UniTask 2.5.10; template vendored trong Packages |
+| Settings | 0.3.1 trên main: khai Economy 0.8.1 vì sample dùng economy contract |
+| Shop | 0.3.1 trên main: khai Feedback 0.4.1 vì sample có assembly reference trực tiếp |
+| UI | 1.2.1 trên main: Input System dependency/asmdef + Esc có null-check, ưu tiên input mới, legacy fallback được guard |
 
 Chọn dependency sample bắt buộc ở package hiện tại để đường import mặc định compile được. Nếu cần giảm dependency ở tương lai, tách integration package bằng thay đổi riêng có migration; không chỉ bỏ khai báo và để sample compile lỗi.
 
@@ -40,8 +40,8 @@ UI hiện yêu cầu package Input System được cài; lựa chọn Legacy/New
 
 [Hướng dẫn Git private và preset](registry.md). Giữ scoped registry OpenUPM cho third-party/MCP; không đăng package Dreamy lên OpenUPM, không đổi license hoặc dựng registry production trong đợt này.
 
-## Release candidates
+## Source trên main
 
-Các bản vá đã được commit tại sandbox và đóng tarball chỉ từ Git-tracked files. Xem [commit/version/artifact/PR ledger](release-preparation.json). Consumer tối thiểu đã compile từ bốn tarball DataConfig/Settings/Shop/UI; các commit tương ứng đã push vào nhánh review và được kiểm qua Git consumer. UI candidate là 1.2.1 và không chứa button feedback đang dở. Không ghi đè main/tag; merge và tag release vẫn là bước review riêng.
+Các bản vá đã được commit tại sandbox và đóng tarball chỉ từ Git-tracked files. Xem [commit/version/artifact ledger](release-preparation.json). Consumer tối thiểu đã compile từ bốn tarball DataConfig/Settings/Shop/UI và kiểm qua Git consumer. Ngày 2026-12-04 đã push thẳng main theo yêu cầu, không force-push hoặc tạo/thay tag. UI 1.2.1 được push không chứa button feedback đang dở; preset tiếp tục pin đúng các hash đã kiểm. PR cũ được giữ làm lịch sử, không phải bước cài đặt hoặc gate phát hành mới.
 
 [Pinned-source snapshot](preset-sources.json) ghi metadata đúng revision của từng Git dependency trong preset. Check docs kiểm closure/pin dựa trên snapshot này, tách khỏi catalog discovery có thể quan sát revision khác. Snapshot/static pass không thay thế Unity compile, kiểm quyền repo private hoặc xác nhận runtime của mọi feature trong catalog.
