@@ -43,7 +43,7 @@ Template giữ cấu hình `Assets/_Project/Data/TemplateDebuggerConfiguration.a
 | Newtonsoft Json 3.2.2 | Serialize/deserialize JSON cho dữ liệu. |
 | Unity Test Framework 1.6.0 | EditMode/PlayMode test. |
 | LeanPool | Pool GameObject, dùng qua adapter của project. |
-| Odin Inspector, QuickNav, Rainbow Folders, Unity MCP | Công cụ hỗ trợ Inspector, điều hướng, tổ chức và thao tác Editor. |
+| QuickNav, Rainbow Folders, Unity MCP | Công cụ hỗ trợ Inspector, điều hướng, tổ chức và thao tác Editor. |
 
 Unity MCP hiện là **2.0.1**, cài từ OpenUPM. Hướng dẫn setup, endpoint và bằng chứng live ở [AI setup](../agents/ai-setup.md). Entry Coplay cũ thiếu transport đã bỏ khỏi config project. Không coi cổng mặc định là đúng project khi mở nhiều game cùng lúc.
 
