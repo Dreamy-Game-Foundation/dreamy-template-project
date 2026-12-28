@@ -2,6 +2,8 @@
 
 Template Unity **6000.4.12f1** dùng Dreamy packages; project glue nằm trong `Assets/_Project`.
 
+[Dreamy Pool](docs/audio-feedback-pooling.md#pooling) là backend mặc định từ Core `v1.3.0`. GameInstaller quản lý vòng đời của pool.
+
 ## Chạy nhanh
 
 1. Clone repository và mở bằng đúng phiên bản Unity trong `ProjectSettings/ProjectVersion.txt`.

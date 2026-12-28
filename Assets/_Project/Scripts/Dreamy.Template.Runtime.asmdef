@@ -9,7 +9,7 @@
         "Dreamy.UI.Runtime",
         "UniTask",
         "Unity.TextMeshPro",
-        "LeanPool",
+        "Dreamy.Core.UnityPooling",
         "Unity.ResourceManager",
         "Unity.Addressables",
         "UniTask.Addressables",

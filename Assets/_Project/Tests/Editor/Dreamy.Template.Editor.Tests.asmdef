@@ -4,6 +4,7 @@
     "references": [
         "Dreamy.Template.Runtime",
         "Dreamy.Core.Runtime",
+        "Dreamy.Core.UnityPooling",
         "Dreamy.Datasave.Runtime",
         "Dreamy.DataConfig.Runtime",
         "UnityEngine.TestRunner",

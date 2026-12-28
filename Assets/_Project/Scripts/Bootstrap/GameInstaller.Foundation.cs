@@ -7,7 +7,7 @@ using Dreamy.Datasave;
 using Dreamy.Economy;
 using Dreamy.Feature.Shop.Integration;
 using Dreamy.Feedback;
-using Dreamy.Template.Pooling;
+using Dreamy.Core.Pooling.Unity;
 using UnityEngine;
 
 namespace Dreamy.Template
@@ -40,9 +40,16 @@ namespace Dreamy.Template
             RegisterService<IDatasaveService>(datasave, ownsInstance: true);
         }
 
+        private void InstallPool()
+        {
+            var pool = new UnityPoolService();
+            RegisterService<IPoolService>(pool, ownsInstance: true);
+            RegisterService<ILeasePool>(pool);
+        }
+
         private void InstallInfrastructure()
         {
-            RegisterService<IPoolService>(new LeanPoolService(), ownsInstance: true);
+            InstallPool();
             // The Audio package owns the instance; only undo our registration.
             RegisterService<IAudioService>(DreamyAudio.Service);
             InstallFeedback();

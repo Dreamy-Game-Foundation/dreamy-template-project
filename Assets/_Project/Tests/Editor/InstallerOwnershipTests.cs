@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using Dreamy.Core;
+using Dreamy.Core.Pooling;
+using Dreamy.Core.Pooling.Unity;
 using Dreamy.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -12,6 +14,24 @@ namespace Dreamy.Template.Tests
     {
         private GameObject root;
         private GameInstaller installer;
+
+        [Test]
+        public void InstallPool_SharesOneDreamyPoolAndRestoresBothRegistrations()
+        {
+            ServiceLocator.TryGet<IPoolService>(out var previous);
+            ServiceLocator.TryGet<ILeasePool>(out var previousLease);
+            typeof(GameInstaller).GetMethod("InstallPool", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(installer, null);
+            var pool = ServiceLocator.Get<IPoolService>();
+            Assert.That(pool, Is.TypeOf<UnityPoolService>());
+            Assert.That(ServiceLocator.Get<ILeasePool>(), Is.SameAs(pool));
+            TearDownServices();
+            Assert.Throws<ObjectDisposedException>(() => pool.Spawn(root));
+            ServiceLocator.TryGet<IPoolService>(out var current);
+            ServiceLocator.TryGet<ILeasePool>(out var currentLease);
+            Assert.That(current, Is.SameAs(previous));
+            Assert.That(currentLease, Is.SameAs(previousLease));
+        }
 
         private interface IFixtureService { }
         private sealed class FixtureService : IFixtureService, IDisposable

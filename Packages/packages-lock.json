@@ -45,11 +45,11 @@
       "hash": "be702b6f2edf7944489b494e0cf0ed4af0148e70"
     },
     "com.dreamy.core": {
-      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#v1.2.0",
+      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#v1.3.0",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "ba844659fbc65655f21b082f89115295167f2405"
+      "hash": "61915f593a086d830d175c0d8b0650cc83d75a30"
     },
     "com.dreamy.dataconfig": {
       "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.dataconfig.git#b8b9de2827ccfe103d231ba97d1030af087e5415",

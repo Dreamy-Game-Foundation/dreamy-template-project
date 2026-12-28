@@ -27,7 +27,7 @@ Không chạy batchmode vào project đang mở trong Editor. Không đọc/thu 
 
 - Chờ compile xong và kiểm tra Console không có lỗi mới.
 - Chạy BootstrapScene, thử Home → Demo/Shop/Settings, Back và mở lại panel cache.
-- Với thay đổi service/save/presenter, chạy test liên quan ở **Window > General > Test Runner > EditMode**. Test hiện có: `TemplateSaveTests`, `InstallerOwnershipTests`, `HomePresenterLifecycleTests`, `LeanPoolServiceTests`, `ShopBillingTests`, `PackageUpgradeTests`.
+- Với thay đổi service/save/presenter, chạy test liên quan ở **Window > General > Test Runner > EditMode**. Test hiện có: `TemplateSaveTests`, `InstallerOwnershipTests`, `HomePresenterLifecycleTests`, `UnityPoolServiceTests`, `ShopBillingTests`, `PackageUpgradeTests`.
 - Với scene/prefab/async UI, kiểm tra PlayMode; với content/build, thử Existing Build và player đúng target.
 - Test package upstream là phạm vi khác với regression của host; không suy ra mọi test package đã pass khi chỉ chạy test template.
 

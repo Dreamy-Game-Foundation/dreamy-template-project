@@ -4,7 +4,7 @@ Phiên bản bên dưới lấy từ manifest và package đã resolve tại th�
 
 | Package | Phiên bản | Vai trò và cách dùng trong game |
 | --- | --- | --- |
-| `com.dreamy.core` | 1.2.0 | Service locator, event bus, state machine, lifecycle, logging và contract pooling. Dùng ở composition root hoặc controller cấp cao để kết nối các hệ thống. |
+| `com.dreamy.core` | 1.3.0 | Service locator, event bus, state machine, lifecycle, logging và Dreamy Pool. Dùng ở composition root hoặc controller cấp cao để kết nối các hệ thống. |
 | `com.dreamy.dataconfig` | 1.0.2 | Config JSON có kiểu, chỉ đọc và validation. Dùng cho catalog, chỉ số, level, reward và tuning; đăng ký bảng trước khi khởi tạo config. |
 | `com.dreamy.datasave` | 1.0.1 | Lưu/đọc JSON có version, atomic write, migration và codec. Dùng cho tiến trình và trạng thái người chơi. |
 | `com.dreamy.assets` | 1.0.1 | Loader Addressables/Resources, cache, request/progress và helper atlas. Xác định chủ sở hữu asset và chính sách giải phóng trước khi dùng. |
@@ -42,7 +42,6 @@ Tên package và tên assembly không luôn giống nhau: `com.dreamy.feature.ec
 | Input System 1.19.0 | Input action và thiết bị; UI cần EventSystem/input module phù hợp. |
 | Newtonsoft Json 3.2.2 | Serialize/deserialize JSON cho dữ liệu. |
 | Unity Test Framework 1.6.0 | EditMode/PlayMode test. |
-| LeanPool | Pool GameObject, dùng qua adapter của project. |
 | QuickNav, Rainbow Folders, Unity MCP | Công cụ hỗ trợ Inspector, điều hướng, tổ chức và thao tác Editor. |
 
 Unity MCP hiện là **2.0.1**, cài từ OpenUPM. Hướng dẫn setup, endpoint và bằng chứng live ở [AI setup](../agents/ai-setup.md). Entry Coplay cũ thiếu transport đã bỏ khỏi config project. Không coi cổng mặc định là đúng project khi mở nhiều game cùng lúc.

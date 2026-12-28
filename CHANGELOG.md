@@ -2,6 +2,12 @@
 
 Lịch sử thay đổi tích hợp của Dreamy Template. Changelog của từng package nằm trong source package tương ứng.
 
+## 2026-12-28 — Dreamy Pool mặc định
+
+- Ghim Core v1.3.0 qua UPM Git và cập nhật ba preset.
+- GameInstaller chia sẻ một UnityPoolService cho IPoolService và ILeasePool. Bỏ adapter LeanPoolService và reference LeanPool trong runtime Template.
+- Giữ GUID PooledBehaviour, chuyển sang IPoolCallbacks. Khi Configure lỗi, pool loại clone và giải phóng slot.
+
 ## 2026-12-28 — Đồng bộ Dreamy qua UPM Git
 
 - Chuyển 7 package embedded sang Git, ghim đủ 13 package Dreamy. Nâng Audio 1.1.1, UI 1.3.0 và Debugger 0.3.0. Giữ các sample đã tùy biến trong `_Project/_Feature`.

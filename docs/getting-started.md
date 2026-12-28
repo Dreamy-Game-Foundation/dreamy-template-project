@@ -29,7 +29,7 @@ Project đã khai báo dependency trong [manifest.json](../Packages/manifest.jso
 Để cài một package Dreamy vào project khác: mở **Window > Package Management > Package Manager**, chọn **Install package from git URL** và lấy URL có tag hoặc commit từ manifest. Ví dụ package Core trong template:
 
 ```text
-https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#v1.2.0
+https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#v1.3.0
 ```
 
 Package Unity như Addressables được cài qua Unity Registry; chọn phiên bản phù hợp với Editor. UniTask hiện được pin bằng URL Git:

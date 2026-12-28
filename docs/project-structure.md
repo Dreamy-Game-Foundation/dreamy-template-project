@@ -10,7 +10,7 @@ Assets/
       Save/          TemplateSave
       Home/          HomePanel, HomePresenter, HomeNavigator
       Demo/          Foundation Demo và luồng save/load
-      Pooling/       Adapter LeanPool
+      Pooling/       PooledBehaviour cho Dreamy Pool
     _Feature/        Sample Dreamy đã import, theo feature; provenance trong README
     Prefabs/         Panel, loading screen và prefab của project
     SpriteAtlas/     ShopOfferAtlas.spriteatlasv2

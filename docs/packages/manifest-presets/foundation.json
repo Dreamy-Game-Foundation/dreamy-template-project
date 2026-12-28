@@ -6,7 +6,7 @@
     "com.unity.ugui": "2.0.0",
     "com.unity.nuget.newtonsoft-json": "3.2.2",
     "com.unity.inputsystem": "1.19.0",
-    "com.dreamy.core": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#v1.2.0",
+    "com.dreamy.core": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#v1.3.0",
     "com.dreamy.assets": "https://github.com/Dreamy-Game-Foundation/com.dreamy.assets.git#v1.0.1",
     "com.dreamy.audio": "https://github.com/Dreamy-Game-Foundation/com.dreamy.audio.git#v1.1.1",
     "com.dreamy.dataconfig": "https://github.com/Dreamy-Game-Foundation/com.dreamy.dataconfig.git#b8b9de2827ccfe103d231ba97d1030af087e5415",

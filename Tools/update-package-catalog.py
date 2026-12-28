@@ -27,7 +27,7 @@ def git(root, *arguments):
     return result.stdout.strip() if result.returncode == 0 else None
 
 CAPABILITIES = {
-    'core': ['services', 'eventbus', 'state-machine'],
+    'core': ['services', 'eventbus', 'state-machine', 'pooling'],
     'assets': ['asset-loading', 'addressables'], 'audio': ['audio', 'music', 'sfx'],
     'dataconfig': ['json-config', 'typed-config'], 'datasave': ['save', 'persistence'],
     'ui': ['panels', 'popups', 'mvp'], 'feedback': ['vfx', 'haptics', 'feedback'],

@@ -1,21 +1,21 @@
 using System;
 using Dreamy.Core.Pooling;
-using Dreamy.Template.Pooling;
+using Dreamy.Core.Pooling.Unity;
 using NUnit.Framework;
 using UnityEngine;
 
 namespace Dreamy.Template.Tests
 {
-    public sealed class LeanPoolServiceTests
+    public sealed class UnityPoolServiceTests
     {
-        private LeanPoolService service;
+        private UnityPoolService service;
         private GameObject prefab;
         private GameObject parent;
 
         [SetUp]
         public void SetUp()
         {
-            service = new LeanPoolService();
+            service = new UnityPoolService();
             prefab = new GameObject("Pool test prefab");
             parent = new GameObject("Pool test parent");
             prefab.transform.localPosition = new Vector3(1, 2, 3);
@@ -81,7 +81,7 @@ namespace Dreamy.Template.Tests
         }
 
         [Test]
-        public void ConfigureError_ReturnsInstanceAndPropagatesOriginalError()
+        public void ConfigureError_DiscardsInstanceAndPropagatesOriginalError()
         {
             service.Preload(prefab, 1, 1);
             var expected = new InvalidOperationException("Configuration failed");
@@ -101,15 +101,17 @@ namespace Dreamy.Template.Tests
                 }));
 
             Assert.That(actual, Is.SameAs(expected));
-            Assert.That(configured.activeSelf, Is.False);
-            Assert.That(service.Spawn(prefab, default(PoolSpawnOptions)), Is.SameAs(configured));
+            Assert.That(configured == null, Is.True);
+            Assert.That(service.GetStats(prefab).pending, Is.Zero);
+            Assert.That(service.TrySpawn(prefab, default, out var next), Is.True);
+            Assert.That(next, Is.Not.SameAs(configured));
         }
 
         [Test]
         public void DespawnAll_LeavesOtherServicesActiveAndRejectsForeignInstances()
         {
             var otherPrefab = new GameObject("Other prefab");
-            using var other = new LeanPoolService();
+            using var other = new UnityPoolService();
             try
             {
                 var owned = service.Spawn(prefab, default(PoolSpawnOptions));

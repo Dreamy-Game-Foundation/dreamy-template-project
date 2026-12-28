@@ -1,6 +1,8 @@
 {
   "name": "Dreamy.Template.PlayMode.Tests",
   "references": [
+    "Dreamy.Core.Runtime",
+    "Dreamy.Template.Runtime",
     "Dreamy.Datasave.Runtime",
     "Dreamy.Economy.Runtime",
     "Dreamy.Economy.UI.Runtime",
