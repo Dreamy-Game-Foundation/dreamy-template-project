@@ -1,27 +1,48 @@
 # Dreamy Template cho team · 28/12/2026
 
-**Có thể dùng làm nền cho game casual nội bộ sau khi loại trạng thái máy khỏi lần commit.** Bootstrap, cấu hình, lưu dữ liệu, UI và các luồng Shop, Settings đã có ví dụ chạy được. Trước khi dùng làm bản mẫu phát hành, cần tách giao dịch giả lập và thiết lập danh tính riêng cho game.
+**Đủ dùng làm nền cho game casual nội bộ. Chưa đủ bằng chứng để phát hành trực tiếp từ template.** Giữ cách tổ chức hiện tại. Việc đáng làm trước là kiểm tra tự động khi tạo game, phục hồi khi khởi động lỗi và chạy thử bản build trên thiết bị. SDK riêng tiếp tục phụ trách các dịch vụ nền tảng.
 
-## Trước khi chia sẻ template
+## Kết quả quét lại
 
-1. **Kiểm tra phần đã stage.** Trên máy khảo sát, `ProjectSettings/ProjectSettings.asset` đang có `UNITY_MCP_READY` và `UNITY_MCP_DEPS_61` ở nhiều target. DLL trong `Assets/Plugins/NuGet` bị ignore. Giữ các cờ này cục bộ để clone mới có thể restore theo [hướng dẫn lần đầu](getting-started.md). Bản sao sạch qua kiểm tra CI cục bộ. Thêm lại hai file đã stage khiến kiểm tra dừng ở cờ MCP. Lịch sử QuickNav cũng là dữ liệu máy. Kiểm tra bằng `git diff --cached` trước khi commit.
-2. **Giữ cả manifest và lock.** UPM tải cả 13 package Dreamy bằng Git. Máy thành viên cần quyền đọc từng repo. Chạy `python3 Tools/check-ai-docs.py` trên checkout sạch trước khi mở Unity. [Danh sách phiên bản](packages/overview.md) và [snapshot](packages/preset-sources.json) ghi revision cài đặt. Bảng compatibility trong `.agents` là tài liệu lịch sử, còn ghi UI 0.1.1 và chưa có nhóm Feature.
-3. **Tách kiểm tra Editor khỏi kết nối MCP.** Khi test không cần MCP, có thể đặt `UNITY_MCP_DISABLE=1` cho riêng tiến trình test sau khi restore. Bản MCP 2.0.1 cũng bỏ qua resolver NuGet khi bật cờ này. Xác minh riêng quy trình restore trên runner CI mới trước khi bật job Unity.
+Bản kiểm tra dùng `37c5d3d` với cờ MCP cục bộ đã bỏ khỏi [PlayerSettings](../ProjectSettings/ProjectSettings.asset). Unity 6000.4.12f1 chạy trên Linux, trong bản sao riêng từ Git không có Library hoặc NuGet lúc đầu. Máy có thể dùng cache UPM chung. [Biên bản kiểm tra](evidence/template-review-37c5d3d.json) ghi phiên bản, phạm vi và kết quả.
 
-## Trước khi tạo game hoặc build Release
+| Hạng mục | Kết quả |
+| --- | --- |
+| Dependency | 13/13 package Dreamy dùng UPM Git, khớp manifest, lock và metadata đã tải. Sau import, lock giữ nguyên. Core 1.3.0 cấp chung một pool cho hai interface, chỉ một đăng ký chịu trách nhiệm dispose. Snapshot compatibility trong `.agents` còn ghi Core 1.1.2. Tra [nguồn đang dùng](packages/preset-sources.json) trước khi dùng API. |
+| [Cấu trúc](project-structure.md) | 10 asmdef dưới `_Project`, không thấy Runtime tham chiếu trực tiếp assembly Editor. Giữ [GameInstaller](../Assets/_Project/Scripts/Bootstrap/GameInstaller.cs) làm nơi lắp ghép service, presenter theo lần mở panel, config và save tách riêng. [Các sample đã tùy biến](../Assets/_Project/_Feature/README.md) có owner riêng. |
+| Scene và asset | Unity quét 4 scene, 22 prefab, 375 GameObject kể cả object tắt. Không phát hiện missing script hay tham chiếu object bị đứt trên component. [Build Settings](../ProjectSettings/EditorBuildSettings.asset) bật BootstrapScene rồi MainScene. Cả 8 địa chỉ asset trong [Address.cs](../Assets/_Project/Scripts/Bootstrap/Address.cs) khớp entry trực tiếp hoặc qua thư mục. |
+| Test | EditMode template 35/35. PlayMode 21/21 gồm 4 template, 9 UI và 8 Feedback. Bài thử riêng 1/1 đi từ Bootstrap tới Home, mở Settings hai lần, Demo và Shop, đóng từng panel và trở lại cùng Home. Bài thử dùng sự kiện nút trong Editor, chưa kiểm cảm ứng trên thiết bị. |
+| Android | [Android Release](<../Assets/Settings/Build Profiles/Android Release.asset>) chọn AAB, tắt Development và debugging. [APK P2 cũ](evidence/android-p2-2026-12-28.json) có dung lượng 54.614.435 byte khi tắt Development. Manifest và lock hiện đã đổi. Chưa đo lại bản mới hay kích thước tải từ store. |
 
-| Ưu tiên | Phát hiện | Cách nghiệm thu |
+## CI và lần mở đầu
+
+[Run #8](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/actions/runs/52205905656) dừng ở bước kiểm tài liệu. Cả `e3a874d` và `37c5d3d` đều lưu cờ đã restore cho 19 target nhưng bỏ qua DLL trong Git. Checkout sạch tái hiện lỗi. Bản đã bỏ cờ qua kiểm tra local và tự restore 45 DLL khi mở Unity. Cảnh báo Node của checkout là vấn đề riêng.
+
+- Sau khi stage, chạy `python3 Tools/check-ai-docs.py --staged-mcp` theo [hướng dẫn](verification.md#kiem-tra-mcp). Không đưa DLL, lịch sử QuickNav hoặc define do resolver sinh vào commit.
+- [Workflow](../.github/workflows/ai-docs.yml) hiện kiểm docs, pin, bản sao skill và test Python. Thay đổi C# hoặc prefab đơn thuần chưa kích hoạt kiểm tra Unity.
+- Khi bổ sung runner Unity, kiểm tra quyền tải 13 repo và khởi động từ cache trống. Resolver MCP 2.3.0 bỏ qua tải NuGet khi `CI`, `GITHUB_ACTIONS` hoặc `TF_BUILD` là `true` và giả định DLL đã có. `UNITY_MCP_DISABLE=1` cũng bỏ qua resolver. Trong lần thử này máy local restore trước rồi mới tắt MCP cho PlayMode. Cần xác minh riêng bước chuẩn bị dependency trên runner.
+
+## Nên bổ sung theo thứ tự
+
+| Thứ tự | Rủi ro hiện tại | Tính năng và tiêu chí nghiệm thu |
 | --- | --- | --- |
-| Chặn phát hành | [Gateway Shop](../Assets/_Project/Scripts/Bootstrap/GameInstaller.Features.cs) mặc định trả ID giả và có thể cấp thưởng thật vào save trên mọi nền tảng. [Test hiện tại](../Assets/_Project/Tests/Editor/ShopBillingTests.cs) chủ động yêu cầu giả lập thành công. | Chỉ cho phép giả lập trong Editor hoặc build QA có chủ đích. Release chưa có gateway thật phải ẩn mua hoặc báo không khả dụng. Kiểm thử không cấp hàng nếu chưa xác thực và không cấp hai lần cho một giao dịch. |
-| Khi tạo game | [PlayerSettings](../ProjectSettings/ProjectSettings.asset) còn DefaultCompany, DreamyTemplateProject, application ID URP mẫu và liên kết Unity Cloud của template. | Đổi company, product, ID từng nền tảng, version, icon, liên kết Cloud và vùng lưu. Cài cạnh game khác và xác nhận không dùng chung save hoặc dự án dịch vụ. |
-| Khi chọn tính năng | [SettingsPlatformGateway](../Assets/_Project/_Feature/Settings/SettingsPlatformGateway.cs) tắt consent, restore purchase, store và review. Hiệu ứng entitlement trong Shop là log mẫu. | Kết nối SDK theo game hoặc ẩn tính năng. Đổi catalog, product ID và callback trước khi bật bán hàng. |
-| Trước build tự động | Addressables đang dùng tùy chọn máy cho việc build cùng player. CI trong repo kiểm tài liệu, pin và preset bằng Python. | Đặt bước build content rõ ràng cho từng target. Thêm job Unity chạy EditMode, PlayMode và khởi động từ BootstrapScene trong tiến trình độc lập. Kiểm tra APK trên thiết bị và AAB Release riêng. |
+| 1. Kiểm tra trước build | [PlayerSettings](../ProjectSettings/ProjectSettings.asset) giữ DefaultCompany, tên và Cloud ID mẫu. [Addressables](../Assets/AddressableAssetsData/AddressableAssetSettings.asset) dùng tùy chọn máy khi build cùng player. | Thêm trình kiểm tra cấu hình game mới trong Editor và dùng lại trong CI. Báo chính xác ID, profile, scene hoặc address sai. Build content theo target rõ ràng, kiểm tra catalog và bundle trong artifact. Cài hai game cạnh nhau, không dùng chung save. |
+| 2. Khôi phục khi khởi động lỗi | [GameInit](../Assets/_Project/Scripts/Bootstrap/GameInit.cs) và [HomeBootstrap](../Assets/_Project/Scripts/Home/HomeBootstrap.cs) có thể chờ vô hạn nếu thiếu installer. Khi bootstrap thất bại chỉ ghi log. | Dùng màn hình lỗi tối thiểu không phụ thuộc vào panel hay config đang hỏng. Kiểm thử thiếu installer, JSON lỗi, panel mất và thử lại sau khi dọn service. Không để màn hình trống hoặc đăng ký service hai lần. |
+| 3. Lưu khi tạm dừng | [GameInstaller](../Assets/_Project/Scripts/Bootstrap/GameInstaller.cs) gọi SaveAll trực tiếp khi pause và quit. Nếu ghi một file gặp lỗi, vòng lặp có thể dừng trước các save sau. [Test hiện có](../Assets/_Project/Tests/Editor/TemplateSaveTests.cs) đã giữ nguyên save phiên bản mới hơn. | Kiểm thử hết dung lượng, hỏng file chính và backup, pause liên tiếp, mở lại sau khi ứng dụng bị đóng. Dùng cơ chế backup hiện có của Datasave. Game quyết định thông báo, thử lại và migration, tránh tự xóa dữ liệu. |
+| 4. Test luồng game và dung lượng | Bài thử điều hướng hiện chạy riêng bên ngoài repo. Số đo APK cũ không phản ánh mọi thay đổi mới. | Đưa bài thử vào CI với vùng save riêng. Chạy EditMode, PlayMode và kiểm tra trên Android thật. Lưu BuildReport, dung lượng native và bundle theo cùng target, kiến trúc và profile qua mỗi bản. |
+| 5. Mẫu vòng chơi tùy chọn | Demo minh họa dữ liệu, chưa có ví dụ trọn vòng cho game theo màn. | Nếu nhiều game cùng cần, thêm mẫu Home → Play → Pause → Result → Retry, có resume và test nhận thưởng một lần. Chọn progression, tutorial, localization hay nhiệm vụ từ [catalog](packages/overview.md) theo game. |
 
-## Cấu trúc nên giữ
+**Ranh giới SDK.** Không cần viết lại billing, consent hoặc restore purchase. Khi tạo game, kiểm tra [thứ tự gắn gateway](../Assets/_Project/Scripts/Bootstrap/GameInstaller.Features.cs). Nếu SDK chưa đăng ký lúc cài Shop, template dùng mua giả lập thành công. Bản phát hành cần kiểm tra trường hợp SDK đến muộn hoặc vắng mặt và khóa giao dịch khi thiếu gateway thật.
 
-- [GameInstaller](../Assets/_Project/Scripts/Bootstrap/GameInstaller.cs) điều phối đăng ký và giải phóng service. Tiếp tục dùng presenter factory cho Home, Demo, Settings và Shop. Giữ config tĩnh, save và runtime state ở owner hiện có.
-- [Project structure](project-structure.md) phân biệt code game với [sample đã tùy biến](../Assets/_Project/_Feature/README.md). Trong 10 asmdef dưới `_Project` không thấy tham chiếu Editor trực tiếp từ Runtime. Hai scene bật theo thứ tự BootstrapScene, MainScene. Mobile và PC có URP asset riêng.
-- Dùng [ba preset](packages/quickstart.md) khi game mới cần ít tính năng hơn. Với template đầy đủ, gỡ đăng ký installer, nút Home, reference asmdef, Addressables và test liên quan trước khi bỏ một feature. Chỉ xóa package sẽ làm hỏng compile.
+**Tách feature khi cần.** [Runtime của template](../Assets/_Project/Scripts/Dreamy.Template.Runtime.asmdef) tham chiếu trực tiếp cả Shop, Settings và Economy. [Preset package](packages/quickstart.md) chỉ giải quyết phần dependency. Khi tạo bản tối giản, bỏ đồng bộ installer, nút Home, asmdef, Addressables và test của feature, sau đó kiểm tra compile và mở Home.
+
+## Dữ liệu cũ cần xem lại
+
+Unity không tra được 13 GUID. Chưa thấy lỗi từ các GUID này trong luồng Home đã thử.
+
+- [JSAMPaths](../ProjectSettings/JSAMPaths.asset) còn hai GUID của script và thư viện JSAM cũ. Manifest hiện không cài JSAM. Có thể bỏ cấu hình này sau khi xác nhận không còn quy trình import cũ.
+- [DefaultVolumeProfile](../Assets/Settings/DefaultVolumeProfile.asset) còn bốn GUID script thiếu ở các sub-asset ngoài 19 mục trong danh sách hiệu ứng. Unity trả về 9 mục null trong 29 đối tượng khi tải toàn bộ file. Hai số đếm đo hai việc khác nhau.
+- [PC_Renderer](../Assets/Settings/PC_Renderer.asset) còn bảy GUID ở nhóm tài nguyên debug probe volume. Trước khi dọn hai asset URP, so sánh bản serialize bằng đúng phiên bản Editor trên bản sao và kiểm tra hình ảnh cả PC và Mobile. Tránh xóa tay các trường YAML.
 
 ## Dọn dẹp P2
 
@@ -30,7 +51,7 @@
 - QuickNav giữ lịch sử và tab đang chọn trong phiên Editor. Favorites và giới hạn số mục vẫn nằm trong [Preferences](<../Assets/Rowlan/Tools/QuickNav Data/Preferences.asset>).
 - [magic SDF](<../Assets/_Project/Fonts/magic SDF.asset>) vẫn dùng atlas tĩnh hiện có. Đã gỡ tham chiếu Editor bị thiếu, giữ chuỗi GUID nguồn để có thể nối lại. Chưa tìm thấy file nguồn Sansus Blu Regular. Muốn tạo thêm glyph cần có nguồn được phép sử dụng hoặc chọn font thay thế.
 
-## Bằng chứng tích hợp
+## Lịch sử kiểm tra trước khi nâng Core và MCP
 
 Kiểm tra trên Linux với Unity 6000.4.12f1, từ bản sao của `340c6dec` và các thay đổi UPM. Không đưa hai file đã stage của máy vào bản sao. Không có Library hay DLL NuGet trong project lúc đầu. Unity có thể tận dụng cache toàn máy.
 

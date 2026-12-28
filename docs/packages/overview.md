@@ -44,7 +44,7 @@ Tên package và tên assembly không luôn giống nhau: `com.dreamy.feature.ec
 | Unity Test Framework 1.6.0 | EditMode/PlayMode test. |
 | QuickNav, Rainbow Folders, Unity MCP | Công cụ hỗ trợ Inspector, điều hướng, tổ chức và thao tác Editor. |
 
-Unity MCP hiện là **2.0.1**, cài từ OpenUPM. Hướng dẫn setup, endpoint và bằng chứng live ở [AI setup](../agents/ai-setup.md). Entry Coplay cũ thiếu transport đã bỏ khỏi config project. Không coi cổng mặc định là đúng project khi mở nhiều game cùng lúc.
+Unity MCP hiện là **2.3.0**, cài từ OpenUPM. Hướng dẫn setup, endpoint và bằng chứng live ở [AI setup](../agents/ai-setup.md). Entry Coplay cũ thiếu transport đã bỏ khỏi config project. Không coi cổng mặc định là đúng project khi mở nhiều game cùng lúc.
 
 Dependency NuGet do plugin tự khôi phục vào `Assets/Plugins/NuGet` khi cài lần đầu; thư mục này không đưa vào Git. Plugin cảnh báo khi đường dẫn project chứa dấu cách; kết nối HTTP đã kiểm tra thành công tại project này ngày 2026-12-01.
 

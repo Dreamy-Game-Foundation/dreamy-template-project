@@ -11,16 +11,20 @@ Assets/
       Home/          HomePanel, HomePresenter, HomeNavigator
       Demo/          Foundation Demo và luồng save/load
       Pooling/       PooledBehaviour cho Dreamy Pool
+      Debugging/     Cấu hình và lệnh debug của template
     _Feature/        Sample Dreamy đã import, theo feature; provenance trong README
     Prefabs/         Panel, loading screen và prefab của project
     SpriteAtlas/     ShopOfferAtlas.spriteatlasv2
     Textures/        Texture và sprite của project
     Tests/Editor/    Regression cấu hình, save, prefab và service
-    Tests/PlayMode/  Tích hợp Shop, wallet và feedback
+    Tests/PlayMode/  Tích hợp pool, Shop, wallet và feedback
   Resources/         Config JSON và các tài nguyên nạp bằng Resources
   AddressableAssetsData/  Settings, group và schema Addressables
   Settings/          URP asset và Build Profiles
-  Plugins/           Các plugin có source/asset trong Assets
+  ExternalPackages/  QuickNav Editor
+  Rowlan/            Preferences của QuickNav
+  Packages/          BuildReport trong Assets
+  Plugins/NuGet/     DLL cục bộ do Unity MCP restore, Git bỏ qua
 Packages/            Manifest và lock file
 ProjectSettings/     Thiết lập Unity của project
 ```

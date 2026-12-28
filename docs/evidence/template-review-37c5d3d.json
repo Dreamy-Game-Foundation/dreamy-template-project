@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-28",
+  "unity": "6000.4.12f1",
+  "platform": "Linux Editor",
+  "baseCommit": "37c5d3d5869d81b534227fd614c65e1d5fbc9656",
+  "source": "Git archive with the ProjectSettings MCP restore flags removed. No initial project Library or NuGet DLLs. Shared UPM cache available.",
+  "inputsSha256": {
+    "ProjectSettings/ProjectSettings.asset": "b73da91b2f7591dbd6217315641fa36589e858de99962ad9dfdbeaebccba971d",
+    "Packages/manifest.json": "3282037e9baf21ff72a43876924159517bfb1a04336279d8c206e325012aa19f",
+    "Packages/packages-lock.json": "e50fab8e89c92a94e1a79399c118f6c45c1b8f13c4202fec93922791eafd70c5"
+  },
+  "firstImport": {
+    "localRestoreDllCount": 45,
+    "lockUnchanged": true,
+    "dreamyGitDependencies": 13,
+    "mcp": "2.3.0",
+    "environment": "CI, GITHUB_ACTIONS, TF_BUILD and UNITY_MCP_DISABLE unset for first import. UNITY_MCP_DISABLE=1 for subsequent tests."
+  },
+  "tests": {
+    "edit": {
+      "mode": "EditMode",
+      "passedByAssembly": {
+        "Dreamy.Template.Editor.Tests.dll": 35
+      },
+      "failed": 0,
+      "skipped": 0,
+      "resultXmlSha256": "aba55670664b5549b3b1b182b5148e8c7d6f7900b7b0e86072117203c245897f"
+    },
+    "play": {
+      "mode": "PlayMode",
+      "passedByAssembly": {
+        "Dreamy.Template.PlayMode.Tests.dll": 4,
+        "Dreamy.UI.Input.PlayMode.Tests.dll": 3,
+        "Dreamy.UI.Presentation.PlayMode.Tests.dll": 6
+      },
+      "failed": 0,
+      "skipped": 0,
+      "resultXmlSha256": "de29edc6ac2288f05c3b324d17027e64c9dd3a67b5474913255947399ed79f4b"
+    },
+    "smoke": {
+      "mode": "PlayMode",
+      "passedByAssembly": {
+        "Dreamy.Template.PlayMode.Tests.dll": 1
+      },
+      "failed": 0,
+      "skipped": 0,
+      "resultXmlSha256": "28ced7537d1e52bc067d9e8c6e0b1350ee9cee3c517324f66fd53dc48ba87a76",
+      "scope": "Temporary isolated test with separate product name. BootstrapScene to MainScene, Home to Settings twice, Demo and Shop. Invoked Button.onClick and checked return to the original Home panel."
+    },
+    "feedback": {
+      "mode": "PlayMode",
+      "passedByAssembly": {
+        "Dreamy.Feedback.Dotween.Tests.PlayMode.dll": 3,
+        "Dreamy.Feedback.Sample.Tests.dll": 5
+      },
+      "failed": 0,
+      "skipped": 0,
+      "resultXmlSha256": "da3518d588980b3cd543059428438cdba8d7b3a59c8d3247d334b4d90a2964c9"
+    }
+  },
+  "assetCheck": {
+    "method": "Temporary Editor script loaded Assets prefabs and scenes including inactive objects and inspected component ObjectReference properties for null values with nonzero instance IDs. AssetDatabase.GUIDToAssetPath returned empty for the GUIDs below.",
+    "summary": "REVIEW DONE prefabs=22 scenes=4 objects=375 missing=0 broken=0",
+    "unresolvedByPath": {
+      "Assets/Settings/PC_Renderer.asset": [
+        "03cfc4915c15d504a9ed85ecc404e607",
+        "24ec0e140fb444a44ab96ee80844e18e",
+        "53a11f4ebaebf4049b3638ef78dc9664",
+        "57d7c4c16e2765b47a4d2069b311bffe",
+        "8f96cd657dc40064aa21efcc7e50a2e7",
+        "b9a23f869c4fd45f19c5ada54dd82176",
+        "e5c6678ed2aaa91408dd3df699057aae"
+      ],
+      "Assets/Settings/DefaultVolumeProfile.asset": [
+        "0fd9ee276a1023e439cf7a9c393195fa",
+        "5a00a63fdd6bd2a45ab1f2d869305ffd",
+        "60f3b30c03e6ba64d9a27dc9dba8f28d",
+        "74955a4b0b4243bc87231e8b59ed9140"
+      ],
+      "ProjectSettings/JSAMPaths.asset": [
+        "7ef6dd6e32cbe7b4cbe4fbb90ee226dc",
+        "d6b3436c35649c34ba7390ad61cf67f5"
+      ]
+    },
+    "defaultVolumeProfile": "9 null objects among 29 when loading all sub-assets. The 4 unresolved script GUIDs occur outside the 19 listed effects.",
+    "logSha256": "905360490b8ddcd1010fc64b3f2eb7a179770e274ee5f451ee0368215e579613"
+  },
+  "limits": "Local verification only. No hosted workflow rerun, Android or iOS build, device test or visual comparison for this revision."
+}

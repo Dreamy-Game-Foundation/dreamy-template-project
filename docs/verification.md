@@ -4,9 +4,16 @@
 
 Kiểm tra tài liệu/cấu hình AI tại root bằng `python3 Tools/check-ai-docs.py` (Python 3.11+). Script kiểm tra link local, cấu hình skill/agent, MCP, catalog, nguồn Git Dreamy, manifest và lock. Script không sửa file, không gọi network/model và không chạy Unity. CI [AI documentation](../.github/workflows/ai-docs.yml) chạy cùng lệnh; thêm `python3 Tools/sync-ai-skills.py --check` để kiểm bản Claude. Đây là bước kiểm tra riêng cho bộ docs/config, không phải harness toolkit và không chứng minh client đã nạp hay runtime chạy đúng.
 
-Khi thay manifest preset/helper, chạy thêm `python3 -B -m unittest discover -s Tools/tests -p 'test_*.py'`. Bảy regression kiểm preview không ghi, merge giữ dữ liệu/lock khác, conflict cần replace có chủ đích, URL SSH giữ pin, embedded shadow, scope registry cũ và Editor đang mở. Check docs đối chiếu pin/closure với [snapshot nguồn](packages/preset-sources.json); cần kiểm Unity consumer riêng khi đổi package/runtime, không dùng catalog revision khác thay metadata của pin.
+Khi thay preset, helper hoặc kiểm tra MCP, chạy thêm `python3 -B -m unittest discover -s Tools/tests -p 'test_*.py'`. Ba test phân biệt trạng thái MCP của checkout sạch, máy đã restore và phần đã stage. Bảy test preset kiểm preview không ghi, merge giữ dữ liệu/lock khác, conflict cần replace có chủ đích, URL SSH giữ pin, embedded shadow, scope registry cũ và Editor đang mở. Check docs đối chiếu pin/closure với [snapshot nguồn](packages/preset-sources.json); cần kiểm Unity consumer riêng khi đổi package/runtime, không dùng catalog revision khác thay metadata của pin.
 
-Script cũng bắt trường hợp ProjectSettings có cờ MCP ready nhưng không có DLL NuGet cục bộ. Đây là sanity check cho first-open; có một số DLL chưa đủ chứng minh đúng/đủ version. Baseline Git bỏ các marker restore sinh tự động, còn Editor đã restore có thể tự ghi lại chúng ở worktree; không commit trạng thái riêng của máy.
+<a id="kiem-tra-mcp"></a>
+### Kiểm tra MCP trước khi commit
+
+- Trước khi mở Unity, `python3 Tools/check-ai-docs.py` báo lỗi nếu có cờ đã restore nhưng không có DLL NuGet. Có DLL cục bộ chưa chứng minh đủ dependency.
+- Sau khi stage, chạy `python3 Tools/check-ai-docs.py --staged-mcp`. Riêng bước MCP đọc `ProjectSettings/ProjectSettings.asset` từ Git index và bỏ qua DLL cục bộ. Những kiểm tra khác vẫn đọc thư mục làm việc. Lệnh này cần Git.
+- Nếu kiểm tra báo lỗi, xem `git diff --cached -- ProjectSettings/ProjectSettings.asset`. Khi cờ mới do Editor thêm nằm ở hunk riêng, dùng `git restore --staged -p -- ProjectSettings/ProjectSettings.asset` để bỏ riêng hunk đó khỏi commit. Nếu HEAD đã chứa cờ hoặc cùng dòng còn có define của game, chỉnh riêng `UNITY_MCP_READY` và `UNITY_MCP_DEPS_<số>`, giữ nguyên define khác, stage lại phần sửa rồi kiểm tra lại.
+
+### Kiểm tra Unity theo phạm vi
 
 | Thay đổi | Kiểm tra nhỏ nhất phù hợp |
 | --- | --- |

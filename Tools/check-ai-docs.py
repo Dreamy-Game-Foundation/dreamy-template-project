@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Read-only checks for this template's AI docs/config. Python 3.11+, no Unity/network."""
+import argparse
 import json
 import re
+import subprocess
 import sys
 import tomllib
 from pathlib import Path
@@ -49,7 +51,24 @@ def tree_bytes(folder):
             for p in folder.rglob('*') if p.is_file()}
 
 
-def check():
+def check_mcp_settings(staged):
+    path = 'ProjectSettings/ProjectSettings.asset'
+    if staged:
+        # An Editor restore writes ignored DLLs and local defines. Only the index travels.
+        settings = subprocess.check_output(
+            ['git', 'show', ':' + path], cwd=ROOT, text=True, encoding='utf-8')
+    else:
+        settings = (ROOT / path).read_text(encoding='utf-8')
+        if any((ROOT / 'Assets/Plugins/NuGet').rglob('*.dll')):
+            return
+    ready_flags = re.search(r'\bUNITY_MCP_(?:READY|DEPS_\d+)\b', settings)
+    reason = ('Staged ProjectSettings contains local MCP restore flags.' if staged else
+              'MCP ready flags are set but no NuGet DLLs exist.')
+    require(not ready_flags, reason + ' Remove only UNITY_MCP_READY/UNITY_MCP_DEPS_* '
+            'from the commit and let the plugin restore locally.')
+
+
+def check(staged_mcp=False):
     selection = json.loads((ROOT / '.agents/toolkit-source.json').read_text())
     wanted = set(selection['defaultSkills'])
     source, target = ROOT / '.agents/skills', ROOT / '.claude/skills'
@@ -107,12 +126,7 @@ def check():
             claude.get('url') == config['mcp_servers']['ai-game-developer'].get('url'),
             'Claude/Codex Unity MCP endpoints differ')
 
-    # Ready flags are local restore state, not proof that a clean checkout contains DLLs.
-    player_settings = ROOT / 'ProjectSettings/ProjectSettings.asset'
-    ready_flags = re.search(r'\bUNITY_MCP_(?:READY|DEPS_\d+)\b', player_settings.read_text())
-    require(not ready_flags or any((ROOT / 'Assets/Plugins/NuGet').rglob('*.dll')),
-            'MCP ready flags are set but no NuGet DLLs exist. For a clean checkout, '
-            'clear only generated UNITY_MCP_READY/UNITY_MCP_DEPS_* flags and let the plugin restore.')
+    check_mcp_settings(staged_mcp)
 
     catalog = json.loads((ROOT / 'docs/packages/catalog.json').read_text())['packages']
     ids = [p['id'] for p in catalog]
@@ -189,9 +203,13 @@ def check():
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--staged-mcp', action='store_true',
+                        help='Check MCP defines in the Git index. Other checks use the working tree.')
+    args = parser.parse_args()
     try:
-        check()
-    except (OSError, ValueError, KeyError, TypeError) as exception:
+        check(args.staged_mcp)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exception:
         errors.append(f'Cannot inspect AI documentation/config: {exception}')
     if errors:
         for error in errors:
