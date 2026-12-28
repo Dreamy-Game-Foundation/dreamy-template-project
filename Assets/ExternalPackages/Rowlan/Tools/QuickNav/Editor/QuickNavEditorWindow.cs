@@ -59,22 +59,9 @@ namespace Rowlan.Tools.QuickNav
             // initialize data
             dataManager.OnEnable();
 
-            // get the selected tab from the data manager
-            // this ensures the selected tab keeps selected during unity sessions
-            // it would change to the editor preferences if the user adds or removes any script
-            selectedQuickNavTabIndex = dataManager.quickNavData.selectedTabIndex;
-
-            if(selectedQuickNavTabIndex < 0)
-            {
+            selectedQuickNavTabIndex = QuickNavSession.instance.selectedTabIndex;
+            if (selectedQuickNavTabIndex < 0)
                 selectedQuickNavTabIndex = QuickNavSettingsProvider.InitialTab;
-            }
-
-            // unity startup, first access
-            if ( !Startup.Instance.Initialized)
-            {
-                // clear history at startup
-                dataManager.InitializeHistory();
-            }
 
             // update history and favorites using the object guid
             // this may become necessary after a restart of the editor
@@ -113,8 +100,6 @@ namespace Rowlan.Tools.QuickNav
             // initialize selection
             OnSelectionChange();
 
-            Startup.Instance.Initialized = true;
-
             // hook into the scene change for refresh of the objects when another scene gets loaded
             UnityEditor.SceneManagement.EditorSceneManager.sceneOpened -= SceneOpenedCallback;
             UnityEditor.SceneManagement.EditorSceneManager.sceneOpened += SceneOpenedCallback;
@@ -130,7 +115,7 @@ namespace Rowlan.Tools.QuickNav
             UnityEditor.SceneManagement.EditorSceneManager.sceneOpened -= SceneOpenedCallback;
 
             Selection.selectionChanged -= OnGlobalSelectionChanged;
-
+            dataManager.OnDisable();
         }
 
         /// <summary>
@@ -148,29 +133,10 @@ namespace Rowlan.Tools.QuickNav
 
         void OnGUI()
         {
-            dataManager.GetSerializedObject().Update();
-
             selectedQuickNavTabIndex = GUILayout.Toolbar(selectedQuickNavTabIndex, quickNavTabs, GUILayout.Height(20));
-
-            // save the currently selected tab index
-            if (dataManager.quickNavData.selectedTabIndex != selectedQuickNavTabIndex)
-            {
-                dataManager.quickNavData.selectedTabIndex = selectedQuickNavTabIndex;
-            }
-
-            switch (selectedQuickNavTabIndex)
-            {
-                case ((int)QuickNavTab.History):
-                    historyModule.OnGUI();
-                    break;
-
-                case ((int)QuickNavTab.Favorites):
-                    favoritesModule.OnGUI();
-                    break;
-
-            }
-
-            dataManager.GetSerializedObject().ApplyModifiedProperties();
+            QuickNavSession.instance.selectedTabIndex = selectedQuickNavTabIndex;
+            var module = selectedQuickNavTabIndex == (int)QuickNavTab.History ? historyModule : favoritesModule;
+            module.OnGUI();
         }
 
         void OnInspectorUpdate()

@@ -268,8 +268,6 @@ namespace Rowlan.Tools.QuickNav
 
                         module.GetDataManager().AddToFavorites(navItem);
 
-                        EditorUtility.SetDirty(serializedObject.targetObject);
-
                     }
                 }
                 GUI.enabled = guiEnabledPrev;

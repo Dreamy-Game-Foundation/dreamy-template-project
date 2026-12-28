@@ -38,7 +38,7 @@ Package Unity như Addressables được cài qua Unity Registry; chọn phiên 
 https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#e5acc106ee196bc5a32fb14cdf2987b0f96d11e0
 ```
 
-UniTask và DOTween đều đã pin hash trong manifest; Rainbow Folders còn dùng URL không pin. Khi có yêu cầu nâng package, chọn tag/commit cụ thể, để Unity resolve lại rồi kiểm tra manifest/lock; không coi nhánh mới nhất là API của bản đang cài. Toàn bộ 13 package Dreamy dùng Git qua UPM. Không chép bản sandbox vào `Packages/` vì bản embedded sẽ che phụ thuộc Git.
+UniTask, DOTween và Rainbow Folders đều ghim commit trong manifest. Khi có yêu cầu nâng package, chọn tag/commit cụ thể, để Unity resolve lại rồi kiểm tra manifest/lock; không coi nhánh mới nhất là API của bản đang cài. Toàn bộ 13 package Dreamy dùng Git qua UPM. Không chép bản sandbox vào `Packages/` vì bản embedded sẽ che phụ thuộc Git.
 
 Với package có **Samples**, chọn sample cần dùng và **Import** trong Package Manager. Unity thường import vào `Assets/Samples`; các sample đã được tích hợp trong template này nằm ở `Assets/_Project/_Feature`. Khi nâng phiên bản package, đối chiếu sample đã import, asmdef và prefab; tránh import bản thứ hai có cùng tên assembly/type. Không sửa `Library/PackageCache` để làm bản vá lâu dài.
 

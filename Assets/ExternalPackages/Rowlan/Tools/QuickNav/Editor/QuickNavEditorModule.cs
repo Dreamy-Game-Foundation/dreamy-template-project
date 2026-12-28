@@ -38,7 +38,6 @@ namespace Rowlan.Tools.QuickNav
             this.dataManager = dataManager;
 
             this.moduleType = moduleType;
-            this.serializedObject = dataManager.GetSerializedObject();
 
             switch( moduleType)
             {
@@ -54,6 +53,8 @@ namespace Rowlan.Tools.QuickNav
                     this.toolbarVisible = QuickNavSettingsProvider.FavoritesToolbarVisible;
                     break;
             }
+
+            serializedObject = serializedProperty.serializedObject;
 
             // setup styles, icons etc
             SetupStyles();
@@ -93,6 +94,13 @@ namespace Rowlan.Tools.QuickNav
         }
 
         public void OnGUI()
+        {
+            serializedObject.Update();
+            DrawList();
+            serializedObject.ApplyModifiedProperties();
+        }
+
+        private void DrawList()
         {
             // EditorGUILayout.LabelField(string.Format("Current QuickNav Index: {0}", currentSelectionHistoryIndex));
 

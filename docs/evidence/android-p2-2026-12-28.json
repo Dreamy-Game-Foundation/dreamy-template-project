@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-28",
+  "unity": "6000.4.12f1",
+  "baselineCommit": "e3a874d6f26799c4d2c0b5023c8f7583b5706572",
+  "workspacePackages": {
+    "Packages/manifest.json": "f7427dd230ca474efd173fb5dd6110505c08a31c83d989cf025162c00b226b38",
+    "Packages/packages-lock.json": "d831ecfddaa3619a644412a197c26527f3afa704b5793e2cfa4f16f61a5b8648"
+  },
+  "configuration": {
+    "platform": "Android arm64-v8a, IL2CPP, APK, LZ4HC",
+    "developmentBeforeP2": "Previous UPM check, Development and AllowDebugging. See upm-2026-12-28.json. This artifact predates the commit of local editor preferences and MCP restore flags.",
+    "nonDevelopment": "Local BuildPipeline.BuildPlayer, CompressWithLz4HC only. Active scenes. Matching temporary build script, installed NuGet and same ProjectSettings.asset for both builds. MCP connection disabled during verification.",
+    "limits": "Compressed entry bytes from APK ZIP directory. Total APK includes ZIP headers and signature. Local test builds only. No device run or AAB download-size estimate."
+  },
+  "artifactsBytes": {
+    "developmentBeforeP2": {
+      "apk": 119387786,
+      "libil2cpp.so": 83022246,
+      "libunity.so": 15435925,
+      "global-metadata.dat": 4321180,
+      "classes.dex": 3025490,
+      "assets/aa/": 928498,
+      "sharedassets0.resource": 3874880,
+      "other": 8779567,
+      "sha256": "73a5bd853f7a02974e379b7bad285a2742bcf39f06063185f208d7e47fb823cb",
+      "il2cppUnpacked": 291261280
+    },
+    "nonDevelopmentBeforeP2": {
+      "apk": 54660359,
+      "libil2cpp.so": 25585792,
+      "libunity.so": 10139250,
+      "global-metadata.dat": 3877223,
+      "classes.dex": 2356278,
+      "assets/aa/": 928494,
+      "sharedassets0.resource": 3874880,
+      "other": 7898442,
+      "sha256": "28cd5ac7636f3b543d7b782fac11fa40ed8d1ea8417b3ecaa1780a8c697384ef",
+      "il2cppUnpacked": 102930528
+    },
+    "nonDevelopmentAfterP2": {
+      "apk": 54614435,
+      "libil2cpp.so": 25580393,
+      "libunity.so": 10138547,
+      "global-metadata.dat": 3873570,
+      "classes.dex": 2356278,
+      "assets/aa/": 928494,
+      "sharedassets0.resource": 3874880,
+      "other": 7862273,
+      "sha256": "fe55031fabc81a2298113eee3e188f56264137ff4e818e3c4f4ba17f931c422d",
+      "il2cppUnpacked": 102905208
+    }
+  },
+  "verification": {
+    "afterP2Signature": "apksigner verify passed",
+    "afterP2Manifest": "arm64-v8a, min SDK 25, target 36, no application-debuggable",
+    "retiredGuids": 81,
+    "remainingReferencesToRetiredGuids": 0,
+    "tests": {
+      "edit": {
+        "scope": "Template tests and temporary checks on prefab scripts, static font and QuickNav state",
+        "passed": 37,
+        "failed": 0,
+        "skipped": 0,
+        "xmlSha256": "ed9d0302128e902e6acd8f2cef1594838063bcb14a7b0b363d194153acfd4485"
+      },
+      "window": {
+        "scope": "Temporary QuickNav window selection test",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "xmlSha256": "7561d46de9acf97dc83bb2a099532a8291e88430a85cdc891c5ade94d8a1db25"
+      },
+      "regression": {
+        "scope": "Existing Shop, UI input and presenter tests",
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "xmlSha256": "50b1ed2f4a4b3cd37d256f191e8a782c3ac737a34cab056c91a6b45fa5247be0"
+      },
+      "play": {
+        "scope": "Temporary navigation check from BootstrapScene through Home, Settings twice, Demo, Shop",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "xmlSha256": "6189c908624a15cb92f99dd8d061267511a4cde8f5b42384d7b01046ed0d25e4"
+      }
+    }
+  }
+}

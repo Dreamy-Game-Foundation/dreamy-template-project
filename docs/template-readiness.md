@@ -23,12 +23,12 @@
 - [Project structure](project-structure.md) phân biệt code game với [sample đã tùy biến](../Assets/_Project/_Feature/README.md). Trong 10 asmdef dưới `_Project` không thấy tham chiếu Editor trực tiếp từ Runtime. Hai scene bật theo thứ tự BootstrapScene, MainScene. Mobile và PC có URP asset riêng.
 - Dùng [ba preset](packages/quickstart.md) khi game mới cần ít tính năng hơn. Với template đầy đủ, gỡ đăng ký installer, nút Home, reference asmdef, Addressables và test liên quan trước khi bỏ một feature. Chỉ xóa package sẽ làm hỏng compile.
 
-## Dọn dẹp tiếp theo
+## Dọn dẹp P2
 
-- Ghim Rainbow Folders theo commit đã resolve nếu cần tái tạo cả khi mất lock. Rà lại Visual Scripting, Multiplayer Center, AI Navigation, BuildReport, ví dụ LeanPool và TMP theo nhu cầu thực tế trước khi bỏ.
-- [Build Settings](../ProjectSettings/EditorBuildSettings.asset) còn mục tắt `T.unity` trỏ tới scene không tồn tại. Group ẩn `Assets/AddressableAssetsData/AssetGroups/.asset` không thuộc danh sách group đang dùng và có hai GUID schema không tìm thấy. Kiểm tra lại bằng Editor rồi dọn cùng meta.
-- [magic SDF](<../Assets/_Project/Fonts/magic SDF.asset>) dùng atlas tĩnh nhưng không tìm thấy GUID font nguồn trong project. Bổ sung nguồn có quyền sử dụng hoặc thay font trước khi tạo thêm glyph. Chưa có kết luận lỗi hiển thị từ tham chiếu này.
-- Tách lịch sử QuickNav khỏi cấu hình chung. Khi làm sạch sample, giữ các prefab và asset có tham chiếu từ scene, Resources và Addressables. Cảnh báo thư mục trống có meta và API Unity cũ trong sample vẫn còn.
+- Ghim Rainbow Folders theo commit `3aea959649c7` trong lock. Bỏ AI Navigation, Multiplayer Center và Visual Scripting. Game cần tính năng này có thể cài lại qua UPM.
+- Gỡ mục `T.unity` khỏi [Build Settings](../ProjectSettings/EditorBuildSettings.asset), group Addressables ẩn không dùng, thư mục trống cũ và ví dụ CW, LeanPool, TMP. Quét 81 GUID của nhóm đã dọn, không thấy tham chiếu từ các file còn lại trong Assets và ProjectSettings. Giữ `SampleSceneProfile` do URP dùng và giữ BuildReport để phân tích build trong Editor.
+- QuickNav giữ lịch sử và tab đang chọn trong phiên Editor. Favorites và giới hạn số mục vẫn nằm trong [Preferences](<../Assets/Rowlan/Tools/QuickNav Data/Preferences.asset>).
+- [magic SDF](<../Assets/_Project/Fonts/magic SDF.asset>) vẫn dùng atlas tĩnh hiện có. Đã gỡ tham chiếu Editor bị thiếu, giữ chuỗi GUID nguồn để có thể nối lại. Chưa tìm thấy file nguồn Sansus Blu Regular. Muốn tạo thêm glyph cần có nguồn được phép sử dụng hoặc chọn font thay thế.
 
 ## Bằng chứng tích hợp
 

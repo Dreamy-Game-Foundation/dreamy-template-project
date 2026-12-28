@@ -8,20 +8,9 @@ namespace Rowlan.Tools.QuickNav
     public class QuickNavData : ScriptableObject
     {
         /// <summary>
-        /// The tab (history, favorites) that is selected.
-        /// Was necessary because the window keeps getting reset by Unity when you add/remove any script
-        /// </summary>
-        public int selectedTabIndex = -1;
-
-        /// <summary>
         /// Maximum number of items in the history list
         /// </summary>
         public int historyItemsMax = 20;
-
-        /// <summary>
-        /// The history list
-        /// </summary>
-        public List<QuickNavItem> history;
 
         /// <summary>
         /// The favorites list
@@ -50,7 +39,6 @@ namespace Rowlan.Tools.QuickNav
 
             // Debug.Log("Reset");
 
-            history = new List<QuickNavItem>();
             favorites = new List<QuickNavItem>();
         }
 
@@ -66,7 +54,6 @@ namespace Rowlan.Tools.QuickNav
         /// </summary>
         public void Refresh()
         {
-            history.ForEach(x => x.Refresh());
             favorites.ForEach(x => x.Refresh());
         }
     }

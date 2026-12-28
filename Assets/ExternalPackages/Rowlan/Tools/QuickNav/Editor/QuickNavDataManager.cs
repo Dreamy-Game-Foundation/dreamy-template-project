@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -11,6 +10,7 @@ namespace Rowlan.Tools.QuickNav
         public QuickNavData quickNavData;
 
         private SerializedObject serializedObject;
+        private SerializedObject serializedHistory;
 
         /// <summary>
         /// Toggle for edit mode. User can override the title of the displayed gameobject name
@@ -23,24 +23,19 @@ namespace Rowlan.Tools.QuickNav
             quickNavData = settingsManager.GetAsset();
 
             serializedObject = new SerializedObject(quickNavData);
+            serializedHistory = new SerializedObject(QuickNavSession.instance);
         }
 
-        public void InitializeHistory()
+        public void OnDisable()
         {
-            // clear history at startup
-            quickNavData.history.Clear();
-
-            EditorUtility.SetDirty(quickNavData);
+            serializedHistory?.Dispose();
+            serializedObject?.Dispose();
         }
 
         public void Refresh()
         {
             quickNavData.Refresh();
-        }
-
-        public SerializedObject GetSerializedObject()
-        {
-            return serializedObject;
+            GetHistoryList().ForEach(item => item.Refresh());
         }
 
         public void AddToFavorites(UnityEngine.Object[] objects)
@@ -79,6 +74,7 @@ namespace Rowlan.Tools.QuickNav
         public void AddToFavorites(QuickNavItem quickNavItem)
         {
             quickNavData.favorites.Add(quickNavItem);
+            EditorUtility.SetDirty(quickNavData);
         }
 
         public void ToggleEditMode()
@@ -102,12 +98,12 @@ namespace Rowlan.Tools.QuickNav
 
         public void ClampHistorySize()
         {
-            int itemsMax = quickNavData.historyItemsMax;
+            int itemsMax = Mathf.Max(1, quickNavData.historyItemsMax);
 
             // ensure collection doesn't exceed max size
-            if (quickNavData.history.Count >= itemsMax)
+            if (GetHistoryList().Count >= itemsMax)
             {
-                quickNavData.history.RemoveRange(itemsMax - 1, quickNavData.history.Count - itemsMax + 1);
+                GetHistoryList().RemoveRange(itemsMax - 1, GetHistoryList().Count - itemsMax + 1);
             }
         }
 
@@ -121,16 +117,12 @@ namespace Rowlan.Tools.QuickNav
             QuickNavItem navItem = CreateQuickNavItem(unityObject);
 
             // insert new items first
-            quickNavData.history.Insert(0, navItem);
-
-            // persist the changes
-            EditorUtility.SetDirty(quickNavData);
+            GetHistoryList().Insert(0, navItem);
         }
 
         public SerializedProperty GetHistoryProperty()
         {
-            SerializedProperty property = serializedObject.FindProperty("history");
-            return property;
+            return serializedHistory.FindProperty(nameof(QuickNavSession.history));
         }
 
         public SerializedProperty GetFavoritesProperty()
@@ -141,7 +133,7 @@ namespace Rowlan.Tools.QuickNav
 
         public List<QuickNavItem> GetHistoryList()
         {
-            return quickNavData.history;
+            return QuickNavSession.instance.history;
         }
 
         public List<QuickNavItem> GetFavoritesList()
