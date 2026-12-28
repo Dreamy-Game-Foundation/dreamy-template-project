@@ -33,7 +33,7 @@
       "hash": "8785340d88041f6c06e5986818f22d9d7eb1f547"
     },
     "com.dreamy.audio": {
-      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.audio.git#v1.0.5",
+      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.audio.git#v1.1.1",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -42,23 +42,24 @@
         "com.unity.modules.physics": "1.0.0",
         "com.unity.modules.particlesystem": "1.0.0"
       },
-      "hash": "59e8d8256c1dd2b796ef31ffefe3ebdec9074d49"
+      "hash": "be702b6f2edf7944489b494e0cf0ed4af0148e70"
     },
     "com.dreamy.core": {
-      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#a491b74282456ddf7a707f5bf4e31f08c589627d",
+      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#v1.2.0",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "a491b74282456ddf7a707f5bf4e31f08c589627d"
+      "hash": "ba844659fbc65655f21b082f89115295167f2405"
     },
     "com.dreamy.dataconfig": {
-      "version": "file:com.dreamy.dataconfig",
+      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.dataconfig.git#b8b9de2827ccfe103d231ba97d1030af087e5415",
       "depth": 0,
-      "source": "embedded",
+      "source": "git",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.1",
         "com.cysharp.unitask": "2.5.10"
-      }
+      },
+      "hash": "b8b9de2827ccfe103d231ba97d1030af087e5415"
     },
     "com.dreamy.datasave": {
       "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.datasave.git#v1.0.1",
@@ -70,7 +71,7 @@
       "hash": "8e8fcc82ff953c92986167c794e7c076b0d48236"
     },
     "com.dreamy.debugger": {
-      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger.git#v0.1.7",
+      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger.git#a7cf2f3a37e4e51e020c6a7912ea25ec1274b91b",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -82,30 +83,35 @@
         "com.unity.modules.screencapture": "1.0.0",
         "com.unity.modules.androidjni": "1.0.0",
         "com.unity.modules.animation": "1.0.0",
-        "com.unity.modules.audio": "1.0.0"
+        "com.unity.modules.audio": "1.0.0",
+        "com.unity.modules.physics": "1.0.0",
+        "com.unity.modules.physics2d": "1.0.0",
+        "com.unity.modules.particlesystem": "1.0.0"
       },
-      "hash": "1e5fd6ed45861ac2c451d3480cd81a4063fd17d0"
+      "hash": "a7cf2f3a37e4e51e020c6a7912ea25ec1274b91b"
     },
     "com.dreamy.editor-tools": {
-      "version": "file:com.dreamy.editor-tools",
+      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.editor-tools.git#v1.2.0",
       "depth": 0,
-      "source": "embedded",
+      "source": "git",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.1",
         "com.unity.modules.screencapture": "1.0.0",
         "com.unity.modules.imageconversion": "1.0.0"
-      }
+      },
+      "hash": "074aa33bd98257293d49ab860a5ca53c31649576"
     },
     "com.dreamy.feature": {
-      "version": "file:com.dreamy.feature",
+      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.git#v0.2.0",
       "depth": 0,
-      "source": "embedded",
-      "dependencies": {}
+      "source": "git",
+      "dependencies": {},
+      "hash": "fec5ceeb850964c4a76d5b763cef3c1db406fec1"
     },
     "com.dreamy.feature.economy": {
-      "version": "file:com.dreamy.feature.economy",
+      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.economy.git#v0.8.1",
       "depth": 0,
-      "source": "embedded",
+      "source": "git",
       "dependencies": {
         "com.dreamy.core": "1.1.2",
         "com.dreamy.ui": "1.0.5",
@@ -113,12 +119,13 @@
         "com.cysharp.unitask": "2.5.10",
         "com.unity.ugui": "2.0.0",
         "com.dreamy.feature": "0.2.0"
-      }
+      },
+      "hash": "2ed43e881a879d93eab9d67f88e5c1c50b0ad77e"
     },
     "com.dreamy.feature.settings": {
-      "version": "file:com.dreamy.feature.settings",
+      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings.git#c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4",
       "depth": 0,
-      "source": "embedded",
+      "source": "git",
       "dependencies": {
         "com.dreamy.core": "1.1.2",
         "com.dreamy.audio": "0.1.0",
@@ -126,12 +133,13 @@
         "com.dreamy.feature": "0.1.0",
         "com.dreamy.ui": "0.2.0",
         "com.dreamy.feature.economy": "0.8.1"
-      }
+      },
+      "hash": "c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4"
     },
     "com.dreamy.feature.shop": {
-      "version": "file:com.dreamy.feature.shop",
+      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop.git#0469288e6fa7dbe0184766137d320c832a8fdce6",
       "depth": 0,
-      "source": "embedded",
+      "source": "git",
       "dependencies": {
         "com.dreamy.core": "1.1.2",
         "com.dreamy.dataconfig": "0.2.0",
@@ -141,7 +149,8 @@
         "com.cysharp.unitask": "2.5.10",
         "com.unity.nuget.newtonsoft-json": "3.2.1",
         "com.dreamy.feedback": "0.4.1"
-      }
+      },
+      "hash": "0469288e6fa7dbe0184766137d320c832a8fdce6"
     },
     "com.dreamy.feedback": {
       "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feedback.git#v0.4.1",
@@ -156,9 +165,9 @@
       "hash": "02de01d1f1aec1edaf689dfae2c53b949ee70650"
     },
     "com.dreamy.ui": {
-      "version": "file:com.dreamy.ui",
+      "version": "https://github.com/Dreamy-Game-Foundation/com.dreamy.ui.git#2171ab201f769f12bc16cae86894961bd2d09e63",
       "depth": 0,
-      "source": "embedded",
+      "source": "git",
       "dependencies": {
         "com.unity.ugui": "2.0.0",
         "com.cysharp.unitask": "2.5.10",
@@ -166,7 +175,8 @@
         "com.dreamy.core": "1.1.2",
         "com.dreamy.assets": "1.0.1",
         "com.unity.inputsystem": "1.19.0"
-      }
+      },
+      "hash": "2171ab201f769f12bc16cae86894961bd2d09e63"
     },
     "com.ivanmurzak.unity.mcp": {
       "version": "2.0.1",

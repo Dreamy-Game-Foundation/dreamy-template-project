@@ -1,16 +1,16 @@
 # Dreamy UI
 
-Source version `1.2.0`; commit `c97753e8e0a0d9105db89a3b5d049faeecab64b7`. Trạng thái: observed-source; chưa phải chứng nhận tương thích runtime.
+Source version `1.3.0`; commit `2171ab201f769f12bc16cae86894961bd2d09e63`. Trạng thái: observed-source; chưa phải chứng nhận tương thích runtime.
 
 ## Dùng nhanh
 
 Bản đồ API đọc từ source; xem signature tại file được dẫn trước khi gọi. Các thao tác dưới đây không thay thế hướng dẫn tích hợp hoặc bằng chứng runtime.
 
-- [`PanelManager.Create`](https://github.com/Dreamy-Game-Foundation/com.dreamy.ui/blob/c97753e8e0a0d9105db89a3b5d049faeecab64b7/Runtime/Panel/PanelManager.cs)
-- [`PanelManager.Show`](https://github.com/Dreamy-Game-Foundation/com.dreamy.ui/blob/c97753e8e0a0d9105db89a3b5d049faeecab64b7/Runtime/Panel/PanelManager.cs)
-- [`PanelManager.Close`](https://github.com/Dreamy-Game-Foundation/com.dreamy.ui/blob/c97753e8e0a0d9105db89a3b5d049faeecab64b7/Runtime/Panel/PanelManager.cs)
-- [`PanelManager.Get`](https://github.com/Dreamy-Game-Foundation/com.dreamy.ui/blob/c97753e8e0a0d9105db89a3b5d049faeecab64b7/Runtime/Panel/PanelManager.cs)
-- [`PanelManager.TryGet`](https://github.com/Dreamy-Game-Foundation/com.dreamy.ui/blob/c97753e8e0a0d9105db89a3b5d049faeecab64b7/Runtime/Panel/PanelManager.cs)
+- [`PanelManager.Create`](https://github.com/Dreamy-Game-Foundation/com.dreamy.ui/blob/2171ab201f769f12bc16cae86894961bd2d09e63/Runtime/Panel/PanelManager.cs)
+- [`PanelManager.Show`](https://github.com/Dreamy-Game-Foundation/com.dreamy.ui/blob/2171ab201f769f12bc16cae86894961bd2d09e63/Runtime/Panel/PanelManager.cs)
+- [`PanelManager.Close`](https://github.com/Dreamy-Game-Foundation/com.dreamy.ui/blob/2171ab201f769f12bc16cae86894961bd2d09e63/Runtime/Panel/PanelManager.cs)
+- [`PanelManager.Get`](https://github.com/Dreamy-Game-Foundation/com.dreamy.ui/blob/2171ab201f769f12bc16cae86894961bd2d09e63/Runtime/Panel/PanelManager.cs)
+- [`PanelManager.TryGet`](https://github.com/Dreamy-Game-Foundation/com.dreamy.ui/blob/2171ab201f769f12bc16cae86894961bd2d09e63/Runtime/Panel/PanelManager.cs)
 
 **Asmdef:** `Dreamy.UI.Editor`, `Dreamy.UI.Runtime`, `Dreamy.UI.Presentation`.
 

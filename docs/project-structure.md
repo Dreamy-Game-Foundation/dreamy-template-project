@@ -15,7 +15,8 @@ Assets/
     Prefabs/         Panel, loading screen và prefab của project
     SpriteAtlas/     ShopOfferAtlas.spriteatlasv2
     Textures/        Texture và sprite của project
-    Tests/Editor/    Regression test của template
+    Tests/Editor/    Regression cấu hình, save, prefab và service
+    Tests/PlayMode/  Tích hợp Shop, wallet và feedback
   Resources/         Config JSON và các tài nguyên nạp bằng Resources
   AddressableAssetsData/  Settings, group và schema Addressables
   Settings/          URP asset và Build Profiles

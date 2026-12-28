@@ -1,18 +1,18 @@
 # Dreamy Audio
 
-Source version `1.0.5`; commit `59e8d8256c1dd2b796ef31ffefe3ebdec9074d49`. Trạng thái: observed-source; chưa phải chứng nhận tương thích runtime.
+Source version `1.1.1`; commit `be702b6f2edf7944489b494e0cf0ed4af0148e70`. Trạng thái: observed-source; chưa phải chứng nhận tương thích runtime.
 
 ## Dùng nhanh
 
 Bản đồ API đọc từ source; xem signature tại file được dẫn trước khi gọi. Các thao tác dưới đây không thay thế hướng dẫn tích hợp hoặc bằng chứng runtime.
 
-- [`AudioService.Initialize`](https://github.com/Dreamy-Game-Foundation/com.dreamy.audio/blob/59e8d8256c1dd2b796ef31ffefe3ebdec9074d49/Runtime/Services/AudioService.cs)
-- [`AudioService.Play`](https://github.com/Dreamy-Game-Foundation/com.dreamy.audio/blob/59e8d8256c1dd2b796ef31ffefe3ebdec9074d49/Runtime/Services/AudioService.cs)
-- [`AudioService.PlayAttached`](https://github.com/Dreamy-Game-Foundation/com.dreamy.audio/blob/59e8d8256c1dd2b796ef31ffefe3ebdec9074d49/Runtime/Services/AudioService.cs)
-- [`AudioService.PlayLoop`](https://github.com/Dreamy-Game-Foundation/com.dreamy.audio/blob/59e8d8256c1dd2b796ef31ffefe3ebdec9074d49/Runtime/Services/AudioService.cs)
-- [`AudioService.PlayMusic`](https://github.com/Dreamy-Game-Foundation/com.dreamy.audio/blob/59e8d8256c1dd2b796ef31ffefe3ebdec9074d49/Runtime/Services/AudioService.cs)
+- [`AudioService.Initialize`](https://github.com/Dreamy-Game-Foundation/com.dreamy.audio/blob/be702b6f2edf7944489b494e0cf0ed4af0148e70/Runtime/Services/AudioService.cs)
+- [`AudioService.Play`](https://github.com/Dreamy-Game-Foundation/com.dreamy.audio/blob/be702b6f2edf7944489b494e0cf0ed4af0148e70/Runtime/Services/AudioService.cs)
+- [`AudioService.PlayAttached`](https://github.com/Dreamy-Game-Foundation/com.dreamy.audio/blob/be702b6f2edf7944489b494e0cf0ed4af0148e70/Runtime/Services/AudioService.cs)
+- [`AudioService.IsActive`](https://github.com/Dreamy-Game-Foundation/com.dreamy.audio/blob/be702b6f2edf7944489b494e0cf0ed4af0148e70/Runtime/Services/AudioService.cs)
+- [`AudioService.TryGetGain`](https://github.com/Dreamy-Game-Foundation/com.dreamy.audio/blob/be702b6f2edf7944489b494e0cf0ed4af0148e70/Runtime/Services/AudioService.cs)
 
-**Asmdef:** `Dreamy.Audio.Editor`, `Dreamy.Audio.Runtime`, `Dreamy.Audio.Runtime.Components`, `UnityEditor.TestRunner`, `UnityEngine.TestRunner`, `UnityEditor.UI.Analytics`, `Unity.TextMeshPro.Editor`, `UnityEditor.UI`, `Unity.InternalAPIEngineBridge.004`, `Unity.TextMeshPro`, `UnityEngine.UI`.
+**Asmdef:** `Dreamy.Audio.Editor`, `Dreamy.Audio.Runtime`, `Dreamy.Audio.Runtime.Components`.
 
 **Dependency:** `com.unity.ugui` ≥ 2.0.0, `com.unity.modules.audio` ≥ 1.0.0, `com.unity.modules.physics` ≥ 1.0.0, `com.unity.modules.particlesystem` ≥ 1.0.0.
 

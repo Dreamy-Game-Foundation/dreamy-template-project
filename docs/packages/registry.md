@@ -25,14 +25,14 @@ python3 Tools/apply-package-preset.py --preset economy --project "/path/to/MyGam
 python3 Tools/apply-package-preset.py --preset economy --project "/path/to/MyGame" --transport ssh --apply
 ```
 
-Nếu dependency đang có khác preset, helper báo conflict; đọc version/source trước khi thêm `--replace <package-id>` cho từng mục muốn thay. Helper không xóa embedded package, không sửa lock, không gọi Git/network/Unity và không cài framework. Nó chặn embedded package che một dependency của preset và scope registry Dreamy cũ có thể can thiệp phân phối. Không dùng helper để chuyển trực tiếp template đang có nhiều embedded package; việc đó cần migration riêng giữ GUID/provenance.
+Nếu dependency đang có khác preset, helper báo conflict; đọc version/source trước khi thêm `--replace <package-id>` cho từng mục muốn thay. Helper không xóa embedded package, không sửa lock, không gọi Git/network/Unity và không cài framework. Nó chặn embedded package che một dependency của preset và scope registry Dreamy cũ có thể can thiệp phân phối. Với bản template cũ, đối chiếu local patch và GUID trước khi dời package embedded ra ngoài project.
 
 Sau merge, mở Unity cho UPM resolve và chạy compile/test đúng integration. Commit manifest cùng lock do Unity sinh. Có package/module/version không hợp game mới thì chọn lại trước khi replace, không ép nâng chỉ vì preset có version khác.
 
 ## Release và rollback
 
 - Dependency Git phải nằm trực tiếp trong project manifest: Unity không hỗ trợ Git dependency giữa các `package.json`. Vì vậy preset bao gồm cả dependency bắc cầu; chỉ thêm Shop một mình có thể chưa đủ.
-- Giữ pin remote hiện tại cho đến khi source patch đã review, kiểm tra consumer và push commit/tag thành công. Không đưa hash chỉ có local hoặc tên branch di động vào preset dùng chung. Các commit hiện có đã push main; xem [commit/artifact ledger](release-preparation.json).
+- Giữ pin remote hiện tại cho đến khi source patch đã review, kiểm tra consumer và push commit/tag thành công. Không đưa hash chỉ có local hoặc tên branch di động vào preset dùng chung. Đối chiếu commit đang dùng trong [snapshot nguồn](preset-sources.json).
 - Không di chuyển/ghi đè tag cũ. Khi cập nhật preset, đối chiếu `package.json` đúng revision, dependency closure và asmdef, rồi resolve/compile consumer riêng, không dùng `Library` hoặc package `file:` của template.
 - Trước cập nhật lưu manifest + lock trong Git. Rollback cả hai về baseline trước thay đổi rồi mở Unity resolve lại. Không viết tay lock để giả kết quả resolve.
 - Lỗi `repository not found` trên GitHub có thể là thiếu quyền; không kết luận package không tồn tại. Kiểm URL, credential/SSO, quyền repo và revision. Không in credential khi chẩn đoán.

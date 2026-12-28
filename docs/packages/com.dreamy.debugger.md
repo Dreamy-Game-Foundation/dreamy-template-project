@@ -1,13 +1,13 @@
 # Dreamy Debugger
 
-Source version `0.1.8`; commit `071a8159d1898614171cbb0c2def151dbaa8e5bb`. Trạng thái: observed-source; chưa phải chứng nhận tương thích runtime.
+Source version `0.3.0`; commit `a7cf2f3a37e4e51e020c6a7912ea25ec1274b91b`. Trạng thái: observed-source; chưa phải chứng nhận tương thích runtime.
 
 ## Dùng nhanh
 
 Bản đồ API đọc từ source; xem signature tại file được dẫn trước khi gọi. Các thao tác dưới đây không thay thế hướng dẫn tích hợp hoặc bằng chứng runtime.
 
-- [`DreamyDebug.Init`](https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger/blob/071a8159d1898614171cbb0c2def151dbaa8e5bb/Runtime/Imported/Presentation/Scripts/DreamyDebug.cs)
-- [`DreamyDebug.GetDefaultCopyConsoleItemCallback`](https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger/blob/071a8159d1898614171cbb0c2def151dbaa8e5bb/Runtime/Imported/Presentation/Scripts/DreamyDebug.cs)
+- [`DreamyDebug.Init`](https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger/blob/a7cf2f3a37e4e51e020c6a7912ea25ec1274b91b/Runtime/Imported/Presentation/Scripts/DreamyDebug.cs)
+- [`DreamyDebug.GetDefaultCopyConsoleItemCallback`](https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger/blob/a7cf2f3a37e4e51e020c6a7912ea25ec1274b91b/Runtime/Imported/Presentation/Scripts/DreamyDebug.cs)
 
 **Asmdef:** `Dreamy.Debugger.Editor`, `Dreamy.Debugger.DirectQa`, `Dreamy.Debugger.Runtime`, `Dreamy.Debugger.Engine`, `Dreamy.Debugger.Foundation`, `Dreamy.Debugger.Presentation`, `Dreamy.Debugger.InputSystem`.
 

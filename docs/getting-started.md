@@ -26,7 +26,7 @@ Nếu lần mở đầu báo thiếu `System.Text.Json`, `R3`, `ReflectorNet` ho
 
 Project đã khai báo dependency trong [manifest.json](../Packages/manifest.json); không cần cài lại từng package khi clone. [packages-lock.json](../Packages/packages-lock.json) ghi dependency đã resolve, bao gồm commit của package Git.
 
-Để cài một package Dreamy vào project khác: mở **Window > Package Management > Package Manager**, chọn **Install package from git URL** và lấy URL có tag từ manifest. Ví dụ package Core trong template:
+Để cài một package Dreamy vào project khác: mở **Window > Package Management > Package Manager**, chọn **Install package from git URL** và lấy URL có tag hoặc commit từ manifest. Ví dụ package Core trong template:
 
 ```text
 https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#v1.2.0
@@ -38,7 +38,7 @@ Package Unity như Addressables được cài qua Unity Registry; chọn phiên 
 https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#e5acc106ee196bc5a32fb14cdf2987b0f96d11e0
 ```
 
-UniTask và DOTween đều đã pin hash trong manifest; Rainbow Folders còn dùng URL không pin. Khi có yêu cầu nâng package, chọn tag/commit cụ thể, để Unity resolve lại rồi kiểm tra manifest/lock; không coi nhánh mới nhất là API của bản đang cài. Hiện mọi thay đổi package được hoãn theo phạm vi công việc; giữ dependency hiện tại.
+UniTask và DOTween đều đã pin hash trong manifest; Rainbow Folders còn dùng URL không pin. Khi có yêu cầu nâng package, chọn tag/commit cụ thể, để Unity resolve lại rồi kiểm tra manifest/lock; không coi nhánh mới nhất là API của bản đang cài. Toàn bộ 13 package Dreamy dùng Git qua UPM. Không chép bản sandbox vào `Packages/` vì bản embedded sẽ che phụ thuộc Git.
 
 Với package có **Samples**, chọn sample cần dùng và **Import** trong Package Manager. Unity thường import vào `Assets/Samples`; các sample đã được tích hợp trong template này nằm ở `Assets/_Project/_Feature`. Khi nâng phiên bản package, đối chiếu sample đã import, asmdef và prefab; tránh import bản thứ hai có cùng tên assembly/type. Không sửa `Library/PackageCache` để làm bản vá lâu dài.
 

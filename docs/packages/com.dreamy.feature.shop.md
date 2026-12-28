@@ -1,16 +1,16 @@
 # Dreamy Shop
 
-Source version `0.3.1`; commit `3822cbaa6515168ff3fb9fa7254a4818d55cc736`. Trạng thái: observed-source; chưa phải chứng nhận tương thích runtime.
+Source version `0.3.1`; commit `0469288e6fa7dbe0184766137d320c832a8fdce6`. Trạng thái: observed-source; chưa phải chứng nhận tương thích runtime.
 
 ## Dùng nhanh
 
 Bản đồ API đọc từ source; xem signature tại file được dẫn trước khi gọi. Các thao tác dưới đây không thay thế hướng dẫn tích hợp hoặc bằng chứng runtime.
 
-- [`ShopInstaller.RegisterConfig`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop/blob/3822cbaa6515168ff3fb9fa7254a4818d55cc736/Runtime/Installation/ShopInstaller.cs)
-- [`ShopInstaller.Install`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop/blob/3822cbaa6515168ff3fb9fa7254a4818d55cc736/Runtime/Installation/ShopInstaller.cs)
-- [`ShopModel.GetState`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop/blob/3822cbaa6515168ff3fb9fa7254a4818d55cc736/Runtime/Domain/ShopModel.cs)
-- [`ShopModel.Purchase`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop/blob/3822cbaa6515168ff3fb9fa7254a4818d55cc736/Runtime/Domain/ShopModel.cs)
-- [`ShopModel.PurchaseAsync`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop/blob/3822cbaa6515168ff3fb9fa7254a4818d55cc736/Runtime/Domain/ShopModel.cs)
+- [`ShopInstaller.RegisterConfig`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop/blob/0469288e6fa7dbe0184766137d320c832a8fdce6/Runtime/Installation/ShopInstaller.cs)
+- [`ShopInstaller.Install`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop/blob/0469288e6fa7dbe0184766137d320c832a8fdce6/Runtime/Installation/ShopInstaller.cs)
+- [`ShopModel.GetState`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop/blob/0469288e6fa7dbe0184766137d320c832a8fdce6/Runtime/Domain/ShopModel.cs)
+- [`ShopModel.Purchase`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop/blob/0469288e6fa7dbe0184766137d320c832a8fdce6/Runtime/Domain/ShopModel.cs)
+- [`ShopModel.PurchaseAsync`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop/blob/0469288e6fa7dbe0184766137d320c832a8fdce6/Runtime/Domain/ShopModel.cs)
 
 **Asmdef:** `Dreamy.Shop.UI.Integration`, `Dreamy.Shop.Runtime`.
 

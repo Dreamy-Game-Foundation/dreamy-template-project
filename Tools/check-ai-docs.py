@@ -128,6 +128,29 @@ def check():
             require(all(candidate.get(k) == recorded.get(k) for k in ('version', 'commit', 'publicationStatus')),
                     f'Local release metadata differs: {package["id"]}')
     pinned = json.loads((ROOT / 'docs/packages/preset-sources.json').read_text())
+    packages = ROOT / 'Packages'
+    manifest = json.loads((packages / 'manifest.json').read_text())['dependencies']
+    lock = json.loads((packages / 'packages-lock.json').read_text())['dependencies']
+    installed = {p['id']: p['installed'] for p in catalog if p.get('installed')}
+    for path in packages.glob('*/package.json'):
+        name = json.loads(path.read_text())['name']
+        require(not name.startswith('com.dreamy.'), f'Embedded Dreamy package in template: {path}')
+    for name in sorted(set(manifest) | set(lock) | set(installed)):
+        if not name.startswith('com.dreamy.'):
+            continue
+        url = manifest.get(name, '')
+        entry = lock.get(name, {})
+        pin = pinned['packages'].get(name, {})
+        revision = urlsplit(url).fragment
+        require(url.startswith(f'https://github.com/Dreamy-Game-Foundation/{name}.git#') and
+                revision in (pin.get('resolvedCommit'), 'v' + pin.get('version', '')) and
+                url == installed.get(name) == pin.get('url') == entry.get('version'),
+                f'Dreamy Git pin differs across manifest, lock, catalog or source snapshot: {name}')
+        require(entry.get('source') == 'git' and entry.get('depth') == 0 and
+                re.fullmatch(r'[a-f0-9]{40}', entry.get('hash', '')) and
+                entry['hash'] == pin.get('resolvedCommit') and
+                entry.get('dependencies') == pin.get('dependencies'),
+                f'Dreamy lock source, commit or dependencies differ: {name}')
     presets = {}
     for path in (ROOT / 'docs/packages/manifest-presets').glob('*.json'):
         dependencies = json.loads(path.read_text())['dependencies']

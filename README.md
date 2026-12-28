@@ -16,6 +16,7 @@ Bắt đầu từ [AGENTS.md](AGENTS.md), dùng [workflow](docs/agents/dreamy-wo
 
 | Chủ đề | Đường dẫn |
 | --- | --- |
+| Đánh giá template và checklist cho game mới | [Kết quả kiểm tra 28/12/2026](docs/template-readiness.md) |
 | Cấu trúc và owner | [Project structure](docs/project-structure.md) |
 | Bootstrap, service, DI | [Bootstrap](docs/bootstrap.md) |
 | Config, save, wallet/economy | [Dữ liệu](docs/config-save-economy.md) |

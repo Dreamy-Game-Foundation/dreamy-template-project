@@ -2,6 +2,12 @@
 
 Lịch sử thay đổi tích hợp của Dreamy Template. Changelog của từng package nằm trong source package tương ứng.
 
+## 2026-12-28 — Đồng bộ Dreamy qua UPM Git
+
+- Chuyển 7 package embedded sang Git, ghim đủ 13 package Dreamy. Nâng Audio 1.1.1, UI 1.3.0 và Debugger 0.3.0. Giữ các sample đã tùy biến trong `_Project/_Feature`.
+- Thêm thư viện preset Button Feedback cho UI 1.3.0. Đồng bộ manifest, lock, preset, catalog và kiểm tra CI.
+- Xem [kết quả kiểm tra và các việc còn lại](docs/template-readiness.md).
+
 ## 2026-12-03 — First-open NuGet gate của template
 
 - Bỏ marker sinh tự động `UNITY_MCP_READY`/`UNITY_MCP_DEPS_*` khỏi baseline ProjectSettings lưu trong Git; tránh compile MCP trước khi DLL NuGet được restore trên clone mới. Giữ define khác, không đổi package/version.

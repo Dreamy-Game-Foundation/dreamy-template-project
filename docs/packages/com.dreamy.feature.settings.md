@@ -1,16 +1,16 @@
 # Dreamy Settings
 
-Source version `0.3.1`; commit `4eeb5cbe2a46474b13c5cac1cc6bce3e956c5fc2`. Trạng thái: observed-source; chưa phải chứng nhận tương thích runtime.
+Source version `0.3.1`; commit `c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4`. Trạng thái: observed-source; chưa phải chứng nhận tương thích runtime.
 
 ## Dùng nhanh
 
 Bản đồ API đọc từ source; xem signature tại file được dẫn trước khi gọi. Các thao tác dưới đây không thay thế hướng dẫn tích hợp hoặc bằng chứng runtime.
 
-- [`SettingsInstaller.Install`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings/blob/4eeb5cbe2a46474b13c5cac1cc6bce3e956c5fc2/Runtime/Installation/SettingsInstaller.cs)
-- [`SettingsModel.GetLanguageState`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings/blob/4eeb5cbe2a46474b13c5cac1cc6bce3e956c5fc2/Runtime/Domain/SettingsModel.cs)
-- [`SettingsModel.SetLanguageAsync`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings/blob/4eeb5cbe2a46474b13c5cac1cc6bce3e956c5fc2/Runtime/Domain/SettingsModel.cs)
-- [`SettingsModel.GetState`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings/blob/4eeb5cbe2a46474b13c5cac1cc6bce3e956c5fc2/Runtime/Domain/SettingsModel.cs)
-- [`SettingsModel.SetMusicVolume`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings/blob/4eeb5cbe2a46474b13c5cac1cc6bce3e956c5fc2/Runtime/Domain/SettingsModel.cs)
+- [`SettingsInstaller.Install`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings/blob/c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4/Runtime/Installation/SettingsInstaller.cs)
+- [`SettingsModel.GetLanguageState`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings/blob/c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4/Runtime/Domain/SettingsModel.cs)
+- [`SettingsModel.SetLanguageAsync`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings/blob/c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4/Runtime/Domain/SettingsModel.cs)
+- [`SettingsModel.GetState`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings/blob/c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4/Runtime/Domain/SettingsModel.cs)
+- [`SettingsModel.SetMusicVolume`](https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings/blob/c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4/Runtime/Domain/SettingsModel.cs)
 
 **Asmdef:** `Dreamy.Settings.Runtime`.
 

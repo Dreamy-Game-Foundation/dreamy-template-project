@@ -2,7 +2,7 @@
 
 ## Chọn bằng chứng theo thay đổi
 
-Kiểm tra tài liệu/cấu hình AI tại root bằng `python3 Tools/check-ai-docs.py` (Python 3.11+). Script chỉ đọc link local, selection/adapter skill-agent, MCP transport và catalog metadata; không sửa file, không gọi network/model và không chạy Unity. CI [AI documentation](../.github/workflows/ai-docs.yml) chạy cùng lệnh; thêm `python3 Tools/sync-ai-skills.py --check` để kiểm bản Claude. Đây là bước kiểm tra riêng cho bộ docs/config, không phải harness toolkit và không chứng minh client đã nạp hay runtime chạy đúng.
+Kiểm tra tài liệu/cấu hình AI tại root bằng `python3 Tools/check-ai-docs.py` (Python 3.11+). Script kiểm tra link local, cấu hình skill/agent, MCP, catalog, nguồn Git Dreamy, manifest và lock. Script không sửa file, không gọi network/model và không chạy Unity. CI [AI documentation](../.github/workflows/ai-docs.yml) chạy cùng lệnh; thêm `python3 Tools/sync-ai-skills.py --check` để kiểm bản Claude. Đây là bước kiểm tra riêng cho bộ docs/config, không phải harness toolkit và không chứng minh client đã nạp hay runtime chạy đúng.
 
 Khi thay manifest preset/helper, chạy thêm `python3 -B -m unittest discover -s Tools/tests -p 'test_*.py'`. Bảy regression kiểm preview không ghi, merge giữ dữ liệu/lock khác, conflict cần replace có chủ đích, URL SSH giữ pin, embedded shadow, scope registry cũ và Editor đang mở. Check docs đối chiếu pin/closure với [snapshot nguồn](packages/preset-sources.json); cần kiểm Unity consumer riêng khi đổi package/runtime, không dùng catalog revision khác thay metadata của pin.
 
@@ -51,6 +51,6 @@ git diff -- README.md
 | Đóng panel rồi async vẫn cập nhật UI | Token theo lần mở, Dispose/unsubscribe, guard sau await; OnDestroy không đủ cho panel cache. |
 | UI không bấm được | EventSystem, input module, raycast target, Canvas và overlay đang chặn input. |
 | Save không hoạt động | Exception đọc/ghi, schema/codec, đường dẫn lưu và trạng thái Load của Demo; giữ dữ liệu lỗi để chẩn đoán. |
-| IAP luôn thất bại | Callback billing trong GameInstaller chưa nối SDK/backend; không dùng kết quả giả để cấp hàng. |
+| Mua IAP thành công khi chưa nối SDK | Gateway mặc định giả lập cả trong Release. Dùng save thử nghiệm và xem [điều kiện build](build-and-verification.md). |
 
 [← Mục lục](../README.md)

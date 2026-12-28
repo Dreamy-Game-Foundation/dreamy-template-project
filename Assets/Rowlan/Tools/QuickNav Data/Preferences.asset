@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   selectedTabIndex: 0
   historyItemsMax: 20
-  history: []
+  history:
+  - context: 0
+    title: 
+    unityObject: {fileID: 0}
+    objectGuid: GlobalObjectId_V1-0-00000000000000000000000000000000-0-0
   favorites:
   - context: 1
     title: 

@@ -12,7 +12,7 @@ Ghép object `dependencies` vào `Packages/manifest.json` hiện có, giữ depe
 
 **Đã chọn GitHub private + preset làm phương án phân phối; không cần registry Dreamy.** Xem [auth SSH/HTTPS, helper merge dry-run và rollback](registry.md). Helper giữ dependency khác và báo conflict/embedded shadow trước khi ghi; không tự resolve Unity hoặc thay lock. Visibility repo thực tế được ghi riêng trong hướng dẫn, không suy từ cấu hình private.
 
-Preset Git đã cập nhật bốn bản vá DataConfig 1.0.2, UI 1.2.1 và Settings/Shop 0.3.1 bằng **commit đã có trên main của repo package**, không dùng hash chỉ tồn tại local. Xem [commit ledger](release-preparation.json); các hash đã kiểm consumer, chưa tạo Git tag release. Preset kê trực tiếp UniTask/Economy/Feedback và dependency Git bắc cầu để UPM resolve đầy đủ. Template vẫn giữ embedded UI 1.1.0 + patch input có chủ đích; không tự thay bằng UI 1.2.1 để tránh kéo thêm hành vi ngoài scope.
+Các preset dùng cùng revision với template cho từng package Dreamy có trong bộ đó. Debugger và Editor Tools chỉ có trong template đầy đủ. Xem [phiên bản](overview.md) và [snapshot nguồn](preset-sources.json) để lấy hash chính xác. Khi chuyển từ bản template cũ, kiểm tra thay đổi local rồi dời bản embedded tương ứng ra ngoài `Packages/` trước khi mở Editor. Giữ nguyên `Assets/_Project/_Feature` và các file `.meta` của project.
 
 ## Tích hợp
 
@@ -23,25 +23,14 @@ Preset Git đã cập nhật bốn bản vá DataConfig 1.0.2, UI 1.2.1 và Sett
 5. Đọc signature API từ source đúng revision; quản lý cancellation/dispose/asset release ở owner.
 6. Mở project sạch để UPM resolve, compile và chạy test/smoke đúng phần tích hợp. Template đầy đủ dependency không thay thế kiểm tra consumer tối thiểu.
 
-## Bản vá đang có trong sandbox
+## Dependency cần giữ
 
-| Package | Delta |
-| --- | --- |
-| DataConfig | 1.0.2 trên main: khai UniTask 2.5.10; template vendored trong Packages |
-| Settings | 0.3.1 trên main: khai Economy 0.8.1 vì sample dùng economy contract |
-| Shop | 0.3.1 trên main: khai Feedback 0.4.1 vì sample có assembly reference trực tiếp |
-| UI | 1.2.1 trên main: Input System dependency/asmdef + Esc có null-check, ưu tiên input mới, legacy fallback được guard |
-
-Chọn dependency sample bắt buộc ở package hiện tại để đường import mặc định compile được. Nếu cần giảm dependency ở tương lai, tách integration package bằng thay đổi riêng có migration; không chỉ bỏ khai báo và để sample compile lỗi.
-
-UI hiện yêu cầu package Input System được cài; lựa chọn Legacy/New/Both vẫn được phân nhánh. Hỗ trợ không cài package Input System sẽ cần adapter assembly riêng, chưa phải contract của bản vá này.
+DataConfig khai báo UniTask, Settings cần Economy và Shop cần Feedback. UI 1.3.0 yêu cầu Input System. Preset thêm trực tiếp các dependency Git để consumer resolve được cả khi chưa cài các package khác của template.
 
 ## GitHub private
 
 [Hướng dẫn Git private và preset](registry.md). Giữ scoped registry OpenUPM cho third-party/MCP; không đăng package Dreamy lên OpenUPM, không đổi license hoặc dựng registry production trong đợt này.
 
-## Source trên main
+## Kiểm tra nguồn
 
-Các bản vá đã được commit tại sandbox và đóng tarball chỉ từ Git-tracked files. Xem [commit/version/artifact ledger](release-preparation.json). Consumer tối thiểu đã compile từ bốn tarball DataConfig/Settings/Shop/UI và kiểm qua Git consumer. Ngày 2026-12-04 đã push thẳng main theo yêu cầu, không force-push hoặc tạo/thay tag. UI 1.2.1 được push không chứa button feedback đang dở; preset tiếp tục pin đúng các hash đã kiểm. PR cũ được giữ làm lịch sử, không phải bước cài đặt hoặc gate phát hành mới.
-
-[Pinned-source snapshot](preset-sources.json) ghi metadata đúng revision của từng Git dependency trong preset. Check docs kiểm closure/pin dựa trên snapshot này, tách khỏi catalog discovery có thể quan sát revision khác. Snapshot/static pass không thay thế Unity compile, kiểm quyền repo private hoặc xác nhận runtime của mọi feature trong catalog.
+[Release ledger](release-preparation.json) lưu lịch sử chuẩn bị bản vá tháng 12. [Snapshot](preset-sources.json) ghi metadata từ từng revision Git hiện dùng. Chạy `python3 Tools/check-ai-docs.py` để đối chiếu snapshot với preset, manifest và lock. Khi nâng phiên bản, kiểm tra compile riêng cho game đích.

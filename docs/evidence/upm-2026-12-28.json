@@ -1,0 +1,143 @@
+{
+  "observedOn": "2026-12-28",
+  "baseline": "340c6dec9f4bf35443d2831c6d5a67211b643610",
+  "editor": "6000.4.12f1",
+  "platform": "Linux",
+  "scope": "Isolated Git archive with migrated packages. Excludes local QuickNav and MCP defines. No project Library or NuGet DLLs on initial import. System caches allowed.",
+  "sha256": {
+    "Packages/manifest.json": "edb8a9c59b81e90f05506fcc19fd5eea1542b131123e181677ad07462cfb79ff",
+    "Packages/packages-lock.json": "aef88b47458d5cabdb29dbae25a521155ed57d36f7b88e282950738d801f2210"
+  },
+  "buttonFeedbackAssetsSha256": "3fbd0add841b84d2039a08d4a4c3567b1b80d28a3ea1ed07ad2ace6d9781421b",
+  "gitPackages": 13,
+  "referencedDreamyGuidsRetained": 51,
+  "initialTemplateEditMode": {
+    "result": "Passed",
+    "total": 34,
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "assemblies": [
+      "Dreamy.Template.Editor.Tests.dll"
+    ],
+    "xmlSha256": "3e8d45421f64994659ab48d302d8ea1fc62f21672b484863ca0de945b3297232"
+  },
+  "initialPlayMode": {
+    "result": "Passed",
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "assemblies": [
+      "Dreamy.Template.PlayMode.Tests.dll",
+      "Dreamy.UI.Input.PlayMode.Tests.dll",
+      "Dreamy.UI.Presentation.PlayMode.Tests.dll"
+    ],
+    "xmlSha256": "6fc46e34ed3d863f95973f37318747591b5190008a461b3018c8a51bde7bc23d"
+  },
+  "recheck": {
+    "scope": "Temporary product name to isolate saves. UI 1.3.0 defaults added. UNITY_MCP_DISABLE=1 after first restore. Separate Unity processes.",
+    "editMode": {
+      "result": "Skipped:Ignored",
+      "total": 211,
+      "passed": 209,
+      "failed": 0,
+      "skipped": 2,
+      "assemblies": [
+        "Dreamy.Debugger.Tests.EditMode.dll",
+        "Dreamy.Template.Editor.Tests.dll",
+        "Dreamy.UI.Editor.Tests.dll"
+      ],
+      "xmlSha256": "a4136e9791ba1b82f84b79a69e524d2ca1ba0b847974115e6a8b2ce52362ba71"
+    },
+    "windowsOnlySkipped": 2,
+    "playMode": {
+      "result": "Passed",
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "assemblies": [
+        "Dreamy.Template.PlayMode.Tests.dll",
+        "Dreamy.UI.Input.PlayMode.Tests.dll",
+        "Dreamy.UI.Presentation.PlayMode.Tests.dll"
+      ],
+      "xmlSha256": "bd01a6f2f7d6e16a21e5f39155267c621e0908ebb62427962c264d65454b87c7"
+    },
+    "navigation": {
+      "result": "Passed",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "assemblies": [
+        "Dreamy.Template.PlayMode.Tests.dll"
+      ],
+      "xmlSha256": "081e4a58d05a40f656c49dd794b80e74a9ef4652de2daf4a7e1938b99b77001c"
+    },
+    "navigationScope": "Temporary test invoking bound button events for Settings twice, Demo and Shop via Home, checking cached Home after closing each panel. Not physical input."
+  },
+  "previousFailures": {
+    "packageEditMode": {
+      "result": "Failed(Child)",
+      "total": 177,
+      "passed": 172,
+      "failed": 3,
+      "skipped": 2,
+      "assemblies": [
+        "Dreamy.Debugger.Tests.EditMode.dll",
+        "Dreamy.UI.Editor.Tests.dll"
+      ],
+      "xmlSha256": "480ea4c8002cf6117b70ab8903f688fa18a4827cc42d40e464152e4058bde0bd"
+    },
+    "notes": "Missing project Button Feedback Library, MCP authorization and stream disposal errors. First standalone smoke attempt interrupted by MCP authorization error.",
+    "combinedPlayMode": {
+      "result": "Failed(Child)",
+      "total": 13,
+      "passed": 7,
+      "failed": 6,
+      "skipped": 0,
+      "assemblies": [
+        "Dreamy.Template.PlayMode.Tests.dll",
+        "Dreamy.UI.Input.PlayMode.Tests.dll",
+        "Dreamy.UI.Presentation.PlayMode.Tests.dll"
+      ],
+      "xmlSha256": "29666e308ba90feff7ae2eaa6f2a968d1d3a97b0eeb309ba66cd18c984abc278"
+    },
+    "combinedExit": 139,
+    "combinedNotes": "Temporary smoke looked up unassigned closeButton instead of UIButtonClosePanel in Demo. Five later UI failures. Editor signal 11 after XML, cause unconfirmed. Corrected smoke and ran independently."
+  },
+  "android": {
+    "target": "Development APK, IL2CPP, ARM64",
+    "method": "BuildPipeline.BuildPlayer in isolated project, enabled scenes, Development, AllowDebugging, CompressWithLz4HC",
+    "addressables": "pass",
+    "result": "pass",
+    "exitCode": 0,
+    "initialBuild": "pass",
+    "finalBuild": "incremental with UI defaults and UNITY_MCP_DISABLE=1",
+    "apkBytes": 119387786,
+    "apkSha256": "73a5bd853f7a02974e379b7bad285a2742bcf39f06063185f208d7e47fb823cb",
+    "signedApkVerified": true,
+    "applicationId": "com.UnityTechnologies.com.unity.template.urpblank",
+    "minSdk": 25,
+    "targetSdk": 36,
+    "abi": "arm64-v8a",
+    "addressablesInApk": "catalog.bin and three bundles"
+  },
+  "limits": [
+    "No iOS or store release build",
+    "No physical device or visual matrix",
+    "No full Debugger PlayMode suite",
+    "No hosted CI run",
+    "No separate minimal preset consumer run"
+  ],
+  "static": {
+    "cleanCheckout": "pass",
+    "stagedMcpDefinesWithoutNuGet": "rejected as expected",
+    "embeddedDreamy": "rejected as expected",
+    "localManifest": "rejected as expected",
+    "lockSourceHashAndDependencyDrift": "rejected as expected",
+    "presetHelperTestsPassed": 7,
+    "skillCopies": "pass"
+  }
+}

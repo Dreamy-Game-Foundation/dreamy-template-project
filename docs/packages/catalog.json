@@ -18,7 +18,7 @@
       "unity": "6000.0",
       "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.assets",
       "sourceCommit": "8785340d88041f6c06e5986818f22d9d7eb1f547",
-      "sourceModified": true,
+      "sourceModified": false,
       "sourceFingerprint": "f910d3f9780fd0d8e645d16596299a147704f338a6ac0210ebd5299e9b5195f2",
       "sourceStatus": "observed-source",
       "compatibilityStatus": "not-verified-for-template",
@@ -79,15 +79,15 @@
         "music",
         "sfx"
       ],
-      "sourceVersion": "1.0.5",
+      "sourceVersion": "1.1.1",
       "unity": "6000.0",
       "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.audio",
-      "sourceCommit": "59e8d8256c1dd2b796ef31ffefe3ebdec9074d49",
-      "sourceModified": true,
-      "sourceFingerprint": "0663d1aed65322cba6f690b0a29a84fb1e70c12628247030364606e61f38ead8",
+      "sourceCommit": "be702b6f2edf7944489b494e0cf0ed4af0148e70",
+      "sourceModified": false,
+      "sourceFingerprint": "08b1bfb8dd40b8e0f58be978193015417006509f9607477485aac3b18789165c",
       "sourceStatus": "observed-source",
       "compatibilityStatus": "not-verified-for-template",
-      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.audio.git#v1.0.5",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.audio.git#v1.1.1",
       "license": null,
       "dependencies": {
         "com.unity.ugui": "2.0.0",
@@ -110,46 +110,6 @@
           "name": "Dreamy.Audio.Runtime.Components",
           "path": "Runtime.Components/Dreamy.Audio.Runtime.Components.asmdef",
           "editorOnly": false
-        },
-        {
-          "name": "UnityEditor.TestRunner",
-          "path": "TestProject~/Library/PackageCache/com.unity.test-framework@645e1dc04325/UnityEditor.TestRunner/UnityEditor.TestRunner.asmdef",
-          "editorOnly": true
-        },
-        {
-          "name": "UnityEngine.TestRunner",
-          "path": "TestProject~/Library/PackageCache/com.unity.test-framework@645e1dc04325/UnityEngine.TestRunner/UnityEngine.TestRunner.asmdef",
-          "editorOnly": false
-        },
-        {
-          "name": "UnityEditor.UI.Analytics",
-          "path": "TestProject~/Library/PackageCache/com.unity.ugui@80c574892b7a/Editor/Analytics/UnityEditor.UI.Analytics.asmdef",
-          "editorOnly": true
-        },
-        {
-          "name": "Unity.TextMeshPro.Editor",
-          "path": "TestProject~/Library/PackageCache/com.unity.ugui@80c574892b7a/Editor/TMP/Unity.TextMeshPro.Editor.asmdef",
-          "editorOnly": true
-        },
-        {
-          "name": "UnityEditor.UI",
-          "path": "TestProject~/Library/PackageCache/com.unity.ugui@80c574892b7a/Editor/UGUI/UnityEditor.UI.asmdef",
-          "editorOnly": true
-        },
-        {
-          "name": "Unity.InternalAPIEngineBridge.004",
-          "path": "TestProject~/Library/PackageCache/com.unity.ugui@80c574892b7a/Runtime/InternalBridge/Unity.InternalAPIEngineBridge.004.asmdef",
-          "editorOnly": false
-        },
-        {
-          "name": "Unity.TextMeshPro",
-          "path": "TestProject~/Library/PackageCache/com.unity.ugui@80c574892b7a/Runtime/TMP/Unity.TextMeshPro.asmdef",
-          "editorOnly": false
-        },
-        {
-          "name": "UnityEngine.UI",
-          "path": "TestProject~/Library/PackageCache/com.unity.ugui@80c574892b7a/Runtime/UGUI/UnityEngine.UI.asmdef",
-          "editorOnly": false
         }
       ],
       "samplePaths": [
@@ -171,11 +131,11 @@
           "source": "Runtime/Services/AudioService.cs"
         },
         {
-          "symbol": "AudioService.PlayLoop",
+          "symbol": "AudioService.IsActive",
           "source": "Runtime/Services/AudioService.cs"
         },
         {
-          "symbol": "AudioService.PlayMusic",
+          "symbol": "AudioService.TryGetGain",
           "source": "Runtime/Services/AudioService.cs"
         }
       ],
@@ -250,12 +210,12 @@
       "sourceVersion": "1.2.0",
       "unity": "6000.0",
       "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core",
-      "sourceCommit": "a491b74282456ddf7a707f5bf4e31f08c589627d",
-      "sourceModified": true,
+      "sourceCommit": "ba844659fbc65655f21b082f89115295167f2405",
+      "sourceModified": false,
       "sourceFingerprint": "33da181c9e11a667d8b93f35c0710d38dfc1defb012309aec3d3e87851c60c12",
       "sourceStatus": "observed-source",
       "compatibilityStatus": "not-verified-for-template",
-      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#a491b74282456ddf7a707f5bf4e31f08c589627d",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.core.git#v1.2.0",
       "license": "UNLICENSED",
       "dependencies": {},
       "assemblies": [
@@ -307,12 +267,12 @@
       "sourceVersion": "1.0.2",
       "unity": "6000.0",
       "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.dataconfig",
-      "sourceCommit": "df0a952f2ce95e3742b13d3607af2eb8dcb7df3c",
-      "sourceModified": true,
+      "sourceCommit": "b8b9de2827ccfe103d231ba97d1030af087e5415",
+      "sourceModified": false,
       "sourceFingerprint": "0b2515a984293dbdaceb61e644f792d69bd695468bf9b2bd9f96ccedf5a0da9d",
       "sourceStatus": "observed-source",
       "compatibilityStatus": "not-verified-for-template",
-      "installed": "file:com.dreamy.dataconfig",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.dataconfig.git#b8b9de2827ccfe103d231ba97d1030af087e5415",
       "license": "UNLICENSED",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.1",
@@ -371,7 +331,7 @@
       "unity": "6000.0",
       "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.datasave",
       "sourceCommit": "8e8fcc82ff953c92986167c794e7c076b0d48236",
-      "sourceModified": true,
+      "sourceModified": false,
       "sourceFingerprint": "08552c76d003fbe142bd2a90f4b61a6114885b04f8eda4ae6dbe318c52647a1d",
       "sourceStatus": "observed-source",
       "compatibilityStatus": "not-verified-for-template",
@@ -428,15 +388,15 @@
       "capabilities": [
         "debugger"
       ],
-      "sourceVersion": "0.1.8",
+      "sourceVersion": "0.3.0",
       "unity": "6000.0",
       "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger",
-      "sourceCommit": "071a8159d1898614171cbb0c2def151dbaa8e5bb",
-      "sourceModified": true,
-      "sourceFingerprint": "2762b881d256e844982cec9ba086e5b2b99da3aeeb088e077b8cfe93cb10d04e",
+      "sourceCommit": "a7cf2f3a37e4e51e020c6a7912ea25ec1274b91b",
+      "sourceModified": false,
+      "sourceFingerprint": "81471e13edd7144cec4b865e9d65263ea84fd7d72c1e46206fe5d6dd0cd59870",
       "sourceStatus": "observed-source",
       "compatibilityStatus": "not-verified-for-template",
-      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger.git#v0.1.7",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger.git#a7cf2f3a37e4e51e020c6a7912ea25ec1274b91b",
       "license": "UNLICENSED",
       "dependencies": {
         "com.unity.ugui": "2.0.0",
@@ -520,11 +480,11 @@
       "unity": "6000.4",
       "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.editor-tools",
       "sourceCommit": "074aa33bd98257293d49ab860a5ca53c31649576",
-      "sourceModified": true,
+      "sourceModified": false,
       "sourceFingerprint": "4c89bf943b29d9cada43d0a184900573083e1bcbe24a50372b19813209222ba9",
       "sourceStatus": "observed-source",
       "compatibilityStatus": "not-verified-for-template",
-      "installed": "file:com.dreamy.editor-tools",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.editor-tools.git#v1.2.0",
       "license": "UNLICENSED",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.1",
@@ -578,11 +538,11 @@
       "unity": "6000.0",
       "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature",
       "sourceCommit": "fec5ceeb850964c4a76d5b763cef3c1db406fec1",
-      "sourceModified": true,
+      "sourceModified": false,
       "sourceFingerprint": "721b96f95f1e083711841fc87dcbbce31a206bba3839c2618665fb454a15dad4",
       "sourceStatus": "observed-source",
       "compatibilityStatus": "not-verified-for-template",
-      "installed": "file:com.dreamy.feature",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.git#v0.2.0",
       "license": null,
       "dependencies": {},
       "assemblies": [
@@ -754,11 +714,11 @@
       "unity": "6000.0",
       "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.economy",
       "sourceCommit": "2ed43e881a879d93eab9d67f88e5c1c50b0ad77e",
-      "sourceModified": true,
+      "sourceModified": false,
       "sourceFingerprint": "06fdcca4437dd403bd36952572220ae8ede7044297ab461110b5dbb5876c9934",
       "sourceStatus": "observed-source",
       "compatibilityStatus": "not-verified-for-template",
-      "installed": "file:com.dreamy.feature.economy",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.economy.git#v0.8.1",
       "license": "UNLICENSED",
       "dependencies": {
         "com.dreamy.core": "1.1.2",
@@ -1042,12 +1002,12 @@
       "sourceVersion": "0.3.1",
       "unity": "6000.0",
       "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings",
-      "sourceCommit": "4eeb5cbe2a46474b13c5cac1cc6bce3e956c5fc2",
-      "sourceModified": true,
+      "sourceCommit": "c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4",
+      "sourceModified": false,
       "sourceFingerprint": "b3191345f7dc304164d198c18243bef5e2dbef0f5d96ecbf8f348346d8d39991",
       "sourceStatus": "observed-source",
       "compatibilityStatus": "not-verified-for-template",
-      "installed": "file:com.dreamy.feature.settings",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.settings.git#c8dfd010a3080151f1b7e7542f7e0448ae4dd6a4",
       "license": "UNLICENSED",
       "dependencies": {
         "com.dreamy.core": "1.1.2",
@@ -1105,12 +1065,12 @@
       "sourceVersion": "0.3.1",
       "unity": "6000.0",
       "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop",
-      "sourceCommit": "3822cbaa6515168ff3fb9fa7254a4818d55cc736",
-      "sourceModified": true,
+      "sourceCommit": "0469288e6fa7dbe0184766137d320c832a8fdce6",
+      "sourceModified": false,
       "sourceFingerprint": "bf88b9c6f613ed93fb3d66a6e0c1e77ca1c9c7fe4ce74e33ec97489b9e3eae7a",
       "sourceStatus": "observed-source",
       "compatibilityStatus": "not-verified-for-template",
-      "installed": "file:com.dreamy.feature.shop",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feature.shop.git#0469288e6fa7dbe0184766137d320c832a8fdce6",
       "license": "UNLICENSED",
       "dependencies": {
         "com.dreamy.core": "1.1.2",
@@ -1253,7 +1213,7 @@
       "unity": "6000.0",
       "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.feedback",
       "sourceCommit": "02de01d1f1aec1edaf689dfae2c53b949ee70650",
-      "sourceModified": true,
+      "sourceModified": false,
       "sourceFingerprint": "b52e36557dd7d8c3e8cc6fd1cc2efb830ebc1d613d3b48116ba5889ceb513b51",
       "sourceStatus": "observed-source",
       "compatibilityStatus": "not-verified-for-template",
@@ -1400,15 +1360,15 @@
         "popups",
         "mvp"
       ],
-      "sourceVersion": "1.2.0",
+      "sourceVersion": "1.3.0",
       "unity": "6000.0",
       "repository": "https://github.com/Dreamy-Game-Foundation/com.dreamy.ui",
-      "sourceCommit": "c97753e8e0a0d9105db89a3b5d049faeecab64b7",
-      "sourceModified": true,
-      "sourceFingerprint": "f03405b334338ed8de4b70515c15a4c8079fda4ac0ff807b16e63bab7c95414d",
+      "sourceCommit": "2171ab201f769f12bc16cae86894961bd2d09e63",
+      "sourceModified": false,
+      "sourceFingerprint": "21ee918144cd4bcdaf74b771390518b1a46e7dc17785e90fa8b1e7a894fe7a16",
       "sourceStatus": "observed-source",
       "compatibilityStatus": "not-verified-for-template",
-      "installed": "file:com.dreamy.ui",
+      "installed": "https://github.com/Dreamy-Game-Foundation/com.dreamy.ui.git#2171ab201f769f12bc16cae86894961bd2d09e63",
       "license": "UNLICENSED",
       "dependencies": {
         "com.unity.ugui": "2.0.0",
@@ -1469,5 +1429,6 @@
         "evidence": "release-preparation.json"
       }
     }
-  ]
+  ],
+  "installedObservedOn": "2026-12-28"
 }
