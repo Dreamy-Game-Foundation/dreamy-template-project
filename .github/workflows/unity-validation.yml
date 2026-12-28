@@ -1,0 +1,50 @@
+name: Unity validation
+
+on:
+  pull_request:
+    paths:
+      - 'Assets/**'
+      - 'Packages/**'
+      - 'ProjectSettings/**'
+      - 'Tools/check-unity.py'
+      - 'Tools/run-unity-tests.sh'
+      - '.github/workflows/unity-validation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Assets/**'
+      - 'Packages/**'
+      - 'ProjectSettings/**'
+      - 'Tools/check-unity.py'
+      - 'Tools/run-unity-tests.sh'
+      - '.github/workflows/unity-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  project:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate packages, asset metadata and build scenes
+        run: python3 Tools/check-unity.py
+
+  tests:
+    needs: project
+    # Only run trusted main revisions on a licensed runner.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.UNITY_TESTS_ENABLED == 'true'
+    runs-on: [self-hosted, linux, unity]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run EditMode and PlayMode
+        run: bash Tools/run-unity-tests.sh
+      - name: Check resolved dependencies
+        run: git diff --exit-code -- Packages/manifest.json Packages/packages-lock.json

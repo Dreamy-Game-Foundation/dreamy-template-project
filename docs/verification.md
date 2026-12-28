@@ -1,5 +1,17 @@
 # Kiểm tra và xử lý lỗi
 
+## Hai workflow độc lập
+
+- [AI documentation](../.github/workflows/ai-docs.yml) chỉ chạy thủ công tại **Actions → AI documentation → Run workflow**. Push và pull request không kích hoạt workflow này.
+- [Unity validation](../.github/workflows/unity-validation.yml) chạy trên pull request, push vào `main` khi thay đổi Assets, Packages, ProjectSettings hoặc chính workflow và hai script Unity. Có thể chạy thủ công. Job `project` trên Ubuntu kiểm manifest, lock, pin Dreamy, GUID trong Git và scene build bằng `python3 Tools/check-unity.py`. Job này không kiểm cấu hình AI hay yêu cầu Unity.
+- Job `tests` chỉ chạy trên push vào `main` hoặc khi chọn chạy thủ công trên `main`, sau khi job `project` đạt và biến Actions `UNITY_TESTS_ENABLED` bằng `true`. Khi chưa bật, GitHub hiển thị Skipped. Kết quả xanh của riêng job `project` chưa chứng minh Unity compile được.
+
+### Runner cho EditMode và PlayMode
+
+Dùng runner Linux riêng với nhãn `self-hosted`, `linux`, `unity`, Python 3.11+, màn hình hoặc Xvfb, Unity đúng [phiên bản](../ProjectSettings/ProjectVersion.txt) đã kích hoạt license và quyền đọc các repo UPM, NuGet. Runner dùng đường dẫn Unity Hub mặc định trong home hoặc biến môi trường `UNITY_EDITOR_PATH` trỏ đến executable. Dùng vùng save riêng cho CI.
+
+Chạy `bash Tools/run-unity-tests.sh` trong checkout sạch khi Editor chưa mở project. Lần chạy EditMode bỏ các biến nhận diện CI cho riêng tiến trình Unity để MCP 2.3.0 tự restore DLL. PlayMode tắt MCP sau đó. Script kiểm XML của từng assembly và in đường dẫn log. Workflow cũng kiểm tra manifest và lock sau khi Unity resolve. Khi runner đã sẵn sàng, đặt biến ở **Settings → Secrets and variables → Actions → Variables**.
+
 ## Chọn bằng chứng theo thay đổi
 
 Kiểm tra tài liệu/cấu hình AI tại root bằng `python3 Tools/check-ai-docs.py` (Python 3.11+). Script kiểm tra link local, cấu hình skill/agent, MCP, catalog, nguồn Git Dreamy, manifest và lock. Script không sửa file, không gọi network/model và không chạy Unity. CI [AI documentation](../.github/workflows/ai-docs.yml) chạy cùng lệnh; thêm `python3 Tools/sync-ai-skills.py --check` để kiểm bản Claude. Đây là bước kiểm tra riêng cho bộ docs/config, không phải harness toolkit và không chứng minh client đã nạp hay runtime chạy đúng.

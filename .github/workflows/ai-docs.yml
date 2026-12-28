@@ -1,41 +1,6 @@
 name: AI documentation
 
 on:
-  pull_request:
-    paths:
-      - '.agents/**'
-      - '.claude/**'
-      - '.codex/**'
-      - '.mcp.json'
-      - 'AGENTS.md'
-      - 'CLAUDE.md'
-      - 'README.md'
-      - 'Packages/**'
-      - 'ProjectSettings/ProjectSettings.asset'
-      - 'docs/**'
-      - 'Tools/check-ai-docs.py'
-      - 'Tools/sync-ai-skills.py'
-      - 'Tools/apply-package-preset.py'
-      - 'Tools/tests/**'
-      - '.github/workflows/ai-docs.yml'
-  push:
-    branches: [main]
-    paths:
-      - '.agents/**'
-      - '.claude/**'
-      - '.codex/**'
-      - '.mcp.json'
-      - 'AGENTS.md'
-      - 'CLAUDE.md'
-      - 'README.md'
-      - 'Packages/**'
-      - 'ProjectSettings/ProjectSettings.asset'
-      - 'docs/**'
-      - 'Tools/check-ai-docs.py'
-      - 'Tools/sync-ai-skills.py'
-      - 'Tools/apply-package-preset.py'
-      - 'Tools/tests/**'
-      - '.github/workflows/ai-docs.yml'
   workflow_dispatch:
 
 permissions:

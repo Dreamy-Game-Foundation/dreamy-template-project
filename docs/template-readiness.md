@@ -19,8 +19,7 @@ Bản kiểm tra dùng `37c5d3d` với cờ MCP cục bộ đã bỏ khỏi [Pla
 [Run #8](https://github.com/Dreamy-Game-Foundation/dreamy-template-project/actions/runs/52205905656) dừng ở bước kiểm tài liệu. Cả `e3a874d` và `37c5d3d` đều lưu cờ đã restore cho 19 target nhưng bỏ qua DLL trong Git. Checkout sạch tái hiện lỗi. Bản đã bỏ cờ qua kiểm tra local và tự restore 45 DLL khi mở Unity. Cảnh báo Node của checkout là vấn đề riêng.
 
 - Sau khi stage, chạy `python3 Tools/check-ai-docs.py --staged-mcp` theo [hướng dẫn](verification.md#kiem-tra-mcp). Không đưa DLL, lịch sử QuickNav hoặc define do resolver sinh vào commit.
-- [Workflow](../.github/workflows/ai-docs.yml) hiện kiểm docs, pin, bản sao skill và test Python. Thay đổi C# hoặc prefab đơn thuần chưa kích hoạt kiểm tra Unity.
-- Khi bổ sung runner Unity, kiểm tra quyền tải 13 repo và khởi động từ cache trống. Resolver MCP 2.3.0 bỏ qua tải NuGet khi `CI`, `GITHUB_ACTIONS` hoặc `TF_BUILD` là `true` và giả định DLL đã có. `UNITY_MCP_DISABLE=1` cũng bỏ qua resolver. Trong lần thử này máy local restore trước rồi mới tắt MCP cho PlayMode. Cần xác minh riêng bước chuẩn bị dependency trên runner.
+- [AI documentation](../.github/workflows/ai-docs.yml) chỉ chạy thủ công. [Unity validation](../.github/workflows/unity-validation.yml) tự kiểm package, GUID và scene khi project thay đổi. EditMode và PlayMode trên `main` cần [runner Unity đã cấu hình](verification.md). Bài thử điều hướng riêng chưa đưa vào CI.
 
 ## Nên bổ sung theo thứ tự
 
